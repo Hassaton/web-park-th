@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Parks HQ — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green-dark:#1a3a2a;
+  --green-mid:#2d5a3d;
+  --green-accent:#2e7d52;
+  --green-light:#4caf7d;
+  --green-pale:#e8f5ee;
+  --green-bg:#f2f7f4;
+  --text-primary:#1a2e22;
+  --text-secondary:#364d3f;
+  --text-muted:#4e6b5a;
+  --text-accent:#256647;
+  --border:#d4e6db;
+  --sidebar-border:#c8ddd5;
+  --white:#ffffff;
+  --red:#c62828;
+  --red-pale:#fdeaea;
+  --orange:#974f00;
+  --orange-pale:#fff3e0;
+  --sidebar-w:220px;
+  /* Typography scale */
+  --fs-2xl:22px; --fw-2xl:700;
+  --fs-xl:18px;  --fw-xl:700;
+  --fs-lg:16px;  --fw-lg:600;
+  --fs-md:14px;  --fw-md:600;
+  --fs-base:13px;--fw-base:400;
+  --fs-sm:12px;  --fw-sm:400;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Noto Sans Thai',sans-serif;background:var(--green-bg);color:var(--text-primary);font-size:14px}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh}
+.sidebar{width:var(--sidebar-w);background:#fff;border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+/* ── SIDEBAR ── */
+.sidebar-brand{padding:20px 16px 16px;border-bottom:1px solid var(--sidebar-border)}
+.brand-logo{width:42px;height:42px;border-radius:10px;background:var(--green-dark);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.brand-logo svg{width:24px;height:24px}
+.sidebar-brand h2{color:var(--text-primary);font-size:13px;font-weight:700;line-height:1.4;letter-spacing:0.1px}
+.sidebar-brand p{color:var(--text-muted);font-size:12px;margin-top:3px;font-weight:400}
+.sidebar-section-label{padding:16px 16px 6px;font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:0.8px;text-transform:uppercase}
+.sidebar-nav{padding:8px 0;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:1px 8px;border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:13px;font-weight:500;transition:all 0.15s;border-left:3px solid transparent;user-select:none}
+.nav-item:hover{background:var(--green-pale);color:var(--text-primary)}
+.nav-item.active{background:var(--green-pale);color:var(--green-accent);border-left-color:var(--green-accent);font-weight:600}
+.nav-item i{font-size:17px;width:20px;flex-shrink:0;opacity:0.75}
+.nav-item.active i{opacity:1}
+.sidebar-bottom{padding:8px 0;border-top:1px solid var(--sidebar-border)}
+
+/* ── HEADER ── */
+.header{height:58px;background:var(--green-dark);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0;box-shadow:0 1px 0 rgba(0,0,0,0.2)}
+.header-left h1{color:#fff;font-size:14px;font-weight:600;letter-spacing:0.1px}
+.header-left p{color:rgba(255,255,255,0.7);font-size:12px;margin-top:1px}
+.header-right{display:flex;align-items:center;gap:10px}
+.hdr-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.85);transition:background 0.15s}
+.hdr-icon:hover{background:rgba(255,255,255,0.14)}
+.hdr-icon i{font-size:17px}
+.hdr-avatar{width:34px;height:34px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
+.hdr-user{color:#fff;font-size:13px;font-weight:500}
+.hdr-user small{display:block;color:rgba(255,255,255,0.7);font-size:12px;font-weight:400}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:22px 24px}
+.page{display:none}
+.page.active{display:block}
+
+/* ── COMMON ── */
+.btn-primary{background:var(--green-accent);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s}
+.btn-primary:hover{background:#255f3e}
+.btn-primary:focus-visible,.btn-outline:focus-visible,.pos-next-btn:focus-visible,.ci-footer-primary:focus-visible,.ci-footer-secondary:focus-visible{outline:3px solid #256647;outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #256647;outline-offset:1px}
+.nav-item:focus-visible{outline:2px solid var(--green-accent);outline-offset:-2px;border-radius:8px}
+.btn-outline{background:#fff;color:var(--green-accent);border:1.5px solid var(--green-accent);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%;text-align:center;display:block;transition:all 0.15s}
+.btn-outline:hover{background:var(--green-pale)}
+.btn-outline.solid{background:var(--green-accent);color:#fff}
+.btn-outline.solid:hover{background:#255f3e}
+.status-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.s-active{background:#e8f5ee;color:#1a5c38}
+.s-suspend{background:var(--red-pale);color:var(--red)}
+.s-pending{background:var(--orange-pale);color:#974f00}
+.link-btn{color:#256647;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500}
+.search-box{position:relative}
+.search-box i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none}
+.search-box input{width:100%;border:0.5px solid var(--border);border-radius:8px;padding:8px 10px 8px 34px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif}
+.search-box input:focus{border-color:var(--green-accent)}
+.filter-sel{border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;cursor:pointer;font-family:'Noto Sans Thai',sans-serif}
+.table-wrap{background:#fff;border-radius:10px;border:0.5px solid var(--border);overflow:hidden}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{background:#f6faf8;color:var(--text-muted);font-size:11px;font-weight:700;padding:10px 14px;text-align:left;white-space:nowrap;border-bottom:0.5px solid var(--border);letter-spacing:0.3px;text-transform:uppercase}
+.data-table td{padding:11px 14px;border-top:0.5px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.data-table tr:hover td{background:#fafffe}
+.table-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:13px;color:var(--text-muted)}
+.pagination{display:flex;gap:4px;align-items:center}
+.pg-btn{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;border:0.5px solid var(--border);background:#fff;color:var(--text-secondary);user-select:none;transition:all 0.1s}
+.pg-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
+.pg-btn.active{background:var(--green-accent);color:#fff;border-color:var(--green-accent)}
+.page-title{font-size:22px;font-weight:700;color:var(--text-primary);margin-bottom:6px;letter-spacing:-0.3px;line-height:1.25}
+.page-sub{font-size:14px;color:var(--text-muted);margin-bottom:20px;line-height:1.5;font-weight:400}
+
+/* ── MEMBERS ── */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat-card{background:#fff;border-radius:10px;padding:16px;border:0.5px solid var(--border);display:flex;align-items:center;gap:14px}
+.stat-icon{width:44px;height:44px;border-radius:10px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:22px;flex-shrink:0}
+.stat-val{font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px}
+.stat-lbl{font-size:12px;color:var(--text-muted);margin-top:3px;font-weight:400}
+.tabs-bar{display:inline-flex;background:#fff;border-radius:10px;padding:4px;border:0.5px solid var(--border)}
+.tab{padding:8px 16px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--text-secondary);display:inline-flex;align-items:center;gap:6px;user-select:none;transition:all 0.15s}
+.tab:hover{color:var(--green-accent)}
+.tab.active{background:var(--green-pale);color:#256647;font-weight:600}
+.tab .badge{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:2px 7px;font-weight:700}
+.members-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.members-right{display:flex;gap:8px}
+
+/* ── PARKS ── */
+.parks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.park-card{background:#fff;border-radius:12px;border:0.5px solid var(--border);overflow:hidden;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s}
+.park-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.09)}
+.park-img{height:140px;position:relative;overflow:hidden;background:#cde8d6}
+.park-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s}
+.park-card:hover .park-img img{transform:scale(1.04)}
+.active-badge{position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.95);border-radius:20px;padding:3px 10px;font-size:12px;color:#1a5c38;font-weight:700;display:flex;align-items:center;gap:5px;backdrop-filter:blur(4px)}
+.active-dot{width:6px;height:6px;border-radius:50%;background:#2e7d52}
+.park-info{padding:14px}
+.park-name{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--text-primary)}
+.park-loc{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;margin-top:1px}
+.park-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:12px 0;padding:10px 0;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);gap:4px}
+.ps-val{font-size:15px;font-weight:700;color:var(--text-primary)}
+.ps-lbl{font-size:11px;color:var(--text-muted);margin-top:2px;font-weight:400}
+.ps-rev{color:var(--green-accent)}
+
+/* ── REPORTS ── */
+.reports-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.period-tabs{display:flex;background:#fff;border-radius:8px;border:0.5px solid var(--border);padding:3px;gap:2px}
+.ptab{padding:7px 14px;border-radius:6px;font-size:12px;cursor:pointer;color:var(--text-secondary);user-select:none;transition:all 0.15s}
+.ptab:hover{color:var(--text-primary)}
+.ptab.active{background:var(--green-dark);color:#fff}
+.date-range{display:flex;align-items:center;gap:6px;border:0.5px solid var(--border);border-radius:8px;padding:7px 14px;background:#fff;font-size:12px;cursor:pointer;color:var(--text-secondary)}
+.metrics-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.m-card{background:#fff;border-radius:10px;border:0.5px solid var(--border);padding:16px}
+.m-card.dark{background:var(--green-dark)}
+.m-lbl{font-size:11px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:500;text-transform:uppercase;letter-spacing:0.4px}
+.m-card.dark .m-lbl{color:rgba(255,255,255,0.8)}
+.m-val{font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px}
+.m-card.dark .m-val{color:#fff}
+.m-sub{font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+.m-card.dark .m-sub{color:rgba(255,255,255,0.75)}
+.sub-tabs{display:flex;background:#fff;border:0.5px solid var(--border);border-radius:10px;padding:4px;margin-bottom:16px;gap:2px}
+.stab{padding:8px 16px;border-radius:7px;font-size:12px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;gap:6px;user-select:none;transition:all 0.15s}
+.stab:hover{color:var(--text-primary)}
+.stab.active{background:var(--green-pale);color:#256647;font-weight:600}
+.r4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.rc{background:#fff;border-radius:10px;border:0.5px solid var(--border);padding:14px}
+.rc.hl{background:var(--green-accent);border-color:var(--green-accent)}
+.rc-lbl{font-size:11px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:5px;font-weight:500;text-transform:uppercase;letter-spacing:0.4px}
+.rc.hl .rc-lbl{color:rgba(255,255,255,0.85)}
+.rc-val{font-size:20px;font-weight:700;color:var(--text-primary);letter-spacing:-0.2px}
+.rc.hl .rc-val{color:#fff}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+.chart-box{background:#fff;border-radius:10px;border:0.5px solid var(--border);padding:16px}
+.chart-title{font-size:14px;font-weight:600;margin-bottom:14px;color:var(--text-primary)}
+.bars-wrap{display:flex;align-items:flex-end;gap:5px;height:110px;padding-bottom:0}
+.bar-el{flex:1;border-radius:3px 3px 0 0;background:var(--green-pale);cursor:pointer;transition:background 0.15s;min-width:0}
+.bar-el:hover,.bar-el.peak{background:var(--green-accent)}
+.bar-xlabels{display:flex;gap:5px;margin-top:6px}
+.bar-xl{flex:1;text-align:center;font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden}
+.plat-list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.plat-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.plat-name{width:56px;color:var(--text-secondary)}
+.plat-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.plat-fill{height:100%;border-radius:3px;background:var(--green-accent)}
+.plat-pct{width:34px;text-align:right;font-weight:600;font-size:12px}
+
+/* ── TOURIST SUPPORT ── */
+.support-wrap{background:#fff;border-radius:12px;border:0.5px solid var(--border);display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 110px);overflow:hidden}
+.chat-left{border-right:0.5px solid var(--border);display:flex;flex-direction:column;background:#fff}
+.chat-left-hdr{padding:16px;border-bottom:0.5px solid var(--border)}
+.chat-left-hdr h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--text-primary)}
+.chat-search-box{position:relative}
+.chat-search-box i{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:14px}
+.chat-search-box input{width:100%;border:0.5px solid var(--border);border-radius:8px;padding:7px 8px 7px 28px;font-size:12px;background:#f8faf9;outline:none;font-family:'Noto Sans Thai',sans-serif}
+.chat-list{flex:1;overflow-y:auto}
+.chat-item{display:flex;gap:10px;padding:13px 16px;cursor:pointer;border-bottom:0.5px solid var(--border);transition:background 0.1s}
+.chat-item:hover,.chat-item.active{background:var(--green-pale)}
+.c-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;position:relative}
+.c-online{width:9px;height:9px;border-radius:50%;background:#2e7d52;position:absolute;bottom:0;right:0;border:2px solid #fff}
+.c-meta{flex:1;min-width:0}
+.c-name{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.c-time{font-size:12px;color:var(--text-muted);font-weight:400}
+.c-preview{font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.chat-right{display:flex;flex-direction:column}
+.chat-hdr{padding:14px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.chat-user-info{display:flex;align-items:center;gap:12px}
+.chat-user-name{font-size:14px;font-weight:700;color:var(--text-primary)}
+.chat-user-status{font-size:12px;color:#256647;font-weight:500}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:transparent;border:none;cursor:pointer;color:var(--text-muted);font-size:17px;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.icon-btn:hover{background:var(--green-pale);color:var(--green-accent)}
+.messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:#f9fafe}
+.msg-date{text-align:center;font-size:12px;color:var(--text-muted)}
+.msg-in{align-self:flex-start;max-width:65%}
+.msg-out{align-self:flex-end;max-width:65%}
+.bubble{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.55}
+.msg-in .bubble{background:#fff;border:0.5px solid var(--border);border-radius:4px 14px 14px 14px}
+.msg-out .bubble{background:var(--green-accent);color:#fff;border-radius:14px 4px 14px 14px}
+.msg-img-wrap{border-radius:10px;overflow:hidden;max-width:180px;border:0.5px solid var(--border)}
+.msg-img-wrap img{width:100%;height:120px;object-fit:cover;display:block}
+.img-caption{padding:7px 10px;background:#fff;font-size:13px;color:var(--text-secondary);border-top:0.5px solid var(--border)}
+.btime{font-size:11px;color:var(--text-muted);margin-top:4px}
+.msg-out .btime{text-align:right;color:rgba(255,255,255,0.85)}
+.chat-input{padding:12px 16px;border-top:0.5px solid var(--border);display:flex;align-items:center;gap:8px;background:#fff}
+.chat-input input{flex:1;border:0.5px solid var(--border);border-radius:22px;padding:9px 16px;font-size:13px;outline:none;background:#f8faf9;font-family:'Noto Sans Thai',sans-serif}
+.send-btn{width:38px;height:38px;border-radius:50%;background:var(--green-accent);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:17px;transition:background 0.15s}
+.send-btn:hover{background:#255f3e}
+
+/* ── USER ACCESS ── */
+.ua-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.role-badge{display:inline-flex;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--green-pale);color:#256647;white-space:nowrap}
+.action-wrap{position:relative;display:inline-block}
+.ddmenu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border-radius:8px;border:0.5px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,0.1);padding:4px;z-index:100;min-width:130px;display:none}
+.ddmenu.open{display:block}
+.dditem{width:100%;text-align:left;padding:8px 12px;border:none;background:none;font-size:13px;cursor:pointer;border-radius:6px;display:flex;align-items:center;gap:8px;color:var(--text-primary);font-family:'Noto Sans Thai',sans-serif;transition:background 0.1s}
+.dditem:hover{background:var(--green-pale)}
+.dditem.danger{color:var(--red)}
+.dditem.danger:hover{background:var(--red-pale)}
+
+/* ── SETTING ── */
+.set-tabs{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:22px;gap:2px}
+.settab{padding:10px 18px;font-size:13px;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;user-select:none}
+.settab:hover{color:var(--text-primary)}
+.settab.active{color:var(--green-accent);border-bottom-color:var(--green-accent);font-weight:600}
+.set-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.set-card{background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px}
+.set-card h3{font-size:15px;font-weight:600;margin-bottom:16px;color:var(--text-primary)}
+.set-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:0.5px solid var(--border)}
+.set-row:last-child{border-bottom:none;padding-bottom:0}
+.set-icon{width:38px;height:38px;border-radius:9px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:17px;flex-shrink:0;margin-top:2px}
+.set-text{flex:1}
+.set-text h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.set-text p{font-size:11px;color:var(--text-muted);line-height:1.6}
+.set-input-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.set-input{width:66px;border:0.5px solid var(--border);border-radius:7px;padding:7px 8px;font-size:14px;text-align:center;background:#fff;outline:none;font-family:'Noto Sans Thai',sans-serif;font-weight:600}
+.set-input:focus{border-color:var(--green-accent)}
+.freeday-item{display:flex;align-items:center;justify-content:space-between;background:var(--green-bg);border-radius:9px;padding:12px 14px;margin-bottom:10px}
+.fd-info{display:flex;align-items:center;gap:10px}
+.fd-name{font-size:13px;font-weight:600;color:var(--text-primary)}
+.fd-date{font-size:11px;color:var(--text-muted);margin-top:2px}
+.trash-btn{color:var(--red);cursor:pointer;font-size:17px;transition:opacity 0.15s}
+.trash-btn:hover{opacity:0.7}
+.add-day-btn{width:100%;border:1.5px dashed var(--green-accent);border-radius:9px;padding:11px;background:transparent;color:var(--green-accent);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;font-family:'Noto Sans Thai',sans-serif;transition:background 0.15s}
+.add-day-btn:hover{background:var(--green-pale)}
+
+/* ── E-TICKETS ── */
+.tix-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.tix-card{background:#fff;border-radius:10px;border:0.5px solid var(--border);padding:16px}
+.tix-lbl{font-size:11px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.tix-val{font-size:22px;font-weight:700}
+.tix-sub{font-size:11px;color:var(--text-muted);margin-top:3px}
+
+/* ── LOGS ── */
+.logs-wrap{background:#fff;border-radius:12px;border:0.5px solid var(--border);overflow:hidden}
+
+/* ── PARK DETAIL ── */
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:13px;cursor:pointer;margin-bottom:16px;transition:color 0.15s;font-weight:500}
+.back-btn:hover{color:var(--text-accent)}
+.pd-hero{background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px;margin-bottom:16px}
+.pd-hero-top{display:grid;grid-template-columns:280px 1fr;gap:20px}
+.pd-main-img{width:280px;height:180px;border-radius:10px;object-fit:cover;display:block}
+.pd-thumbs{display:flex;gap:8px;margin-top:10px}
+.pd-thumb{width:80px;height:54px;border-radius:7px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:border-color 0.15s}
+.pd-thumb:hover{border-color:var(--green-accent)}
+.pd-thumb-more{width:80px;height:54px;border-radius:7px;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.pd-info h1{font-size:20px;font-weight:700;margin-bottom:6px;color:var(--text-primary);letter-spacing:-0.2px}
+.pd-info p{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px}
+.pd-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:14px}
+.pd-meta-item{}
+.pd-meta-lbl{font-size:12px;color:var(--text-secondary);margin-bottom:2px}
+.pd-meta-val{font-size:13px;font-weight:500}
+.pd-meta-val.phone{color:var(--red);font-weight:600}
+.pd-map-row{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:16px;padding-top:16px;border-top:0.5px solid var(--border)}
+.pd-map{width:240px;height:140px;border-radius:9px;background:#d4e8dc;overflow:hidden;position:relative;flex-shrink:0}
+.pd-map-dot{width:16px;height:16px;border-radius:50%;background:var(--green-accent);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.2);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.pd-map-bg{width:100%;height:100%;object-fit:cover;opacity:0.7}
+.pd-attractions h4{font-size:13px;font-weight:700;margin-bottom:10px}
+.pd-attr-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:0.5px solid var(--border);border-radius:9px;margin-bottom:8px}
+.pd-attr-icon{width:32px;height:32px;border-radius:8px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:15px;flex-shrink:0}
+.pd-attr-name{font-size:13px;font-weight:500}
+.pd-attr-coords{font-size:12px;color:var(--text-secondary)}
+.pd-edit-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--green-accent);color:var(--green-accent);background:#fff;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:all 0.15s;margin-top:10px}
+.pd-edit-btn:hover{background:var(--green-pale)}
+.pd-two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:16px}
+.pd-section{background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px}
+.pd-section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pd-section-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--text-primary)}
+.pd-section-link{font-size:13px;color:#256647;cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:500}
+.cap-zones{display:flex;flex-direction:column;gap:8px}
+.cap-zone{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:0.5px solid var(--border);border-radius:9px}
+.cap-zone-name{font-size:13px;font-weight:500}
+.cap-zone-sub{font-size:11px;color:var(--text-muted)}
+.cap-zone-val{font-size:13px;font-weight:700;color:var(--green-accent)}
+.cap-zones-row{display:flex;gap:8px;margin-top:8px}
+.cap-zone-sm{flex:1;padding:10px 12px;border:0.5px solid var(--border);border-radius:9px}
+.cap-zone-sm .cap-zone-val{font-size:12px}
+.rate-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.rate-meta-item{display:flex;flex-direction:column;gap:4px}
+.rate-meta-lbl{font-size:11px;color:var(--text-muted)}
+.rate-meta-val{border:0.5px solid var(--border);border-radius:7px;padding:7px 10px;font-size:12px;background:#f9fafb}
+.rate-table{width:100%;border-collapse:collapse}
+.rate-table th{font-size:11px;color:var(--text-muted);font-weight:600;padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--border)}
+.rate-table td{padding:10px 10px;border-top:0.5px solid var(--border);font-size:13px}
+.rate-table tr:hover td{background:#fafffe}
+.toggle{width:38px;height:22px;border-radius:11px;background:var(--green-accent);position:relative;cursor:pointer;flex-shrink:0}
+.toggle::after{content:'';width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:3px;right:3px;transition:right 0.2s}
+.toggle.off{background:#d4e6db}
+.toggle.off::after{right:auto;left:3px}
+.rate-vehicle{margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border)}
+.rate-vehicle-hdr{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px;font-size:11px;color:var(--text-muted);font-weight:600;padding:6px 10px;margin-bottom:4px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-day-hdr{font-size:12px;color:var(--text-muted);padding:4px 0}
+.cal-day{font-size:12px;padding:5px 0;border-radius:6px;cursor:pointer}
+.cal-day:hover{background:var(--green-pale)}
+.cal-day.today{background:var(--green-accent);color:#fff;font-weight:700}
+.cal-day.blocked{background:var(--red-pale);color:var(--red)}
+.cal-day.selected{background:var(--green-pale);color:var(--green-accent);font-weight:600}
+.cal-day.other{color:var(--text-muted)}
+.cal-event{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;background:var(--red-pale);margin-bottom:8px}
+.cal-event-name{font-size:13px;font-weight:600;color:var(--red)}
+.cal-event-date{font-size:11px;color:var(--red);opacity:0.7}
+.review-stars{display:flex;align-items:center;gap:3px;margin-bottom:4px}
+.star{color:#f5a623;font-size:16px}
+.review-score{font-size:26px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px}
+.review-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.review-cat{text-align:center}
+.review-cat-score{font-size:17px;font-weight:700;color:var(--green-accent)}
+.review-cat-lbl{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.review-cat-bar{height:4px;border-radius:2px;background:var(--border);margin-top:6px}
+.review-cat-fill{height:100%;border-radius:2px;background:var(--green-accent)}
+.review-item{padding:14px 0;border-top:0.5px solid var(--border)}
+.review-user{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.review-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.review-name{font-size:13px;font-weight:600}
+.review-date{font-size:12px;color:var(--text-secondary)}
+.review-text{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:8px}
+.review-tag{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:12px;background:var(--green-pale);color:#256647;font-weight:600;margin-right:4px}
+
+/* ── PARK EDIT ── */
+.pe-layout{display:grid;grid-template-columns:1fr 340px;gap:18px}
+.pe-section{background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px;margin-bottom:16px}
+.pe-section-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--text-primary)}
+.pe-section-icon{width:32px;height:32px;border-radius:8px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:15px;flex-shrink:0}
+.pe-map{width:100%;height:200px;border-radius:10px;background:#d4e8dc;position:relative;overflow:hidden;margin-bottom:12px}
+.pe-map-dot{width:18px;height:18px;border-radius:50%;background:var(--green-accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.2);position:absolute;top:50%;left:52%;transform:translate(-50%,-50%)}
+.pe-coord-row{display:flex;align-items:center;justify-content:space-between}
+.pe-coord-txt{font-size:12px;color:var(--text-muted)}
+.pe-edit-loc-btn{display:inline-flex;align-items:center;gap:5px;border:0.5px solid var(--border);background:#fff;border-radius:7px;padding:6px 12px;font-size:12px;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif}
+.pe-field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.pe-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.pe-field label{font-size:12px;color:var(--text-secondary);font-weight:500}
+.pe-input{border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;width:100%;transition:border-color 0.15s}
+.pe-input:focus{border-color:var(--green-accent)}
+.pe-textarea{border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;width:100%;resize:vertical;min-height:90px;transition:border-color 0.15s}
+.pe-textarea:focus{border-color:var(--green-accent)}
+.pe-input-icon{position:relative}
+.pe-input-icon i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px}
+.pe-input-icon input{padding-left:32px}
+.pe-attr-row{display:grid;grid-template-columns:1fr 1fr 38px;gap:8px;align-items:center;margin-bottom:8px}
+.pe-add-link{display:inline-flex;align-items:center;gap:5px;color:#256647;font-size:13px;cursor:pointer;font-weight:600;margin-top:4px}
+.pe-main-img-wrap{position:relative;border-radius:10px;overflow:hidden;margin-bottom:12px;border:2px dashed var(--border)}
+.pe-main-img-wrap img{width:100%;height:200px;object-fit:cover;display:block}
+.pe-upload-zone{border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer;margin-bottom:12px;transition:border-color 0.15s;background:#fafffe}
+.pe-upload-zone:hover{border-color:var(--green-accent)}
+.pe-upload-icon{font-size:24px;color:var(--text-muted);margin-bottom:6px}
+.pe-upload-txt{font-size:13px;color:var(--text-secondary)}
+.pe-upload-sub{font-size:11px;color:var(--text-muted);margin-top:3px}
+.pe-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pe-gal-item{position:relative;border-radius:8px;overflow:hidden}
+.pe-gal-item img{width:100%;height:70px;object-fit:cover;display:block}
+.pe-gal-del{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:11px}
+.del-btn{width:36px;height:36px;border:0.5px solid var(--red-pale);background:var(--red-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--red);cursor:pointer;flex-shrink:0}
+
+/* ── HAMBURGER & OVERLAY ── */
+.hamburger{display:none;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.9);font-size:22px;padding:4px;margin-right:8px;line-height:1;flex-shrink:0}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:199}
+.sidebar-overlay.show{display:block}
+.hdr-hide-sm{}
+
+/* ── TABLE SCROLL WRAPPER ── */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ── TABLET 1024px ── */
+@media(max-width:1024px){
+  :root{--sidebar-w:190px}
+  .parks-grid{grid-template-columns:repeat(2,1fr)}
+  .metrics-3{grid-template-columns:1fr 1fr}
+  .metrics-3 .m-card:last-child{grid-column:1/-1}
+  .r4{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .pd-two-col{grid-template-columns:1fr}
+  .set-grid{grid-template-columns:1fr}
+  .pe-layout{grid-template-columns:1fr}
+  .pd-hero-top{grid-template-columns:1fr}
+  .pd-main-img{width:100%}
+  .support-wrap{grid-template-columns:240px 1fr}
+  .pe-field-row{grid-template-columns:1fr}
+}
+
+/* ── MOBILE 768px ── */
+@media(max-width:768px){
+  html,body{overflow:hidden}
+  .hamburger{display:flex;align-items:center;justify-content:center}
+  .hdr-hide-sm{display:none!important}
+  .sidebar{
+    position:fixed;left:-100%;top:0;height:100vh;z-index:200;
+    width:240px;transition:left 0.25s ease;
+  }
+  .sidebar.open{left:0}
+  .sidebar-overlay.show{display:block}
+  .header{padding:0 14px;height:54px}
+  .header-left{display:flex;align-items:center;gap:0}
+  .header-left h1{font-size:13px}
+  .header-left p{display:none}
+  .content{padding:14px}
+  .stat-row{grid-template-columns:1fr 1fr;gap:8px}
+  .stat-val{font-size:18px}
+  .members-toolbar{flex-direction:column;align-items:flex-start}
+  .members-right{width:100%;flex-wrap:wrap}
+  .members-right .search-box{flex:1;min-width:140px}
+  .tabs-bar{width:100%;justify-content:stretch}
+  .tab{flex:1;justify-content:center;padding:8px 8px;font-size:12px}
+  .parks-grid{grid-template-columns:1fr}
+  .park-img{height:160px}
+  .reports-toolbar{flex-direction:column;align-items:flex-start}
+  .period-tabs{width:100%;justify-content:stretch}
+  .ptab{flex:1;text-align:center;padding:7px 8px;font-size:11px}
+  .metrics-3{grid-template-columns:1fr}
+  .metrics-3 .m-card:last-child{grid-column:auto}
+  .sub-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .stab{white-space:nowrap;flex-shrink:0}
+  .r4{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .pd-two-col{grid-template-columns:1fr}
+  .set-grid{grid-template-columns:1fr}
+  .pe-layout{grid-template-columns:1fr}
+  .support-wrap{grid-template-columns:1fr;height:calc(100vh - 90px)}
+  .chat-left{display:none}
+  .chat-left.show{display:flex;position:fixed;inset:0;z-index:150;width:100%;border-right:none}
+  .ua-hdr{flex-wrap:wrap;gap:10px}
+  .filter-row{flex-wrap:wrap}
+  .filter-row .search-box{flex:1;min-width:100%}
+  .filter-sel{flex:1;min-width:calc(50% - 4px)}
+  .table-wrap{overflow-x:auto}
+  .data-table{min-width:600px}
+  .table-footer{flex-direction:column;gap:8px;align-items:flex-start}
+  .pd-hero-top{grid-template-columns:1fr}
+  .pd-main-img{width:100%;height:200px}
+  .pd-map-row{grid-template-columns:1fr}
+  .pd-map{width:100%}
+  .pd-thumbs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .pd-thumb{flex-shrink:0}
+  .pd-meta-grid{grid-template-columns:1fr 1fr}
+  .set-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .settab{white-space:nowrap;flex-shrink:0}
+  .rate-meta{grid-template-columns:1fr 1fr}
+  .pe-field-row{grid-template-columns:1fr}
+  .pe-gallery{grid-template-columns:repeat(3,1fr)}
+  .tix-stats{grid-template-columns:1fr 1fr}
+  .review-cats{grid-template-columns:1fr 1fr}
+  .cap-zones-row{flex-direction:column}
+  .cap-zone-sm{flex:none}
+  .page-title{font-size:17px}
+  .back-btn{margin-bottom:12px}
+}
+
+/* ── SMALL MOBILE 480px ── */
+@media(max-width:480px){
+  .stat-row{grid-template-columns:1fr}
+  .r4{grid-template-columns:1fr}
+  .tix-stats{grid-template-columns:1fr}
+  .review-cats{grid-template-columns:1fr 1fr}
+  .pd-meta-grid{grid-template-columns:1fr}
+  .rate-meta{grid-template-columns:1fr}
+  .pe-attr-row{grid-template-columns:1fr 1fr 38px}
+  .members-right{flex-direction:column}
+  .members-right .search-box{width:100%}
+  .members-right .filter-sel{width:100%}
+  .parks-grid{grid-template-columns:1fr}
+}
+
+/* ── WALK-IN POS ── */
+.pos-layout{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.pos-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:22px;margin-bottom:16px}
+.pos-section-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:18px;color:var(--text-primary)}
+.pos-section-icon{color:var(--green-accent);font-size:18px}
+.pos-field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pos-field{display:flex;flex-direction:column;gap:5px}
+.pos-label{font-size:13px;color:var(--text-primary);font-weight:500}
+.pos-input{border:0.5px solid var(--border);border-radius:9px;padding:10px 14px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;width:100%;transition:border-color 0.15s}
+.pos-input:focus{border-color:var(--green-accent)}
+.pos-select{border:0.5px solid var(--border);border-radius:9px;padding:10px 14px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;width:100%;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238aaa96' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;transition:border-color 0.15s}
+.pos-select:focus{border-color:var(--green-accent)}
+.pos-date-wrap{position:relative}
+.pos-date-wrap i{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:16px;pointer-events:none}
+/* Nationality sections */
+.pos-nat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.pos-nat-col h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+/* Ticket counter cards */
+.pos-ticket-card{border:0.5px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;transition:border-color 0.15s}
+.pos-ticket-card:hover{border-color:var(--green-accent)}
+.pos-ticket-left{}
+.pos-ticket-name{font-size:14px;font-weight:600;margin-bottom:2px;color:var(--text-primary)}
+.pos-ticket-sub{font-size:12px;color:var(--text-muted);font-weight:400}
+.pos-ticket-price{font-size:15px;font-weight:700;color:var(--green-accent);margin-top:6px}
+.pos-counter{display:flex;align-items:center;gap:12px}
+.pos-counter-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-secondary);transition:all 0.15s;user-select:none;flex-shrink:0}
+.pos-counter-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
+.pos-counter-btn.plus{background:var(--green-accent);border-color:var(--green-accent);color:#fff}
+.pos-counter-btn.plus:hover{background:#255f3e}
+.pos-counter-btn.disabled{opacity:0.45;cursor:not-allowed}
+.pos-counter-val{font-size:16px;font-weight:700;min-width:28px;text-align:center;color:var(--text-primary)}
+/* Special categories */
+.pos-special-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pos-special-card{border:0.5px solid var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all 0.15s}
+.pos-special-card:hover{border-color:var(--green-accent);background:var(--green-pale)}
+.pos-special-card.selected{border-color:var(--green-accent);background:var(--green-pale)}
+.pos-special-icon{font-size:22px;color:var(--text-muted);margin-bottom:6px}
+.pos-special-name{font-size:12px;color:var(--text-secondary);font-weight:500}
+/* Vehicle */
+.pos-vehicle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pos-vehicle-card{border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:10px}
+.pos-vehicle-card:hover{border-color:var(--green-accent);background:var(--green-pale)}
+.pos-vehicle-card.selected{border-color:var(--green-accent);background:var(--green-pale)}
+.pos-vehicle-icon{font-size:20px;color:var(--text-secondary)}
+.pos-vehicle-name{font-size:13px;font-weight:600;margin-bottom:1px}
+.pos-vehicle-price{font-size:11px;color:var(--text-muted)}
+/* Stepper sidebar */
+.pos-stepper{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:22px;position:sticky;top:0}
+.pos-step{display:flex;align-items:flex-start;gap:12px;padding:10px 0;position:relative}
+.pos-step:not(:last-child)::after{content:'';position:absolute;left:17px;top:46px;width:2px;height:calc(100% - 10px);background:var(--border)}
+.pos-step.done::after{background:var(--green-accent)}
+.pos-step-num{width:34px;height:34px;border-radius:50%;background:var(--green-pale);color:var(--green-accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;border:2px solid var(--green-pale);z-index:1}
+.pos-step.active .pos-step-num{background:var(--green-accent);color:#fff;border-color:var(--green-accent)}
+.pos-step.done .pos-step-num{background:var(--green-accent);color:#fff;border-color:var(--green-accent)}
+.pos-step-title{font-size:13px;font-weight:600;margin-bottom:2px;color:var(--text-primary)}
+.pos-step.active .pos-step-title{color:var(--green-accent);font-weight:700}
+.pos-step-sub{font-size:12px;color:var(--text-muted);line-height:1.4}
+.pos-next-btn{width:100%;background:var(--green-dark);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;margin-top:18px;transition:background 0.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pos-next-btn:hover{background:#255f3e}
+.pos-back-link{text-align:center;margin-top:12px;font-size:13px;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.pos-back-link:hover{color:var(--green-accent)}
+/* Step 2 – visitor forms */
+.pos-visitor-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:22px;margin-bottom:14px}
+.pos-visitor-hdr{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.pos-scan-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #256647;color:#256647;background:#fff;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:all 0.15s;white-space:nowrap;flex-shrink:0}
+.pos-scan-btn:hover{background:var(--green-pale)}
+.pos-id-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.pos-id-row .pos-input{flex:1}
+.pos-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pos-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pos-required{color:#c62828;margin-left:2px;font-weight:700}
+.pos-age-badge{font-size:12px;color:var(--text-muted);font-weight:400}
+/* Step 3 – payment */
+.pos-summary-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:22px;margin-bottom:14px}
+.pos-summary-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.pos-summary-row:last-child{border-bottom:none}
+.pos-summary-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-size:16px;font-weight:700;color:var(--text-primary)}
+.pos-pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pos-pay-card{border:1.5px solid var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all 0.15s}
+.pos-pay-card:hover{border-color:var(--green-accent)}
+.pos-pay-card.selected{border-color:var(--green-accent);background:var(--green-pale)}
+.pos-pay-icon{font-size:24px;color:var(--text-secondary);margin-bottom:6px}
+.pos-pay-card.selected .pos-pay-icon{color:#256647}
+.pos-pay-name{font-size:12px;font-weight:600;color:var(--text-secondary)}
+.pos-pay-card.selected .pos-pay-name{color:#256647}
+.pos-qr-box{text-align:center;padding:20px;border:1.5px dashed var(--border);border-radius:12px;margin-top:14px}
+.pos-qr-img{width:140px;height:140px;background:var(--green-bg);border-radius:8px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:48px}
+/* Success modal */
+.pos-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:300;display:none;align-items:center;justify-content:center}
+.pos-modal-overlay.show{display:flex}
+.pos-modal{background:#fff;border-radius:18px;padding:36px 32px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.pos-modal-icon{width:72px;height:72px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:36px;color:var(--green-accent)}
+.pos-modal h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.pos-modal p{font-size:14px;color:var(--text-muted);margin-bottom:24px;line-height:1.6}
+.pos-modal-btns{display:flex;gap:10px;justify-content:center}
+/* Responsive POS */
+@media(max-width:900px){
+  .pos-layout{grid-template-columns:1fr}
+  .pos-nat-grid{grid-template-columns:1fr}
+  .pos-stepper{position:relative;top:auto;order:-1}
+  .pos-vehicle-grid{grid-template-columns:1fr 1fr}
+  .pos-special-grid{grid-template-columns:1fr 1fr}
+  .pos-pay-methods{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .pos-field-row{grid-template-columns:1fr}
+  .pos-3col{grid-template-columns:1fr}
+  .pos-2col{grid-template-columns:1fr}
+  .pos-vehicle-grid{grid-template-columns:1fr}
+  .pos-special-grid{grid-template-columns:1fr 1fr}
+  .pos-pay-methods{grid-template-columns:1fr}
+  .pos-id-row{flex-direction:column;align-items:stretch}
+}
+
+/* ── CHECK-IN PAGE ── */
+.ci-layout{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+.ci-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:22px}
+/* Scanner */
+.ci-scanner-viewport{width:100%;aspect-ratio:4/3;background:#2d3d30;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ci-scanner-bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(255,255,255,0.02) 30px,rgba(255,255,255,0.02) 31px),repeating-linear-gradient(90deg,transparent,transparent 30px,rgba(255,255,255,0.02) 30px,rgba(255,255,255,0.02) 31px)}
+.ci-scanner-frame{position:absolute;width:200px;height:200px}
+.ci-frame-corner{position:absolute;width:28px;height:28px;border-color:var(--green-light);border-style:solid}
+.ci-frame-corner.tl{top:0;left:0;border-width:3px 0 0 3px;border-radius:4px 0 0 0}
+.ci-frame-corner.tr{top:0;right:0;border-width:3px 3px 0 0;border-radius:0 4px 0 0}
+.ci-frame-corner.bl{bottom:0;left:0;border-width:0 0 3px 3px;border-radius:0 0 0 4px}
+.ci-frame-corner.br{bottom:0;right:0;border-width:0 3px 3px 0;border-radius:0 0 4px 0}
+.ci-scan-line{position:absolute;width:180px;height:2px;background:linear-gradient(90deg,transparent,var(--green-light),transparent);animation:scanline 2s ease-in-out infinite;top:50%;left:50%;transform:translate(-50%,-50%)}
+@keyframes scanline{0%,100%{top:30%}50%{top:70%}}
+.ci-qr-icon{position:absolute;opacity:0.5}
+.ci-qr-icon svg{width:60px;height:60px}
+.ci-scanner-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.55);color:#fff;font-size:12px;padding:6px 14px;border-radius:20px;white-space:nowrap;backdrop-filter:blur(4px)}
+.ci-entrance-badge{background:rgba(255,255,255,0.12);color:#fff;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;position:absolute;top:12px;right:12px;backdrop-filter:blur(4px)}
+.ci-manual-row{display:flex;gap:10px;align-items:center}
+.ci-manual-row input{flex:1;border:0.5px solid var(--border);border-radius:9px;padding:10px 14px;font-size:13px;outline:none;font-family:'Noto Sans Thai',sans-serif;background:#fff}
+.ci-manual-row input:focus{border-color:var(--green-accent)}
+.ci-manual-label{font-size:13px;color:var(--text-secondary);margin-bottom:8px}
+/* Recent list */
+.ci-right-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ci-recent-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border)}
+.ci-recent-item:last-child{border-bottom:none}
+.ci-avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--green-accent)}
+.ci-avatar img{width:100%;height:100%;object-fit:cover}
+.ci-recent-name{font-size:13px;font-weight:600;margin-bottom:2px;color:var(--text-primary)}
+.ci-recent-ref{font-size:12px;color:var(--text-muted)}
+.ci-badge-checkin{background:#e8f5ee;color:#1a5c38;border-radius:6px;padding:3px 12px;font-size:12px;font-weight:700}
+.ci-badge-invalid{background:var(--red-pale);color:#c62828;border-radius:6px;padding:3px 12px;font-size:12px;font-weight:700}
+/* Status bar */
+.ci-status-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.ci-offline-pill{display:flex;align-items:center;gap:7px;background:#fff;border:0.5px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--text-secondary)}
+.ci-offline-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}
+.ci-sync-btn{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:background 0.15s}
+.ci-sync-btn:hover{background:#c62828}
+/* Bottom stats */
+.ci-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+.ci-stat-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:20px}
+.ci-stat-hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--text-primary)}
+.ci-stat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ci-stat-icon.green{background:var(--green-pale);color:var(--green-accent)}
+.ci-stat-icon.red{background:var(--red-pale);color:var(--red)}
+.ci-stat-val{font-size:26px;font-weight:700;margin-bottom:4px;color:var(--text-primary);letter-spacing:-0.5px}
+.ci-stat-sub{font-size:13px;color:var(--text-secondary);margin-bottom:10px}
+.ci-progress-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.ci-progress-fill{height:100%;border-radius:3px;background:var(--green-accent);transition:width 0.6s ease}
+
+/* ── CHECKED-IN MODAL ── */
+.ci-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
+.ci-modal-overlay.show{display:flex}
+.ci-modal{background:#fff;border-radius:20px;width:100%;max-width:780px;box-shadow:0 24px 80px rgba(0,0,0,0.18);overflow:hidden;display:flex;flex-direction:column}
+.ci-modal-header{padding:22px 24px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ci-modal-title-row{display:flex;align-items:center;gap:12px}
+.ci-modal-check{width:40px;height:40px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:20px;flex-shrink:0}
+.ci-modal-title{font-size:18px;font-weight:700;color:var(--text-primary)}
+.ci-modal-subtitle{font-size:13px;color:var(--text-secondary);margin-top:3px}
+.ci-modal-close{width:32px;height:32px;border-radius:50%;background:var(--green-bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:16px;flex-shrink:0;transition:background 0.15s}
+.ci-modal-close:hover{background:var(--border)}
+.ci-modal-body{padding:22px 24px;display:grid;grid-template-columns:1fr 260px;gap:20px;overflow-y:auto;max-height:70vh}
+.ci-modal-section-lbl{font-size:12px;font-weight:700;color:var(--green-accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
+.ci-modal-main-card{border:0.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.ci-modal-main-name{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--text-primary)}
+.ci-modal-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ci-modal-meta-item{}
+.ci-modal-meta-lbl{font-size:12px;color:var(--text-secondary);margin-bottom:2px}
+.ci-modal-meta-val{font-size:13px;font-weight:500}
+.ci-companion-item{display:flex;align-items:center;justify-content:space-between;border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.ci-companion-left{display:flex;align-items:center;gap:10px}
+.ci-companion-name{font-size:13px;font-weight:600;color:var(--text-primary)}
+.ci-companion-sub{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.ci-companion-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px;background:var(--green-pale);color:var(--green-accent)}
+/* Right side */
+.ci-location-card{background:var(--green-bg);border-radius:12px;padding:14px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px}
+.ci-location-icon{width:36px;height:36px;border-radius:9px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:17px;flex-shrink:0;margin-top:2px}
+.ci-location-lbl{font-size:12px;color:var(--text-secondary);margin-bottom:2px}
+.ci-location-name{font-size:15px;font-weight:700}
+.ci-location-time{font-size:13px;color:var(--text-secondary)}
+.ci-order-card{border:0.5px solid var(--border);border-radius:12px;padding:16px}
+.ci-order-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ci-order-title{font-size:14px;font-weight:600;color:var(--text-primary)}
+.ci-order-count{font-size:12px;color:var(--text-muted)}
+.ci-order-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:0.5px solid var(--border);font-size:13px}
+.ci-order-total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0 0;font-size:15px;font-weight:700;border-top:1.5px solid var(--border);margin-top:4px;color:var(--text-primary)}
+.ci-order-total-val{color:var(--green-accent);font-size:18px}
+.ci-order-txn{font-size:12px;color:var(--text-secondary);margin-top:6px;display:flex;justify-content:space-between}
+.ci-last-scan{font-size:13px;color:var(--text-secondary);margin-top:14px;display:flex;align-items:center;gap:5px}
+.ci-modal-footer{padding:16px 24px;border-top:0.5px solid var(--border);display:flex;gap:12px}
+.ci-footer-secondary{flex:1;background:var(--green-bg);color:var(--text-primary);border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:background 0.15s}
+.ci-footer-secondary:hover{background:var(--border)}
+.ci-footer-primary{flex:2;background:var(--green-dark);color:#fff;border:none;border-radius:10px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:background 0.15s}
+.ci-footer-primary:hover{background:#255f3e}
+
+/* Responsive Check-in */
+@media(max-width:900px){
+  .ci-layout{grid-template-columns:1fr}
+  .ci-stats-row{grid-template-columns:1fr 1fr}
+  .ci-stats-row .ci-stat-card:last-child{grid-column:1/-1}
+  .ci-modal-body{grid-template-columns:1fr}
+  .ci-modal{max-width:560px}
+}
+@media(max-width:600px){
+  .ci-stats-row{grid-template-columns:1fr}
+  .ci-manual-row{flex-direction:column;align-items:stretch}
+  .ci-status-bar{justify-content:flex-start}
+  .ci-modal-body{padding:16px}
+  .ci-modal-header{padding:16px}
+  .ci-modal-footer{padding:12px 16px;flex-direction:column}
+  .ci-footer-primary,.ci-footer-secondary{flex:none}
+  .ci-modal-meta{grid-template-columns:1fr}
+  .ci-modal-title{font-size:17px}
+}
+
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ── GLOBAL TYPOGRAPHY HIERARCHY ── */
+h1,h2,h3,h4{color:var(--text-primary);letter-spacing:-0.1px}
+p,span,li{line-height:1.55}
+/* Card section headers — consistent across all cards */
+.card-title{font-size:15px;font-weight:600;color:var(--text-primary)}
+.card-label{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px}
+.card-value{font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px}
+.card-sub{font-size:13px;color:var(--text-muted)}
+/* Dividers between major sections */
+.section-divider{height:1px;background:var(--border);margin:20px 0}
+/* Sidebar nav section label */
+.sidebar-section-label{padding:16px 16px 6px;font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:0.8px;text-transform:uppercase;display:block}
+/* System Logs bottom item consistent with white sidebar */
+.sidebar-bottom .nav-item{color:var(--text-secondary)}
+.sidebar-bottom .nav-item:hover{background:var(--green-pale);color:var(--text-primary)}
+.sidebar-bottom .nav-item.active{color:var(--green-accent)}
+/* Ensure mobile sidebar also white */
+@media(max-width:768px){
+  .sidebar{background:#fff}
+  .hamburger{color:rgba(255,255,255,0.9)}
+}
+
+/* ── MEMBER DETAIL PAGE ── */
+.mp-layout{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.mp-profile-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:24px;margin-bottom:16px}
+.mp-avatar{width:80px;height:80px;border-radius:14px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--text-muted);flex-shrink:0}
+.mp-name{font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.mp-since{font-size:13px;color:var(--text-muted)}
+.mp-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.mp-meta-item{display:flex;align-items:flex-start;gap:10px}
+.mp-meta-icon{width:34px;height:34px;border-radius:8px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:15px;flex-shrink:0;margin-top:1px}
+.mp-meta-lbl{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px}
+.mp-meta-val{font-size:13px;font-weight:500;color:var(--text-primary)}
+.mp-address-row{margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border);display:flex;align-items:flex-start;gap:10px}
+.mp-section-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:20px;margin-bottom:16px}
+.mp-section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.mp-section-title{font-size:15px;font-weight:600;color:var(--text-primary)}
+.mp-log-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:0.5px solid var(--border)}
+.mp-log-row:first-child{border-top:none;padding-top:0}
+.mp-log-icon{width:36px;height:36px;border-radius:9px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:16px;flex-shrink:0}
+.mp-log-event{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:2px}
+.mp-log-detail{font-size:12px;color:var(--text-muted)}
+.mp-log-time{font-size:12px;color:var(--text-muted);margin-left:auto;text-align:right;flex-shrink:0}
+.mp-stat-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:20px;margin-bottom:14px}
+.mp-stat-num{font-size:28px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px;margin:8px 0 4px}
+.mp-stat-unit{font-size:14px;font-weight:400;color:var(--text-muted)}
+.mp-progress{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:10px}
+.mp-progress-fill{height:100%;border-radius:3px;background:var(--green-accent)}
+.mp-security-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:var(--green-pale)}
+.mp-tag-pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--green-pale);color:var(--text-accent);margin:3px 4px 3px 0;cursor:default}
+.mp-pdpa-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:0.5px solid var(--border)}
+.mp-pdpa-row:first-child{border-top:none;padding-top:0}
+.mp-version-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700;background:#e8f5ee;color:var(--green-accent);font-family:monospace}
+@media(max-width:900px){.mp-layout{grid-template-columns:1fr}.mp-meta-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.mp-meta-grid{grid-template-columns:1fr}}
+
+/* ── USER ADD/EDIT PAGE ── */
+.uf-layout{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:start}
+.uf-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:24px;margin-bottom:16px}
+.uf-card-title{font-size:15px;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:9px;margin-bottom:20px}
+.uf-card-title-icon{width:32px;height:32px;border-radius:8px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:15px;flex-shrink:0}
+.uf-avatar-box{width:110px;height:110px;border-radius:14px;background:var(--green-pale);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);cursor:pointer;border:2px dashed var(--border);transition:border-color 0.15s;flex-shrink:0}
+.uf-avatar-box:hover{border-color:var(--green-accent)}
+.uf-avatar-box i{font-size:32px;margin-bottom:4px}
+.uf-avatar-lbl{font-size:11px;color:var(--text-muted)}
+.uf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.uf-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.uf-grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.uf-field{display:flex;flex-direction:column;gap:5px}
+.uf-label{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.uf-req{color:var(--red);margin-left:2px}
+.uf-input{border:0.5px solid var(--border);border-radius:9px;padding:10px 13px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;width:100%;transition:border-color 0.15s}
+.uf-input:focus{border-color:var(--green-accent)}
+.uf-select{border:0.5px solid var(--border);border-radius:9px;padding:10px 13px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;width:100%;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234e6b5a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.uf-select:focus{border-color:var(--green-accent)}
+.uf-date-wrap{position:relative}
+.uf-date-wrap i{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none}
+.uf-age-badge{font-size:11px;color:var(--text-muted);margin-left:6px;font-weight:400}
+.uf-section-title{font-size:13px;font-weight:700;color:var(--green-accent);margin:18px 0 12px;padding-bottom:6px;border-bottom:0.5px solid var(--border)}
+.uf-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;background:var(--green-pale);color:var(--text-accent);font-size:12px;font-weight:600;margin:3px 4px 3px 0}
+.uf-tag-del{cursor:pointer;color:var(--text-muted);font-size:14px;line-height:1;transition:color 0.1s}
+.uf-tag-del:hover{color:var(--red)}
+.uf-park-search{border:0.5px solid var(--border);border-radius:9px;padding:10px 13px 10px 36px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;width:100%;position:relative}
+.uf-park-search:focus{border-color:var(--green-accent)}
+.uf-search-wrap{position:relative}
+.uf-search-wrap i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px}
+.uf-hint{font-size:12px;color:var(--text-muted);margin-top:6px}
+.uf-summary-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.uf-summary-item:last-child{border-bottom:none}
+.uf-summary-lbl{color:var(--text-muted);font-size:12px}
+.uf-summary-val{color:var(--text-primary);font-weight:500;text-align:right;max-width:160px;word-break:break-all}
+@media(max-width:900px){.uf-layout{grid-template-columns:1fr}.uf-grid3{grid-template-columns:1fr 1fr}.uf-grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.uf-grid2{grid-template-columns:1fr}.uf-grid3{grid-template-columns:1fr}.uf-grid4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="6" r="3" fill="#c8a84b"/>
+          <path d="M2 20 L8 8 L12 14 L16 6 L22 20Z" fill="rgba(255,255,255,0.85)"/>
+        </svg>
+      </div>
+      <h2>National<br>Parks HQ</h2>
+      <p>System Administrator</p>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item" data-page="parks" onclick="navigate('parks')"><i class="ti ti-mountain"></i> Park</div>
+      <div class="nav-item" data-page="etickets" onclick="navigate('etickets')"><i class="ti ti-ticket"></i> E-Tickets</div>
+      <div class="nav-item" data-page="walkin" onclick="navigate('walkin')"><i class="ti ti-shopping-cart"></i> Walk-in POS</div>
+      <div class="nav-item" data-page="checkin" onclick="navigate('checkin')"><i class="ti ti-qrcode"></i> Check-in</div>
+      <div class="nav-item active" data-page="members" onclick="navigate('members')"><i class="ti ti-users"></i> Members</div>
+      <div class="nav-item" data-page="reports" onclick="navigate('reports')"><i class="ti ti-chart-bar"></i> Reports</div>
+      <div class="nav-item" data-page="support" onclick="navigate('support')"><i class="ti ti-headset"></i> Tourist Support</div>
+      <div class="nav-item" data-page="useraccess" onclick="navigate('useraccess')"><i class="ti ti-shield-check"></i> User Access</div>
+      <div class="nav-item" data-page="setting" onclick="navigate('setting')"><i class="ti ti-settings"></i> Setting</div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="nav-item" data-page="logs" onclick="navigate('logs')"><i class="ti ti-clipboard-list"></i> System Logs</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <div class="header">
+      <div class="header-left">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <h1>อุทยานแห่งชาติห้วยเขากระดง</h1>
+        <p>ระบบจัดการกรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช</p>
+      </div>
+      <div class="header-right">
+        <div class="hdr-icon"><i class="ti ti-bell"></i></div>
+        <div class="hdr-icon hdr-hide-sm"><i class="ti ti-headphones"></i></div>
+        <div class="hdr-avatar">T</div>
+        <div class="hdr-user hdr-hide-sm">Teerawat <small>Admin</small></div>
+        <i class="ti ti-chevron-down hdr-hide-sm" style="color:rgba(255,255,255,0.8);font-size:13px"></i>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ═══ MEMBERS ═══ -->
+      <div class="page active" id="page-members">
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ti ti-users"></i></div>
+            <div><div class="stat-val">12,150</div><div class="stat-lbl">ผู้ใช้งานทั่วไปทั้งหมด</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ti ti-building"></i></div>
+            <div><div class="stat-val">2,152</div><div class="stat-lbl">ผู้ใช้งานบริษัทั้งหมด</div></div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:18px">
+          <div class="members-toolbar">
+            <div class="tabs-bar">
+              <div class="tab active" id="tab-g" onclick="switchMemberTab('g')"><i class="ti ti-users" style="font-size:14px"></i> ผู้ใช้ทั่วไป</div>
+              <div class="tab" id="tab-b" onclick="switchMemberTab('b')"><i class="ti ti-building" style="font-size:14px"></i> ผู้ใช้งานบริษัท <span class="badge">12</span></div>
+            </div>
+            <div class="members-right">
+              <div class="search-box" style="width:230px"><i class="ti ti-search"></i><input placeholder="ค้นหาชื่อ อีเมล รหัสประจำตัว"></div>
+              <select class="filter-sel"><option>สถานะ</option><option>ใช้งาน</option><option>ระงับ</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>รหัสประจำตัว</th><th>ชื่อผู้ใช้งาน</th><th>เบอร์โทรศัพท์</th><th>อีเมล</th><th>สถานะ</th><th>ตัวเลือก</th></tr></thead>
+              <tbody id="mem-body"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span>Showing 1-10 of 82,410 Record</span>
+            <div class="pagination">
+              <div class="pg-btn"><i class="ti ti-chevron-left" style="font-size:12px"></i></div>
+              <div class="pg-btn active">1</div>
+              <div class="pg-btn">2</div>
+              <div class="pg-btn">3</div>
+              <div class="pg-btn" style="border:none;background:none">…</div>
+              <div class="pg-btn">2060</div>
+              <div class="pg-btn"><i class="ti ti-chevron-right" style="font-size:12px"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PARKS ═══ -->
+      <div class="page" id="page-parks">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px">
+          <div>
+            <div class="page-title">ข้อมูลอุทยาน</div>
+            <div class="page-sub">เลือกอุทยานแห่งชาติ วนอุทยาน สวนพฤกษศาสตร์และสวนรุกขชาต เพื่อจัดการข้อมูล โควต้า และราคา</div>
+          </div>
+          <button class="btn-primary"><i class="ti ti-plus"></i> สร้างอุทยานใหม่</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <div class="search-box" style="flex:1"><i class="ti ti-search"></i><input placeholder="ค้นหาอุทยาน..."></div>
+          <select class="filter-sel"><option>จังหวัด</option></select>
+          <select class="filter-sel"><option>สถานะ</option></select>
+        </div>
+        <div class="parks-grid" id="parks-grid"></div>
+      </div>
+
+      <!-- ═══ REPORTS ═══ -->
+      <div class="page" id="page-reports">
+        <div class="reports-toolbar">
+          <div class="period-tabs">
+            <div class="ptab" onclick="setPT(this)">รายเดือน</div>
+            <div class="ptab" onclick="setPT(this)">ไตรมาส</div>
+            <div class="ptab" onclick="setPT(this)">รายปี</div>
+            <div class="ptab active" onclick="setPT(this)">กำหนดเอง</div>
+          </div>
+          <div class="date-range"><i class="ti ti-calendar"></i> 20 ก.พ. 2569 → 20 ก.พ. 2569</div>
+        </div>
+        <div class="metrics-3">
+          <div class="m-card">
+            <div class="m-lbl"><i class="ti ti-device-desktop" style="font-size:14px"></i> Online Sales</div>
+            <div class="m-val">฿ 1,000.00</div>
+            <div class="m-sub">ยอดที่จองและชำระเงินผ่านแอปฯ/เว็บ (เข้าระบบผ่าน Gateway แล้ว)</div>
+            <div style="display:flex;gap:16px;margin-top:10px;font-size:12px">
+              <span><b>10</b> ซื้อตั๋วออนไลน์รวม</span>
+              <span style="color:var(--green-accent)"><b>8/10</b> เช็คอินแล้ว</span>
+            </div>
+          </div>
+          <div class="m-card">
+            <div class="m-lbl"><i class="ti ti-walk" style="font-size:14px"></i> Walk-in Sales</div>
+            <div class="m-val">฿ 2,000.00</div>
+            <div class="m-sub">ยอดที่เก้าหน้าที่ขายผ่านหน้าจอบน POS และรับเงินผ่าน QR</div>
+            <div style="display:flex;gap:16px;margin-top:10px;font-size:12px">
+              <span><b>25</b> จำนวนตั๋วผู้เยี่ยมชม</span>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:6px;font-size:11px;color:var(--text-muted)">
+              <span>฿1,200 ชำระเงินสด</span>
+              <span>฿800 ชำระออนไลน์</span>
+            </div>
+          </div>
+          <div class="m-card dark">
+            <div class="m-lbl"><i class="ti ti-cash" style="font-size:14px"></i> Total Revenue</div>
+            <div class="m-val">฿ 2,800.00</div>
+            <div class="m-sub">ยอดขายรวมประจำวัน (Online Checkin + Walk-in Sale)</div>
+            <div style="margin-top:12px;background:rgba(255,255,255,0.1);border-radius:7px;padding:10px;font-size:11px">
+              <span style="color:#fff;font-size:16px;font-weight:700">33</span>
+              <span style="color:rgba(255,255,255,0.6)"> รันตั๋วทั้งหมด</span><br>
+              <span style="color:rgba(255,255,255,0.8);font-size:10px">เลขรันตั๋วเริ่มต้น TKC6500 - TKC6533</span>
+            </div>
+          </div>
+        </div>
+        <div class="sub-tabs">
+          <div class="stab active" onclick="setST(this)"><i class="ti ti-device-mobile" style="font-size:13px"></i> รายงานผู้ใช้งานแอปพลิเคชัน</div>
+          <div class="stab" onclick="setST(this)"><i class="ti ti-ticket" style="font-size:13px"></i> รายงานการซื้อตั๋ว</div>
+          <div class="stab" onclick="setST(this)"><i class="ti ti-cash" style="font-size:13px"></i> รายงานการชำระเงิน</div>
+        </div>
+        <div class="r4">
+          <div class="rc"><div class="rc-lbl"><i class="ti ti-users" style="font-size:13px"></i> ผู้ที่ใช้งานอยู่ทั้งหมด</div><div class="rc-val">42,850</div></div>
+          <div class="rc"><div class="rc-lbl"><i class="ti ti-clock" style="font-size:13px"></i> ระยะเวลาใช้งานเฉลี่ย</div><div class="rc-val" style="font-size:15px">2 ชม. 24 นาที</div></div>
+          <div class="rc"><div class="rc-lbl"><i class="ti ti-download" style="font-size:13px"></i> ยอดดาวน์โหลดแอป</div><div class="rc-val">8,422</div></div>
+          <div class="rc hl"><div class="rc-lbl"><i class="ti ti-bolt" style="font-size:13px"></i> เวลาที่มีการใช้งานสูงสุด</div><div class="rc-val">10:00 – 12:00</div></div>
+        </div>
+        <div class="two-col">
+          <div class="chart-box">
+            <div class="chart-title">จำนวนผู้ใช้รายวัน - 30 วันที่ผ่านมา</div>
+            <div class="bars-wrap" id="bar-wrap"></div>
+            <div class="bar-xlabels" id="bar-xlbls"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">สัดส่วนผู้ใช้ตามแพลตฟอร์ม</div>
+            <div class="plat-list">
+              <div class="plat-row"><div class="plat-name">iOS</div><div class="plat-track"><div class="plat-fill" style="width:58%"></div></div><div class="plat-pct">58%</div></div>
+              <div class="plat-row"><div class="plat-name">Android</div><div class="plat-track"><div class="plat-fill" style="width:34%;background:#9fd4b8"></div></div><div class="plat-pct">34%</div></div>
+              <div class="plat-row"><div class="plat-name">Web</div><div class="plat-track"><div class="plat-fill" style="width:8%;background:#c8e8d6"></div></div><div class="plat-pct">8%</div></div>
+            </div>
+            <div style="margin-top:16px;font-size:11px;color:var(--text-muted);line-height:1.7;background:var(--green-bg);border-radius:7px;padding:10px">
+              หมายเหตุ: การเข้าถึงผ่านอุปกรณ์เคลื่อนที่ (Mobile) คิดเป็น 92% ของปริมาณการใช้งานทั้งหมด
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:10px;border:0.5px solid var(--border);padding:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span style="font-size:14px;font-weight:700">5 อันดับอุทยานที่เข้าชมมากที่สุด</span>
+            <a style="font-size:12px;color:var(--green-accent);cursor:pointer">ดูทั้งหมด →</a>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ชื่ออุทยาน</th><th>จำนวนผู้เข้าชม (คน)</th><th>อัตราการจอง</th><th>แนวโน้ม</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#cde8d6"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=80&h=80&fit=crop" style="width:100%;height:100%;object-fit:cover"></div>อ่าวพังงา</div></td><td>45,210</td><td>62%</td><td style="color:var(--green-accent);font-size:16px"><i class="ti ti-trending-up"></i></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#cde8d6"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=80&h=80&fit=crop" style="width:100%;height:100%;object-fit:cover"></div>เขาใหญ่</div></td><td>38,940</td><td>54%</td><td style="color:var(--green-accent);font-size:16px"><i class="ti ti-trending-up"></i></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#cde8d6"><img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=80&h=80&fit=crop" style="width:100%;height:100%;object-fit:cover"></div>ดอยอินทนนท์</div></td><td>31,200</td><td>48%</td><td style="color:var(--green-accent);font-size:16px"><i class="ti ti-trending-up"></i></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#cde8d6"><img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=80&h=80&fit=crop" style="width:100%;height:100%;object-fit:cover"></div>เอราวัณ</div></td><td>28,500</td><td>71%</td><td style="color:var(--green-accent);font-size:16px"><i class="ti ti-trending-up"></i></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:7px;overflow:hidden;flex-shrink:0;background:#cde8d6"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=80&h=80&fit=crop" style="width:100%;height:100%;object-fit:cover"></div>เขาสก</div></td><td>22,180</td><td>39%</td><td style="color:#974f00;font-size:16px"><i class="ti ti-trending-down"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ TOURIST SUPPORT ═══ -->
+      <div class="page" id="page-support">
+        <div class="support-wrap">
+          <div class="chat-left">
+            <div class="chat-left-hdr">
+              <h3>Tourist Support</h3>
+              <div class="chat-search-box"><i class="ti ti-search"></i><input placeholder="Search visitors..."></div>
+            </div>
+            <div class="chat-list">
+              <div class="chat-item active" onclick="selectChat(this)">
+                <div class="c-avatar" style="background:#dce8f0;color:#2d6a7d">AN<div class="c-online"></div></div>
+                <div class="c-meta">
+                  <div class="c-name">Ananya Somchai <span class="c-time">Just now</span></div>
+                  <div class="c-preview">ส่งพิกัด</div>
+                </div>
+              </div>
+              <div class="chat-item" onclick="selectChat(this)">
+                <div class="c-avatar" style="background:#e0d4ec;color:#5a3d8a">RC</div>
+                <div class="c-meta">
+                  <div class="c-name">Robert Chen <span class="c-time">12m ago</span></div>
+                  <div class="c-preview">Where is the nearest water station?</div>
+                </div>
+              </div>
+              <div class="chat-item" onclick="selectChat(this)">
+                <div class="c-avatar" style="background:#fde8d8;color:#8a3d1a">SJ</div>
+                <div class="c-meta">
+                  <div class="c-name">Sarah Jenkins <span class="c-time">2h ago</span></div>
+                  <div class="c-preview">Thank you for the trail map!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-right">
+            <div class="chat-hdr">
+              <div class="chat-user-info">
+                <div class="c-avatar" style="background:#dce8f0;color:#2d6a7d;width:42px;height:42px;font-size:13px">AN<div class="c-online"></div></div>
+                <div>
+                  <div class="chat-user-name">Ananya Somchai</div>
+                  <div class="chat-user-status">Active now · เบอร์ติดต่อ +66 81 234 5678</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="icon-btn"><i class="ti ti-phone"></i></button>
+                <button class="icon-btn"><i class="ti ti-dots-vertical"></i></button>
+              </div>
+            </div>
+            <div class="messages" id="msg-area">
+              <div class="msg-date">วันนี้</div>
+              <div class="msg-in">
+                <div class="bubble">สวัสดีค่ะ เจ้าหน้าที่ รบกวนสอบถามว่าแถวนี้มีจุดพักแรมไหมคะ?</div>
+                <div class="btime">10:42 AM</div>
+              </div>
+              <div class="msg-in">
+                <div class="msg-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=320&h=200&fit=crop" alt="view">
+                  <div class="img-caption">วิวสวยมากเลยค่ะ</div>
+                </div>
+                <div class="btime">10:43 AM</div>
+              </div>
+              <div class="msg-out">
+                <div class="bubble">Welcome to Khao Yai, Ananya! Yes, you are currently near the Haew Narok area. There is a designated camping ground about 2km north. Could you share your live GPS location so I can guide you precisely?</div>
+                <div class="btime">10:45 AM · Delivered</div>
+              </div>
+            </div>
+            <div class="chat-input">
+              <button class="icon-btn"><i class="ti ti-circle-plus"></i></button>
+              <input type="text" id="chat-inp" placeholder="พิมพ์ข้อความ.." onkeydown="sendMsg(event)">
+              <button class="icon-btn"><i class="ti ti-mood-smile"></i></button>
+              <button class="send-btn" onclick="sendMsgBtn()"><i class="ti ti-send"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ USER ACCESS ═══ -->
+      <div class="page" id="page-useraccess">
+        <div class="ua-hdr">
+          <h1 class="page-title" style="margin-bottom:0">ผู้ใช้งาน</h1>
+          <button class="btn-primary" onclick="navigate('useradd')"><i class="ti ti-plus"></i> เพิ่มผู้ใช้งาน</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <div class="search-box" style="flex:1"><i class="ti ti-search"></i><input placeholder="ค้นหาชื่อผู้ใช้งาน"></div>
+          <select class="filter-sel"><option>ประเภท</option></select>
+          <select class="filter-sel"><option>หน่วยงาน</option></select>
+          <select class="filter-sel"><option>สถานะ</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ประเภท</th><th>ชื่อผู้ใช้งาน</th><th>เบอร์โทรศัพท์</th><th>หน่วยงาน</th><th>สถานะ</th><th>อัปเดตล่าสุด</th><th>จัดการ</th></tr></thead>
+            <tbody id="ua-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span></span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="pagination">
+              <div class="pg-btn"><i class="ti ti-chevron-left" style="font-size:12px"></i></div>
+              <div class="pg-btn active">1</div>
+              <div class="pg-btn"><i class="ti ti-chevron-right" style="font-size:12px"></i></div>
+            </div>
+            <select class="filter-sel" style="padding:6px 10px;font-size:12px"><option>10 / page</option><option>20 / page</option></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ E-TICKETS ═══ -->
+      <div class="page" id="page-etickets">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <h1 class="page-title" style="margin-bottom:0">E-Tickets</h1>
+          <button class="btn-primary"><i class="ti ti-plus"></i> สร้างตั๋วใหม่</button>
+        </div>
+        <div class="tix-stats">
+          <div class="tix-card"><div class="tix-lbl"><i class="ti ti-ticket" style="font-size:13px"></i> ตั๋วทั้งหมด</div><div class="tix-val">18,420</div><div class="tix-sub">ประจำวันนี้</div></div>
+          <div class="tix-card"><div class="tix-lbl"><i class="ti ti-check" style="font-size:13px"></i> ใช้งานแล้ว</div><div class="tix-val" style="color:var(--green-accent)">14,325</div><div class="tix-sub">77.8% ของทั้งหมด</div></div>
+          <div class="tix-card"><div class="tix-lbl"><i class="ti ti-clock" style="font-size:13px"></i> รอเข้าใช้</div><div class="tix-val" style="color:#974f00">3,211</div><div class="tix-sub">17.4% ของทั้งหมด</div></div>
+          <div class="tix-card"><div class="tix-lbl"><i class="ti ti-x" style="font-size:13px"></i> ยกเลิกแล้ว</div><div class="tix-val" style="color:var(--red)">884</div><div class="tix-sub">4.8% ของทั้งหมด</div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <div class="search-box" style="width:260px"><i class="ti ti-search"></i><input placeholder="ค้นหาหมายเลขตั๋ว..."></div>
+          <select class="filter-sel"><option>อุทยาน</option></select>
+          <select class="filter-sel"><option>สถานะ</option></select>
+          <select class="filter-sel"><option>วันที่</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>หมายเลขตั๋ว</th><th>ชื่อผู้ซื้อ</th><th>อุทยาน</th><th>วันที่เข้าชม</th><th>ประเภท</th><th>ราคา</th><th>สถานะ</th><th>ตัวเลือก</th></tr></thead>
+            <tbody>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6501</span></td><td>Ananya Somchai</td><td>เขาใหญ่</td><td>20 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6502</span></td><td>Robert Chen</td><td>อ่าวพังงา</td><td>20 ก.พ. 2569</td><td><span class="role-badge">Child</span></td><td>฿50</td><td><span class="status-badge s-pending">รอเข้าใช้</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6503</span></td><td>Sarah Jenkins</td><td>ดอยอินทนนท์</td><td>21 ก.พ. 2569</td><td><span class="role-badge">Senior</span></td><td>FREE</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6504</span></td><td>Malee Jaidee</td><td>เอราวัณ</td><td>19 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-suspend">ยกเลิก</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6505</span></td><td>Suriya Phong</td><td>เขาสก</td><td>22 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ SETTING ═══ -->
+      <div class="page" id="page-setting">
+        <div class="set-tabs">
+          <div class="settab active" onclick="setTab(this)">General Setting</div>
+          <div class="settab" onclick="setTab(this)">User Permission</div>
+          <div class="settab" onclick="setTab(this)">Survey/Review</div>
+          <div class="settab" onclick="setTab(this)">PDPA Management</div>
+          <div class="settab" onclick="setTab(this)">System Notifications</div>
+        </div>
+        <div class="set-grid">
+          <div class="set-card">
+            <h3>ตั้งค่าทั่วไป</h3>
+            <div class="set-row">
+              <div class="set-icon"><i class="ti ti-currency-baht"></i></div>
+              <div class="set-text">
+                <h4>สามารถกำหนดอัตราภาษีมูลค่าเพิ่ม</h4>
+                <p>ตามราคาบัตรค่าบริการ<br>ในอุทยานแห่งชาติ วนอุทยาน สวนพฤกษศาสตร์และสวนรุกขชาติแต่ละแห่งได้</p>
+              </div>
+              <div class="set-input-wrap">
+                <input type="number" class="set-input" value="7">
+                <span style="color:var(--text-muted);font-size:13px">%</span>
+              </div>
+            </div>
+            <div class="set-row">
+              <div class="set-icon"><i class="ti ti-users"></i></div>
+              <div class="set-text">
+                <h4>สามารถกำหนดจำนวนนักท่องเที่ยวสูงสุดต่อการทำรายการ</h4>
+                <p>ต่ออุทยานแห่งชาติ ตามแต่ละประเภทผู้ใช้บริการ</p>
+              </div>
+              <div class="set-input-wrap">
+                <input type="number" class="set-input" value="5">
+                <span style="color:var(--text-muted);font-size:13px">คน</span>
+              </div>
+            </div>
+          </div>
+          <div class="set-card">
+            <h3 style="display:flex;align-items:center;gap:8px"><i class="ti ti-calendar-event" style="color:var(--green-accent)"></i> จัดการวันเข้าฟรี (ทุกอุทยาน)</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">รายการวันที่เข้าอุทยานฟรี</p>
+            <div class="freeday-item">
+              <div class="fd-info">
+                <i class="ti ti-calendar" style="color:var(--green-accent);font-size:18px"></i>
+                <div><div class="fd-name">วันอุทยานแห่งชาติ</div><div class="fd-date">Oct 29</div></div>
+              </div>
+              <i class="ti ti-trash trash-btn"></i>
+            </div>
+            <div class="freeday-item">
+              <div class="fd-info">
+                <i class="ti ti-calendar" style="color:var(--green-accent);font-size:18px"></i>
+                <div><div class="fd-name">วันพ่อแห่งชาติ</div><div class="fd-date">Oct 29</div></div>
+              </div>
+              <i class="ti ti-trash trash-btn"></i>
+            </div>
+            <button class="add-day-btn"><i class="ti ti-plus"></i> เพิ่มวันที่เข้าฟรี</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LOGS ═══ -->
+      <div class="page" id="page-logs">
+        <h1 class="page-title">System Logs</h1>
+        <p class="page-sub">บันทึกกิจกรรมทั้งหมดในระบบ</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>IP Address</th><th>สถานะ</th></tr></thead>
+            <tbody>
+              <tr><td style="font-size:12px;font-family:monospace;color:var(--text-muted)">2569-02-20 10:45:12</td><td>Teerawat</td><td>เข้าสู่ระบบ</td><td style="font-family:monospace;font-size:12px">192.168.1.100</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+              <tr><td style="font-size:12px;font-family:monospace;color:var(--text-muted)">2569-02-20 10:30:05</td><td>Admin01</td><td>แก้ไขข้อมูลอุทยาน: เขาใหญ่</td><td style="font-family:monospace;font-size:12px">192.168.1.101</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+              <tr><td style="font-size:12px;font-family:monospace;color:var(--text-muted)">2569-02-20 09:15:44</td><td>Staff02</td><td>ออกจากระบบ</td><td style="font-family:monospace;font-size:12px">10.0.0.55</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+              <tr><td style="font-size:12px;font-family:monospace;color:var(--text-muted)">2569-02-20 08:50:23</td><td>Unknown</td><td>พยายามเข้าสู่ระบบ</td><td style="font-family:monospace;font-size:12px">203.78.12.44</td><td><span class="status-badge s-suspend">ล้มเหลว</span></td></tr>
+              <tr><td style="font-size:12px;font-family:monospace;color:var(--text-muted)">2569-02-20 08:20:11</td><td>Teerawat</td><td>อัปเดตการตั้งค่าระบบ</td><td style="font-family:monospace;font-size:12px">192.168.1.100</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ PARK DETAIL ═══ -->
+      <div class="page" id="page-parkdetail">
+        <div class="back-btn" onclick="navigate('parks')"><i class="ti ti-arrow-left"></i> ย้อนกลับ</div>
+        <!-- Hero card -->
+        <div class="pd-hero">
+          <div class="pd-hero-top">
+            <div>
+              <img class="pd-main-img" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=600&h=360&fit=crop" alt="Grand Canyon" id="pd-mainimg">
+              <div class="pd-thumbs">
+                <img class="pd-thumb" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=160&h=100&fit=crop" onclick="setMainImg(this.src)">
+                <img class="pd-thumb" src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=160&h=100&fit=crop" onclick="setMainImg(this.src)">
+                <div class="pd-thumb-more">+29</div>
+              </div>
+            </div>
+            <div class="pd-info">
+              <h1 id="pd-title">Grand Canyon National Park</h1>
+              <p>Grand Canyon National Park, in Arizona, is home to much of the immense Grand Canyon, with its layered bands of red rock revealing millions of years of geological history.</p>
+              <div class="pd-meta-grid">
+                <div class="pd-meta-item"><div class="pd-meta-lbl">ข้อมูลผู้ติดต่อหลัก</div><div class="pd-meta-val">Sarah Jenkins</div></div>
+                <div class="pd-meta-item"><div class="pd-meta-lbl">อีเมลอุทยาน</div><div class="pd-meta-val">press@nps-gc.gov</div></div>
+                <div class="pd-meta-item"><div class="pd-meta-lbl">ติดต่อสอบถาม</div><div class="pd-meta-val phone">+1 (928) 638-7911</div></div>
+                <div class="pd-meta-item"><div class="pd-meta-lbl">ขอความช่วยเหลือฉุกเฉิน</div><div class="pd-meta-val phone">+1 (928) 638-7875</div></div>
+                <div class="pd-meta-item"><div class="pd-meta-lbl">ละติจูด</div><div class="pd-meta-val">36.1069° N</div></div>
+                <div class="pd-meta-item"><div class="pd-meta-lbl">ลองจิจูด</div><div class="pd-meta-val">112.1129° W</div></div>
+              </div>
+              <!-- Attractions -->
+              <div style="margin-top:4px">
+                <div style="font-size:13px;font-weight:600;margin-bottom:8px">ข้อมูลแหล่งท่องเที่ยวภายในอุทยาน</div>
+                <div class="pd-attr-item">
+                  <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
+                  <div><div class="pd-attr-name">Mather Point Lookout</div><div class="pd-attr-coords">36.0617° N, 112.1077° W</div></div>
+                </div>
+                <div class="pd-attr-item">
+                  <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
+                  <div><div class="pd-attr-name">Bright Angel Trailhead</div><div class="pd-attr-coords">36.0573° N, 112.1432° W</div></div>
+                </div>
+              </div>
+              <button class="pd-edit-btn" onclick="navigate('parkedit')"><i class="ti ti-edit" style="font-size:14px"></i> แก้ไขข้อมูลอุทยาน</button>
+            </div>
+          </div>
+          <!-- Map row -->
+          <div class="pd-map-row">
+            <div class="pd-map">
+              <img class="pd-map-bg" src="https://images.unsplash.com/photo-1446329813274-7c9036bd9a1f?w=500&h=300&fit=crop" alt="map">
+              <div class="pd-map-dot"></div>
+            </div>
+            <div style="flex:1"></div>
+          </div>
+        </div>
+
+        <!-- Bottom two-column -->
+        <div class="pd-two-col">
+          <!-- Left: Capacity + Rates -->
+          <div>
+            <div class="pd-section" style="margin-bottom:16px">
+              <div class="pd-section-hdr">
+                <div class="pd-section-title"><i class="ti ti-users" style="color:var(--green-accent)"></i> จัดการโควตา (Carrying Capacity)</div>
+                <a class="pd-section-link"><i class="ti ti-edit" style="font-size:13px"></i> แก้ไขโควต้า</a>
+              </div>
+              <div class="cap-zones">
+                <div class="cap-zone">
+                  <div><div class="cap-zone-name">1 อุทยานแห่งชาติเขาใหญ่</div><div class="cap-zone-sub">Main Entrance Zone</div></div>
+                  <div class="cap-zone-val">100 คน/วัน</div>
+                </div>
+              </div>
+              <div class="cap-zones-row">
+                <div class="cap-zone-sm">
+                  <div class="cap-zone-sub">2 Grand Canyon National Park</div>
+                  <div class="cap-zone-val" style="margin-top:4px">50 คน/วัน</div>
+                </div>
+                <div class="cap-zone-sm">
+                  <div class="cap-zone-sub">3 Bright Angel Trailhead</div>
+                  <div class="cap-zone-val" style="margin-top:4px">50 คน/วัน</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pd-section">
+              <div class="pd-section-hdr">
+                <div class="pd-section-title"><i class="ti ti-cash" style="color:var(--green-accent)"></i> กำหนดอัตราค่าบริการ</div>
+                <a class="pd-section-link"><i class="ti ti-edit" style="font-size:13px"></i> แก้ไขค่าบริการ</a>
+              </div>
+              <div class="rate-meta">
+                <div class="rate-meta-item"><div class="rate-meta-lbl">ทะเบียนคุม</div><div class="rate-meta-val">AC020</div></div>
+                <div class="rate-meta-item"><div class="rate-meta-lbl">ทะเบียนคุม</div><div class="rate-meta-val">AC020</div></div>
+                <div class="rate-meta-item"><div class="rate-meta-lbl">หมายเลขทำกิจกัน</div><div class="rate-meta-val">กฎ-202</div></div>
+                <div class="rate-meta-item"><div class="rate-meta-lbl">หมายเลขทำกิจกัน</div><div class="rate-meta-val">กฎ-202</div></div>
+              </div>
+              <table class="rate-table">
+                <thead><tr><th>หมวดผู้</th><th>สัญชาติไทย</th><th>ชาวต่างชาติ</th><th>ส่วนลดแบบกลุ่ม</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td>Adult (15+ yrs)</td><td>฿ 100.00</td><td>฿ 500.00</td><td>10% Off</td><td><div class="toggle"></div></td></tr>
+                  <tr><td>Child (3-14 yrs)</td><td>฿ 50.00</td><td>฿ 250.00</td><td>15% Off</td><td><div class="toggle"></div></td></tr>
+                  <tr><td>Senior (60+ yrs)</td><td>FREE</td><td>฿ 1.00</td><td>-</td><td><div class="toggle"></div></td></tr>
+                </tbody>
+              </table>
+              <div class="rate-vehicle">
+                <div class="rate-vehicle-hdr"><span>ยานพาหนะ</span><span>ราคาคันละ</span><span>สถานะ</span></div>
+                <table class="rate-table">
+                  <tbody>
+                    <tr><td>รถเก๋ง (4 ประตู)</td><td>฿ 40.00</td><td colspan="2"></td><td><div class="toggle"></div></td></tr>
+                    <tr><td>รถมอเตอร์ไซต์</td><td>฿ 20.00</td><td colspan="2"></td><td><div class="toggle"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Calendar + Reviews -->
+          <div>
+            <div class="pd-section" style="margin-bottom:16px">
+              <div class="pd-section-hdr">
+                <div class="pd-section-title"><i class="ti ti-calendar" style="color:var(--red)"></i> จัดการวันระงับการจอง</div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                <span style="font-size:13px;font-weight:600">October 2023</span>
+                <div style="display:flex;gap:4px">
+                  <button style="width:26px;height:26px;border:0.5px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-chevron-left" style="font-size:13px"></i></button>
+                  <button style="width:26px;height:26px;border:0.5px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="ti ti-chevron-right" style="font-size:13px"></i></button>
+                </div>
+              </div>
+              <div class="cal-grid">
+                <div class="cal-day-hdr">SU</div><div class="cal-day-hdr">MO</div><div class="cal-day-hdr">TU</div><div class="cal-day-hdr">WE</div><div class="cal-day-hdr">TH</div><div class="cal-day-hdr">FR</div><div class="cal-day-hdr">SA</div>
+                <div class="cal-day other">27</div><div class="cal-day other">28</div><div class="cal-day other">29</div><div class="cal-day other">30</div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
+                <div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day today">6</div><div class="cal-day blocked">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
+                <div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day selected">13</div><div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div>
+                <div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div>
+                <div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day blocked">29</div><div class="cal-day blocked">30</div><div class="cal-day">31</div>
+              </div>
+              <div style="margin-top:14px">
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">กำหนดวันที่จะระงับการจองหรือปิดอุทยานชั่วคราว</div>
+                <div class="cal-event">
+                  <div><div class="cal-event-name">Royal Ceremony</div><div class="cal-event-date">Oct 6 - Oct 7</div></div>
+                  <i class="ti ti-trash" style="color:var(--red);cursor:pointer;font-size:16px"></i>
+                </div>
+                <div class="cal-event">
+                  <div><div class="cal-event-name">Trail Maintenance</div><div class="cal-event-date">Oct 13</div></div>
+                  <i class="ti ti-trash" style="color:var(--red);cursor:pointer;font-size:16px"></i>
+                </div>
+                <button style="width:100%;border:1.5px dashed var(--border);border-radius:8px;padding:9px;background:transparent;color:var(--text-muted);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Noto Sans Thai',sans-serif;margin-top:6px"><i class="ti ti-plus" style="font-size:14px"></i> เพิ่มวันที่ระงับการจอง</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="pd-section">
+          <div class="pd-section-hdr">
+            <div class="pd-section-title"><i class="ti ti-star" style="color:#f5a623"></i> รีวิวจากนักท่องเที่ยว</div>
+            <div style="display:flex;align-items:center;gap:4px">
+              <span style="font-size:22px;font-weight:700">4.8</span>
+              <span style="color:var(--text-muted);font-size:13px">/ 5.0</span>
+              <span style="color:#f5a623;font-size:16px;margin-left:4px">★★★★★</span>
+            </div>
+          </div>
+          <!-- Filter tabs -->
+          <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-accent);color:#fff;font-size:12px;cursor:pointer">ทั้งหมด</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">1 ดาว</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">2 ดาว</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">3 ดาว</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">4 ดาว</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">5 ดาว</span>
+            <span style="flex:1"></span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">รายเดือน</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">ไตรมาส</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-bg);color:var(--text-secondary);font-size:12px;cursor:pointer">รายปี</span>
+            <span style="padding:5px 12px;border-radius:20px;background:var(--green-dark);color:#fff;font-size:12px;cursor:pointer">กำหนดเอง</span>
+          </div>
+          <div class="review-cats">
+            <div class="review-cat"><div class="review-cat-score">4.9</div><div class="review-cat-lbl">สุขอนามัย & ความสะอาด</div><div class="review-cat-bar"><div class="review-cat-fill" style="width:98%"></div></div></div>
+            <div class="review-cat"><div class="review-cat-score">5.0</div><div class="review-cat-lbl">สิ่งแวดล้อม & ธรรมชาติ</div><div class="review-cat-bar"><div class="review-cat-fill" style="width:100%"></div></div></div>
+            <div class="review-cat"><div class="review-cat-score">4.2</div><div class="review-cat-lbl">อาหาร & บริการ</div><div class="review-cat-bar"><div class="review-cat-fill" style="width:84%"></div></div></div>
+            <div class="review-cat"><div class="review-cat-score">4.7</div><div class="review-cat-lbl">ความปลอดภัย & ความสะดวก</div><div class="review-cat-bar"><div class="review-cat-fill" style="width:94%"></div></div></div>
+          </div>
+          <div class="review-item">
+            <div class="review-user">
+              <div class="review-avatar" style="background:#e8f0f5;color:#2d6a8a">JD</div>
+              <div><div class="review-name">John Doe <span style="color:#f5a623;font-size:13px">★★★★★</span></div><div class="review-date">Oct 22, 2023</div></div>
+            </div>
+            <div class="review-text">วิวสวยงามมาก เส้นทางเดินได้รับการดูแลอย่างดี และพนักงานช่วยเหลือดีมาก แนะนำการเดินป่าขนมพระอาทิตย์ตอนเย็นอย่างยิ่ง</div>
+            <span class="review-tag">Nature</span><span class="review-tag">Service</span>
+          </div>
+          <div class="review-item">
+            <div class="review-user">
+              <div class="review-avatar" style="background:#f0e8f5;color:#6a2d8a">AM</div>
+              <div><div class="review-name">Alice Morgan <span style="color:#f5a623;font-size:13px">★★★★</span></div><div class="review-date">Oct 18, 2023</div></div>
+            </div>
+            <div class="review-text">สิ่งอำนวยความสะดวกสะอาด แต่เส้นทางบางจุดวิหลักข้อสำคัญข้างๆขาดอยู่ โดยรวมเป็นประสบการณ์ที่ดีมาก</div>
+            <span class="review-tag">Cleanliness</span>
+          </div>
+          <div class="review-item">
+            <div class="review-user">
+              <div class="review-avatar" style="background:#e8f5ee;color:#1a7a4a">RK</div>
+              <div><div class="review-name">Robert King <span style="color:#f5a623;font-size:13px">★★★★</span></div><div class="review-date">Oct 15, 2023</div></div>
+            </div>
+            <div class="review-text">โครงสร้างทางธรรมชาติที่งาม ยิ่งมีความรู้สึกสันสิกมตาม Bright Angel เหมาะสำหรับเด็กๆ มาก</div>
+            <span class="review-tag">Educational</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PARK EDIT ═══ -->
+      <div class="page" id="page-parkedit">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div>
+            <div class="back-btn" style="margin-bottom:6px" onclick="navigate('parkdetail')"><i class="ti ti-arrow-left"></i> ย้อนกลับ</div>
+            <h1 style="font-size:20px;font-weight:700">แก้ไขข้อมูลอุทยาน</h1>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:2px">กำหนดค่าพิกัดอุทยาน ข้อมูลติดต่อ และรายละเอียดประชาสัมพันธ์</p>
+          </div>
+          <button class="btn-primary" onclick="navigate('parkdetail')"><i class="ti ti-device-floppy"></i> บันทึกข้อมูล</button>
+        </div>
+        <div class="pe-layout">
+          <!-- Left column -->
+          <div>
+            <!-- Map section -->
+            <div class="pe-section">
+              <div class="pe-section-title"><div class="pe-section-icon"><i class="ti ti-map-pin"></i></div> จัดการพิกัดและแหล่งท่องเที่ยว</div>
+              <div class="pe-map">
+                <img src="https://images.unsplash.com/photo-1446329813274-7c9036bd9a1f?w=700&h=300&fit=crop" style="width:100%;height:100%;object-fit:cover;opacity:0.65">
+                <div class="pe-map-dot"></div>
+              </div>
+              <div class="pe-coord-row">
+                <span class="pe-coord-txt">ตำแหน่งปัจจุบัน: 36.0617° N, 112.1077° W</span>
+                <button class="pe-edit-loc-btn"><i class="ti ti-current-location" style="font-size:14px"></i> แก้ไขตำแหน่งอุทยาน</button>
+              </div>
+              <div style="font-size:13px;font-weight:600;margin:16px 0 10px">ข้อมูลแหล่งท่องเที่ยวภายในอุทยาน</div>
+              <div style="font-size:12px;color:var(--text-muted);display:grid;grid-template-columns:1fr 1fr 38px;gap:8px;padding:4px 0;margin-bottom:6px"><span>ชื่อแหล่งท่องเที่ยว</span><span>พิกัดแหล่งท่องเที่ยว</span><span></span></div>
+              <div class="pe-attr-row">
+                <input class="pe-input" value="Mather Point Lookout">
+                <input class="pe-input" value="36.0617° N, 112.1077° W">
+                <div class="del-btn"><i class="ti ti-trash" style="font-size:14px"></i></div>
+              </div>
+              <div class="pe-attr-row">
+                <input class="pe-input" value="Bright Angel Trailhead">
+                <input class="pe-input" value="36.0617° N, 112.1077° W">
+                <div class="del-btn"><i class="ti ti-trash" style="font-size:14px"></i></div>
+              </div>
+              <div class="pe-add-link"><i class="ti ti-plus" style="font-size:14px"></i> เพิ่มแหล่งท่องเที่ยว</div>
+            </div>
+
+            <!-- Detail section -->
+            <div class="pe-section">
+              <div class="pe-section-title"><div class="pe-section-icon"><i class="ti ti-info-circle"></i></div> กำหนดรายละเอียดอุทยาน</div>
+              <div class="pe-field">
+                <label>ชื่ออุทยาน</label>
+                <input class="pe-input" value="Grand Canyon National Park">
+              </div>
+              <div class="pe-field">
+                <label>ข้อมูลประชาสัมพันธ์เนื้องดินของอุทยาน</label>
+                <textarea class="pe-textarea">Grand Canyon National Park, in Arizona, is home to much of the immense Grand Canyon, with its layered bands of red rock revealing millions of years of geological history.</textarea>
+              </div>
+              <div class="pe-field-row">
+                <div class="pe-field" style="margin-bottom:0">
+                  <label>ข้อมูลผู้ติดต่อหลัก</label>
+                  <input class="pe-input" value="Sarah Jenkins">
+                </div>
+                <div class="pe-field" style="margin-bottom:0">
+                  <label>อีเมลอุทยาน</label>
+                  <input class="pe-input" value="press@nps-gc.gov">
+                </div>
+              </div>
+              <div class="pe-field" style="margin-top:12px">
+                <label>ติดต่อสอบถาม</label>
+                <div class="pe-input-icon">
+                  <i class="ti ti-info-circle"></i>
+                  <input class="pe-input" value="+1 (928) 638-7888">
+                </div>
+              </div>
+              <div class="pe-field">
+                <label>ขอความช่วยเหลือฉุกเฉิน</label>
+                <div class="pe-input-icon">
+                  <i class="ti ti-first-aid-kit"></i>
+                  <input class="pe-input" value="+1 (928) 638-7911">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div>
+            <div class="pe-section">
+              <div class="pe-section-title"><div class="pe-section-icon"><i class="ti ti-photo"></i></div> ตั้งค่าภาพสำหรับโปรโมท</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">ภาพหลักสำหรับแสดงผล:</div>
+              <div class="pe-main-img-wrap">
+                <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700&h=400&fit=crop" alt="main">
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">คลังภาพ:</div>
+              <div class="pe-upload-zone">
+                <div class="pe-upload-icon"><i class="ti ti-cloud-upload"></i></div>
+                <div class="pe-upload-txt">เลือกหรือวางไฟล์ที่นี่</div>
+                <div class="pe-upload-sub">รองรับไฟล์ประเภท JPG, PNG (สูงสุด 5MB ต่อไฟล์)</div>
+              </div>
+              <div class="pe-gallery">
+                <div class="pe-gal-item"><img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=200&h=140&fit=crop"><div class="pe-gal-del"><i class="ti ti-x" style="font-size:10px"></i></div></div>
+                <div class="pe-gal-item"><img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=200&h=140&fit=crop"><div class="pe-gal-del"><i class="ti ti-x" style="font-size:10px"></i></div></div>
+                <div class="pe-gal-item"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=200&h=140&fit=crop"><div class="pe-gal-del"><i class="ti ti-x" style="font-size:10px"></i></div></div>
+                <div class="pe-gal-item"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=140&fit=crop"><div class="pe-gal-del"><i class="ti ti-x" style="font-size:10px"></i></div></div>
+                <div class="pe-gal-item"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=200&h=140&fit=crop"><div class="pe-gal-del"><i class="ti ti-x" style="font-size:10px"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ═══ WALK-IN POS ═══ -->
+      <div class="page" id="page-walkin">
+        <h1 class="page-title">บริการจำหน่ายบัตรเข้าอุทยาน</h1>
+
+        <!-- STEP 1 -->
+        <div id="pos-step1">
+          <div class="pos-layout">
+            <div>
+              <!-- Date & Time -->
+              <div class="pos-card">
+                <div class="pos-section-title"><i class="ti ti-calendar-event pos-section-icon"></i> เลือกวันที่เข้า</div>
+                <div class="pos-field-row">
+                  <div class="pos-field">
+                    <label class="pos-label">วันที่เข้าชม</label>
+                    <div class="pos-date-wrap">
+                      <input class="pos-input" type="text" value="20 ก.พ. 2569" readonly>
+                      <i class="ti ti-calendar"></i>
+                    </div>
+                  </div>
+                  <div class="pos-field">
+                    <label class="pos-label">ช่วงเวลา</label>
+                    <select class="pos-select">
+                      <option>ช่วงเช้า (09:00 - 12:00)</option>
+                      <option>ช่วงบ่าย (13:00 - 16:00)</option>
+                      <option>ทั้งวัน</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Ticket categories -->
+                <div class="pos-nat-grid">
+                  <!-- Thai -->
+                  <div>
+                    <h3><i class="ti ti-flag" style="color:var(--green-accent)"></i> สัญชาติไทย</h3>
+                    <div class="pos-ticket-card">
+                      <div class="pos-ticket-left">
+                        <div class="pos-ticket-name">ผู้ใหญ่</div>
+                        <div class="pos-ticket-sub">15 - 60 ปี</div>
+                        <div class="pos-ticket-price">฿100.00</div>
+                      </div>
+                      <div class="pos-counter">
+                        <div class="pos-counter-btn" onclick="changeCount('thai-adult',-1)">−</div>
+                        <div class="pos-counter-val" id="thai-adult-val">1</div>
+                        <div class="pos-counter-btn plus" onclick="changeCount('thai-adult',1)">+</div>
+                      </div>
+                    </div>
+                    <div class="pos-ticket-card">
+                      <div class="pos-ticket-left">
+                        <div class="pos-ticket-name">เด็ก</div>
+                        <div class="pos-ticket-sub">3 - 14 ปี</div>
+                        <div class="pos-ticket-price">฿50.00</div>
+                      </div>
+                      <div class="pos-counter">
+                        <div class="pos-counter-btn disabled" id="thai-child-minus" onclick="changeCount('thai-child',-1)">−</div>
+                        <div class="pos-counter-val" id="thai-child-val">0</div>
+                        <div class="pos-counter-btn plus" onclick="changeCount('thai-child',1)">+</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Foreign -->
+                  <div>
+                    <h3><i class="ti ti-world" style="color:var(--green-accent)"></i> ชาวต่างชาติ</h3>
+                    <div class="pos-ticket-card">
+                      <div class="pos-ticket-left">
+                        <div class="pos-ticket-name">ผู้ใหญ่</div>
+                        <div class="pos-ticket-sub">ราคามาตรฐาน</div>
+                        <div class="pos-ticket-price">฿400.00</div>
+                      </div>
+                      <div class="pos-counter">
+                        <div class="pos-counter-btn" onclick="changeCount('for-adult',-1)">−</div>
+                        <div class="pos-counter-val" id="for-adult-val">1</div>
+                        <div class="pos-counter-btn plus" onclick="changeCount('for-adult',1)">+</div>
+                      </div>
+                    </div>
+                    <div class="pos-ticket-card">
+                      <div class="pos-ticket-left">
+                        <div class="pos-ticket-name">เด็ก</div>
+                        <div class="pos-ticket-sub">3 - 14 ปี</div>
+                        <div class="pos-ticket-price">฿200.00</div>
+                      </div>
+                      <div class="pos-counter">
+                        <div class="pos-counter-btn" onclick="changeCount('for-child',-1)">−</div>
+                        <div class="pos-counter-val" id="for-child-val">1</div>
+                        <div class="pos-counter-btn plus" onclick="changeCount('for-child',1)">+</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Special groups -->
+                <div style="font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">กลุ่มบุคคล ยกเว้น / พิเศษ</div>
+                <div class="pos-special-grid">
+                  <div class="pos-special-card" onclick="toggleSpecial(this)">
+                    <div class="pos-special-icon"><i class="ti ti-walk"></i></div>
+                    <div class="pos-special-name">Thai Senior</div>
+                  </div>
+                  <div class="pos-special-card" onclick="toggleSpecial(this)">
+                    <div class="pos-special-icon"><i class="ti ti-wheelchair"></i></div>
+                    <div class="pos-special-name">Disabled</div>
+                  </div>
+                  <div class="pos-special-card" onclick="toggleSpecial(this)">
+                    <div class="pos-special-icon"><i class="ti ti-school"></i></div>
+                    <div class="pos-special-name">Student Group</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vehicles -->
+              <div class="pos-card">
+                <div class="pos-section-title"><i class="ti ti-car pos-section-icon"></i> ยานพาหนะ</div>
+                <div class="pos-vehicle-grid">
+                  <div class="pos-vehicle-card selected" onclick="selectVehicle(this)">
+                    <i class="ti ti-walk pos-vehicle-icon" style="color:var(--green-accent)"></i>
+                    <div>
+                      <div class="pos-vehicle-name">ไม่มียานพาหนะ</div>
+                      <div class="pos-vehicle-price">฿0.00 / คัน</div>
+                    </div>
+                  </div>
+                  <div class="pos-vehicle-card" onclick="selectVehicle(this)">
+                    <i class="ti ti-car pos-vehicle-icon"></i>
+                    <div>
+                      <div class="pos-vehicle-name">รถเก๋ง</div>
+                      <div class="pos-vehicle-price">฿40.00 / คัน</div>
+                    </div>
+                  </div>
+                  <div class="pos-vehicle-card" onclick="selectVehicle(this)">
+                    <i class="ti ti-bike pos-vehicle-icon"></i>
+                    <div>
+                      <div class="pos-vehicle-name">มอเตอร์ไซต์</div>
+                      <div class="pos-vehicle-price">฿20.00 / คัน</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stepper -->
+            <div class="pos-stepper">
+              <div class="pos-step active">
+                <div class="pos-step-num">1</div>
+                <div><div class="pos-step-title">วันที่เข้าอุทยาน</div><div class="pos-step-sub">เลือกวันที่ จำนวนและยานพาหนะ</div></div>
+              </div>
+              <div class="pos-step">
+                <div class="pos-step-num">2</div>
+                <div><div class="pos-step-title">ข้อมูลผู้เยี่ยมชม</div><div class="pos-step-sub">ระบุรายละเอียดผู้เข้าชม</div></div>
+              </div>
+              <div class="pos-step">
+                <div class="pos-step-num">3</div>
+                <div><div class="pos-step-title">ชำระเงิน</div><div class="pos-step-sub">เลือกวิธีการชำระเงิน</div></div>
+              </div>
+              <button class="pos-next-btn" onclick="posGoStep(2)">ข้อมูลผู้เยี่ยมชม →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="pos-step2" style="display:none">
+          <div class="pos-layout">
+            <div id="pos-visitor-forms">
+              <!-- visitor cards injected by JS -->
+            </div>
+            <div class="pos-stepper">
+              <div class="pos-step done">
+                <div class="pos-step-num"><i class="ti ti-check" style="font-size:14px"></i></div>
+                <div><div class="pos-step-title">วันที่เข้าอุทยาน</div><div class="pos-step-sub">เลือกวันที่ จำนวนและยานพาหนะ</div></div>
+              </div>
+              <div class="pos-step active">
+                <div class="pos-step-num">2</div>
+                <div><div class="pos-step-title">ข้อมูลผู้เยี่ยมชม</div><div class="pos-step-sub">ระบุรายละเอียดผู้เข้าชม</div></div>
+              </div>
+              <div class="pos-step">
+                <div class="pos-step-num">3</div>
+                <div><div class="pos-step-title">ชำระเงิน</div><div class="pos-step-sub">เลือกวิธีการชำระเงิน</div></div>
+              </div>
+              <button class="pos-next-btn" onclick="posGoStep(3)">หน้าชำระเงิน →</button>
+              <div class="pos-back-link" onclick="posGoStep(1)"><i class="ti ti-arrow-left" style="font-size:13px"></i> ย้อนกลับ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="pos-step3" style="display:none">
+          <div class="pos-layout">
+            <div>
+              <!-- Order summary -->
+              <div class="pos-summary-card">
+                <div class="pos-section-title"><i class="ti ti-receipt pos-section-icon"></i> สรุปรายการ</div>
+                <div class="pos-summary-row"><span>ผู้ใหญ่ (ไทย) × 1</span><span>฿100.00</span></div>
+                <div class="pos-summary-row"><span>ผู้ใหญ่ (ต่างชาติ) × 1</span><span>฿400.00</span></div>
+                <div class="pos-summary-row"><span>เด็ก (ต่างชาติ) × 1</span><span>฿200.00</span></div>
+                <div class="pos-summary-row" style="color:var(--text-muted)"><span>ไม่มียานพาหนะ</span><span>฿0.00</span></div>
+                <div class="pos-summary-total"><span>รวมทั้งสิ้น</span><span style="color:var(--green-accent);font-size:22px">฿700.00</span></div>
+              </div>
+              <!-- Payment method -->
+              <div class="pos-summary-card">
+                <div class="pos-section-title"><i class="ti ti-credit-card pos-section-icon"></i> วิธีชำระเงิน</div>
+                <div class="pos-pay-methods">
+                  <div class="pos-pay-card" onclick="selectPay(this)">
+                    <div class="pos-pay-icon"><i class="ti ti-cash"></i></div>
+                    <div class="pos-pay-name">เงินสด</div>
+                  </div>
+                  <div class="pos-pay-card selected" onclick="selectPay(this)">
+                    <div class="pos-pay-icon"><i class="ti ti-qrcode"></i></div>
+                    <div class="pos-pay-name">QR Code</div>
+                  </div>
+                  <div class="pos-pay-card" onclick="selectPay(this)">
+                    <div class="pos-pay-icon"><i class="ti ti-credit-card"></i></div>
+                    <div class="pos-pay-name">บัตรเครดิต</div>
+                  </div>
+                </div>
+                <div class="pos-qr-box">
+                  <div class="pos-qr-img">
+                    <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="5" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/>
+                      <rect x="14" y="14" width="17" height="17" fill="#1a3a2a"/>
+                      <rect x="60" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/>
+                      <rect x="69" y="14" width="17" height="17" fill="#1a3a2a"/>
+                      <rect x="5" y="60" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/>
+                      <rect x="14" y="69" width="17" height="17" fill="#1a3a2a"/>
+                      <rect x="60" y="60" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="72" y="60" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="84" y="60" width="12" height="8" fill="#1a3a2a"/>
+                      <rect x="60" y="72" width="12" height="8" fill="#1a3a2a"/>
+                      <rect x="76" y="72" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="88" y="72" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="60" y="84" width="8" height="12" fill="#1a3a2a"/>
+                      <rect x="72" y="84" width="24" height="12" fill="#1a3a2a"/>
+                      <rect x="46" y="5" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="46" y="17" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="46" y="29" width="8" height="20" fill="#1a3a2a"/>
+                      <rect x="46" y="60" width="8" height="8" fill="#1a3a2a"/>
+                      <rect x="46" y="72" width="8" height="24" fill="#1a3a2a"/>
+                    </svg>
+                  </div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary)">สแกน QR เพื่อชำระเงิน</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px">฿700.00 · อุทยานแห่งชาติห้วยเขากระดง</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:8px">QR หมดอายุใน <b id="pos-countdown">04:59</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="pos-stepper">
+              <div class="pos-step done">
+                <div class="pos-step-num"><i class="ti ti-check" style="font-size:14px"></i></div>
+                <div><div class="pos-step-title">วันที่เข้าอุทยาน</div><div class="pos-step-sub">เลือกวันที่ จำนวนและยานพาหนะ</div></div>
+              </div>
+              <div class="pos-step done">
+                <div class="pos-step-num"><i class="ti ti-check" style="font-size:14px"></i></div>
+                <div><div class="pos-step-title">ข้อมูลผู้เยี่ยมชม</div><div class="pos-step-sub">ระบุรายละเอียดผู้เข้าชม</div></div>
+              </div>
+              <div class="pos-step active">
+                <div class="pos-step-num">3</div>
+                <div><div class="pos-step-title">ชำระเงิน</div><div class="pos-step-sub">เลือกวิธีการชำระเงิน</div></div>
+              </div>
+              <button class="pos-next-btn" onclick="posComplete()"><i class="ti ti-check"></i> ยืนยันชำระเงิน</button>
+              <div class="pos-back-link" onclick="posGoStep(2)"><i class="ti ti-arrow-left" style="font-size:13px"></i> ย้อนกลับ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CHECK-IN ═══ -->
+      <!-- ═══ CHECK-IN ═══ -->
+      <div class="page" id="page-checkin">
+
+        <!-- Title + status bar -->
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+          <div>
+            <h1 class="page-title" style="margin-bottom:4px">สแกนตั๋ว (Check-in)</h1>
+            <p style="font-size:13px;color:var(--text-muted)">ตรวจสอบใบอนุญาตเข้าพื้นที่และติดตามการเข้าร่วมของผู้เยี่ยมชมแบบเรียลไทม์</p>
+          </div>
+          <div class="ci-status-bar" style="margin-bottom:0">
+            <div class="ci-offline-pill">
+              <div class="ci-offline-dot"></div>
+              <div><div style="font-weight:600;font-size:12px">ไม่พบสัญญาณ</div><div style="font-size:10px">กำลังออฟไลน์</div></div>
+            </div>
+            <button class="ci-sync-btn" onclick="ciSyncNow()"><i class="ti ti-refresh" style="font-size:15px"></i> Sync Now</button>
+          </div>
+        </div>
+
+        <!-- Main 2-col layout -->
+        <div class="ci-layout">
+          <!-- Left: Scanner + manual -->
+          <div class="ci-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px"><i class="ti ti-scan" style="color:var(--green-accent)"></i> Active Scanner</div>
+              <div style="background:rgba(46,125,82,0.1);color:var(--green-accent);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600">Entrance: South Gate A</div>
+            </div>
+            <!-- Camera viewport -->
+            <div class="ci-scanner-viewport">
+              <div class="ci-scanner-bg"></div>
+              <div class="ci-scanner-frame">
+                <div class="ci-frame-corner tl"></div>
+                <div class="ci-frame-corner tr"></div>
+                <div class="ci-frame-corner bl"></div>
+                <div class="ci-frame-corner br"></div>
+                <div class="ci-scan-line"></div>
+              </div>
+              <div class="ci-qr-icon">
+                <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+                  <rect x="2" y="2" width="22" height="22" rx="2" fill="none" stroke="white" stroke-width="3"/>
+                  <rect x="8" y="8" width="10" height="10" fill="white"/>
+                  <rect x="36" y="2" width="22" height="22" rx="2" fill="none" stroke="white" stroke-width="3"/>
+                  <rect x="42" y="8" width="10" height="10" fill="white"/>
+                  <rect x="2" y="36" width="22" height="22" rx="2" fill="none" stroke="white" stroke-width="3"/>
+                  <rect x="8" y="42" width="10" height="10" fill="white"/>
+                  <rect x="36" y="36" width="5" height="5" fill="white"/>
+                  <rect x="44" y="36" width="5" height="5" fill="white"/>
+                  <rect x="52" y="36" width="6" height="5" fill="white"/>
+                  <rect x="36" y="44" width="8" height="5" fill="white"/>
+                  <rect x="47" y="44" width="5" height="5" fill="white"/>
+                  <rect x="55" y="44" width="3" height="5" fill="white"/>
+                  <rect x="36" y="52" width="5" height="6" fill="white"/>
+                  <rect x="44" y="52" width="14" height="6" fill="white"/>
+                </svg>
+              </div>
+              <div class="ci-scanner-hint">Align QR code within the frame</div>
+            </div>
+            <!-- Manual input -->
+            <div style="margin-top:4px">
+              <div class="ci-manual-label">อ่านรหัสไม่ได้? ระบุข้อมูลด้วยตนเอง:</div>
+              <div class="ci-manual-row">
+                <input placeholder="e.g. KY-8829-441" id="ci-manual-input" onkeydown="if(event.key==='Enter')ciManualCheck()">
+                <button class="btn-primary" style="white-space:nowrap;flex-shrink:0" onclick="ciManualCheck()">ตรวจสอบบัตร →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Recent check-ins -->
+          <div class="ci-card">
+            <div class="ci-right-header">
+              <div style="font-size:15px;font-weight:700">รายการ Check-in ล่าสุด</div>
+              <a style="font-size:12px;color:var(--green-accent);cursor:pointer">ดูทั้งหมด</a>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;color:var(--text-muted);font-weight:600;padding-bottom:8px;border-bottom:0.5px solid var(--border)">
+              <span>ผู้เยี่ยมชม</span>
+              <div style="display:flex;gap:40px"><span>สถานะ</span><span>เวลา</span></div>
+            </div>
+            <div id="ci-recent-list">
+              <div class="ci-recent-item" onclick="openCiModal('มารุส เจิน','#PK-9921','CHECK-IN')" style="cursor:pointer">
+                <div class="ci-avatar" style="background:#e8f0f5;color:#2d6a8a"><i class="ti ti-user" style="font-size:18px"></i></div>
+                <div style="flex:1"><div class="ci-recent-name">มารุส เจิน</div><div class="ci-recent-ref">Ref: #PK-9921</div></div>
+                <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+                  <span class="ci-badge-checkin">CHECK-IN</span>
+                  <span style="font-size:12px;color:var(--text-muted);min-width:58px;text-align:right">10:45 AM</span>
+                </div>
+              </div>
+              <div class="ci-recent-item" onclick="openCiModal('เอลีนา โรดริเกซ','#PK-8843','CHECK-IN')" style="cursor:pointer">
+                <div class="ci-avatar" style="background:#f5e8f0;color:#8a2d6a"><i class="ti ti-user" style="font-size:18px"></i></div>
+                <div style="flex:1"><div class="ci-recent-name">เอลีนา โรดริเกซ</div><div class="ci-recent-ref">Ref: #PK-8843</div></div>
+                <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+                  <span class="ci-badge-checkin">CHECK-IN</span>
+                  <span style="font-size:12px;color:var(--text-muted);min-width:58px;text-align:right">10:42 AM</span>
+                </div>
+              </div>
+              <div class="ci-recent-item" onclick="openCiModal('เจมส์ วิลสัน','#PK-1025','INVALID')" style="cursor:pointer">
+                <div class="ci-avatar" style="background:#fde8d8;color:#8a3d1a"><i class="ti ti-user" style="font-size:18px"></i></div>
+                <div style="flex:1"><div class="ci-recent-name">เจมส์ วิลสัน</div><div class="ci-recent-ref">Ref: #PK-1025</div></div>
+                <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+                  <span class="ci-badge-invalid">INVALID</span>
+                  <span style="font-size:12px;color:var(--text-muted);min-width:58px;text-align:right">10:38 AM</span>
+                </div>
+              </div>
+              <div class="ci-recent-item" onclick="openCiModal('ซาร่าห์ มิลเลอร์','#PK-4492','CHECK-IN')" style="cursor:pointer">
+                <div class="ci-avatar" style="background:#e8f0e8;color:#2d6a2d"><i class="ti ti-user" style="font-size:18px"></i></div>
+                <div style="flex:1"><div class="ci-recent-name">ซาร่าห์ มิลเลอร์</div><div class="ci-recent-ref">Ref: #PK-4492</div></div>
+                <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+                  <span class="ci-badge-checkin">CHECK-IN</span>
+                  <span style="font-size:12px;color:var(--text-muted);min-width:58px;text-align:right">10:35 AM</span>
+                </div>
+              </div>
+              <div class="ci-recent-item" onclick="openCiModal('โรมัส โรท','#PK-5561','CHECK-IN')" style="cursor:pointer">
+                <div class="ci-avatar" style="background:#f0ece8;color:#6a5a2d"><i class="ti ti-user" style="font-size:18px"></i></div>
+                <div style="flex:1"><div class="ci-recent-name">โรมัส โรท</div><div class="ci-recent-ref">Ref: #PK-5561</div></div>
+                <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+                  <span class="ci-badge-checkin">CHECK-IN</span>
+                  <span style="font-size:12px;color:var(--text-muted);min-width:58px;text-align:right">10:30 AM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom stats row -->
+        <div class="ci-stats-row">
+          <div class="ci-stat-card">
+            <div class="ci-stat-hdr"><div class="ci-stat-icon green"><i class="ti ti-users"></i></div> โควต้าประจำวัน</div>
+            <div class="ci-stat-val">1,248 <span style="font-size:16px;font-weight:400;color:var(--text-muted)">/ 1,500</span></div>
+            <div class="ci-stat-sub">83% capacity reached</div>
+            <div class="ci-progress-track"><div class="ci-progress-fill" style="width:83%"></div></div>
+          </div>
+          <div class="ci-stat-card">
+            <div class="ci-stat-hdr"><div class="ci-stat-icon green"><i class="ti ti-activity"></i></div> ความเสถียร</div>
+            <div class="ci-stat-val">4.2s <span style="font-size:16px;font-weight:400;color:var(--text-muted)">avg</span></div>
+            <div class="ci-stat-sub">15% faster than yesterday</div>
+            <div class="ci-progress-track"><div class="ci-progress-fill" style="width:72%"></div></div>
+          </div>
+          <div class="ci-stat-card">
+            <div class="ci-stat-hdr"><div class="ci-stat-icon red"><i class="ti ti-database-off"></i></div> Cached Data</div>
+            <div class="ci-stat-val" style="color:var(--text-primary)">142 <span style="font-size:16px;font-weight:400;color:var(--text-muted)">records</span></div>
+            <div class="ci-stat-sub">Awaiting synchronization</div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button onclick="ciSyncNow()" style="flex:1;border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:8px;padding:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px"><i class="ti ti-refresh"></i> อัปเดตตอนนี้</button>
+              <button style="flex:1;border:0.5px solid var(--border);color:var(--text-secondary);background:#fff;border-radius:8px;padding:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif">แสดงข้อมูล</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHECKED-IN DETAIL MODAL ── -->
+      <div class="ci-modal-overlay" id="ci-modal">
+        <div class="ci-modal">
+          <div class="ci-modal-header">
+            <div class="ci-modal-title-row">
+              <div class="ci-modal-check"><i class="ti ti-check"></i></div>
+              <div>
+                <div class="ci-modal-title">Checked In</div>
+                <div class="ci-modal-subtitle">หมายเลขคำสั่งซื้อ #BK22008843 &bull; เช็คอินเมื่อ 24 ต.ค. 2569 &nbsp;15:20</div>
+              </div>
+            </div>
+            <button class="ci-modal-close" onclick="closeCiModal()"><i class="ti ti-x"></i></button>
+          </div>
+          <div class="ci-modal-body">
+            <!-- Left side -->
+            <div>
+              <div class="ci-modal-section-lbl">ผู้เยี่ยมชมหลัก</div>
+              <div class="ci-modal-main-card">
+                <div class="ci-modal-main-name">
+                  <i class="ti ti-world" style="color:var(--green-accent);font-size:20px"></i>
+                  Jonathan Aris Smith
+                </div>
+                <div class="ci-modal-meta">
+                  <div class="ci-modal-meta-item"><div class="ci-modal-meta-lbl">สัญชาติ</div><div class="ci-modal-meta-val">อเมริกัน</div></div>
+                  <div class="ci-modal-meta-item"><div class="ci-modal-meta-lbl">บัตรประชาชน / หนังสือเดินทาง</div><div class="ci-modal-meta-val" style="font-family:monospace">G88291044</div></div>
+                  <div class="ci-modal-meta-item"><div class="ci-modal-meta-lbl">ติดต่อ</div><div class="ci-modal-meta-val">j.smith@email.com</div></div>
+                  <div class="ci-modal-meta-item"><div class="ci-modal-meta-lbl">วันเกิด & อายุ</div><div class="ci-modal-meta-val">24 ต.ค. 2531 (38 ปี)</div></div>
+                </div>
+              </div>
+              <div class="ci-modal-section-lbl">แขกเพิ่มเติม (2 ท่าน)</div>
+              <div class="ci-companion-item">
+                <div class="ci-companion-left">
+                  <div class="ci-avatar" style="background:#e8f0f5;color:#2d6a8a;width:36px;height:36px;font-size:13px"><i class="ti ti-world" style="color:var(--green-accent)"></i></div>
+                  <div>
+                    <div class="ci-companion-name">Megan Aris Smith</div>
+                    <div class="ci-companion-sub">อเมริกัน &bull; G42291011 &bull; 34 ปี</div>
+                  </div>
+                </div>
+                <span class="ci-companion-badge">ผู้ใหญ่</span>
+              </div>
+              <div class="ci-companion-item">
+                <div class="ci-companion-left">
+                  <div class="ci-avatar" style="background:#e8f0f5;color:#2d6a8a;width:36px;height:36px;font-size:13px"><i class="ti ti-world" style="color:var(--green-accent)"></i></div>
+                  <div>
+                    <div class="ci-companion-name">Sarah Smith</div>
+                    <div class="ci-companion-sub">อเมริกัน &bull; G88291045 &bull; 14 ปี</div>
+                  </div>
+                </div>
+                <span class="ci-companion-badge">เด็ก</span>
+              </div>
+            </div>
+            <!-- Right side -->
+            <div>
+              <div class="ci-modal-section-lbl" style="opacity:0">_</div>
+              <div class="ci-location-card">
+                <div class="ci-location-icon"><i class="ti ti-map-pin"></i></div>
+                <div>
+                  <div class="ci-location-lbl">สถานที่ & ช่วงเวลา</div>
+                  <div class="ci-location-name">Erawan Tier 2</div>
+                  <div class="ci-location-time">09:00 - 12:00</div>
+                </div>
+              </div>
+              <div class="ci-order-card">
+                <div class="ci-order-hdr">
+                  <span class="ci-order-title">สรุปคำสั่งซื้อ</span>
+                  <span class="ci-order-count">4 รายการ</span>
+                </div>
+                <div class="ci-order-row"><span style="display:flex;align-items:center;gap:6px"><i class="ti ti-world" style="color:var(--green-accent);font-size:14px"></i> ผู้ใหญ่ × 2</span><span>฿400.00</span></div>
+                <div class="ci-order-row"><span style="display:flex;align-items:center;gap:6px"><i class="ti ti-world" style="color:var(--green-accent);font-size:14px"></i> เด็ก × 1</span><span>฿200.00</span></div>
+                <div class="ci-order-row"><span>ยานพาหนะ (รถยนต์)</span><span>฿40.00</span></div>
+                <div class="ci-order-total-row">
+                  <span>ยอดเงินทั้งหมด</span>
+                  <span class="ci-order-total-val">฿640.00</span>
+                </div>
+                <div class="ci-order-txn">
+                  <span>ชำระผ่าน PromptPay</span>
+                  <span style="font-family:monospace">TXN-99201-PP-8843</span>
+                </div>
+              </div>
+              <div class="ci-last-scan"><i class="ti ti-clock" style="font-size:14px"></i> Last scan 4m ago by Admin #04</div>
+            </div>
+          </div>
+          <div class="ci-modal-footer">
+            <button class="ci-footer-secondary">เปลี่ยนสถานะ</button>
+            <button class="ci-footer-primary" onclick="closeCiModal()">ปิดหน้าต่าง (Enter)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Modal -->
+      <div class="pos-modal-overlay" id="pos-success-modal">
+        <div class="pos-modal">
+          <div class="pos-modal-icon"><i class="ti ti-check"></i></div>
+          <h2>ชำระเงินสำเร็จ!</h2>
+          <p>ออกบัตรเข้าอุทยานเรียบร้อยแล้ว<br>กรุณาพิมพ์บัตรให้นักท่องเที่ยว</p>
+          <div style="background:var(--green-bg);border-radius:10px;padding:14px;margin-bottom:20px;text-align:left">
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">หมายเลขตั๋ว</div>
+            <div style="font-size:18px;font-weight:700;font-family:monospace;color:var(--green-accent)">TKC6534</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:8px">ยอดชำระ: <b>฿700.00</b> · 20 ก.พ. 2569</div>
+          </div>
+          <div class="pos-modal-btns">
+            <button class="btn-primary" onclick="posPrint()"><i class="ti ti-printer"></i> พิมพ์บัตร</button>
+            <button style="background:var(--green-bg);color:var(--text-primary);border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif" onclick="posReset()">ขายรายการถัดไป</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ═══ MEMBER DETAIL ═══ -->
+      <div class="page" id="page-memberdetail">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="back-btn" onclick="navigate('members')" style="margin-bottom:8px"><i class="ti ti-arrow-left"></i> ย้อนกลับ</div>
+            <h1 class="page-title" style="margin-bottom:2px" id="mpd-title">อนันต์ กิตติประกาศไกล</h1>
+            <div class="page-sub" style="margin-bottom:0">สร้างเมื่อ 14 มี.ค. 2570 · 16:20</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button style="background:#fff;border:0.5px solid var(--border);border-radius:9px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--red);font-family:'Noto Sans Thai',sans-serif;display:inline-flex;align-items:center;gap:6px"><i class="ti ti-ban"></i> ระงับบัญชี</button>
+            <button class="btn-primary"><i class="ti ti-edit"></i> แก้ไขข้อมูล</button>
+          </div>
+        </div>
+
+        <div class="mp-layout">
+          <!-- LEFT -->
+          <div>
+            <!-- Profile card -->
+            <div class="mp-profile-card">
+              <div style="display:flex;align-items:flex-start;gap:18px">
+                <div class="mp-avatar"><i class="ti ti-user"></i></div>
+                <div style="flex:1">
+                  <div class="mp-name" id="mpd-name">อนันต์ กิตติประกาศไกล</div>
+                  <div class="mp-since" id="mpd-id">รหัส: 110***456</div>
+                  <span class="status-badge s-active" style="margin-top:8px;display:inline-flex">ใช้งาน</span>
+                </div>
+              </div>
+              <div class="mp-meta-grid">
+                <div class="mp-meta-item">
+                  <div class="mp-meta-icon"><i class="ti ti-world"></i></div>
+                  <div><div class="mp-meta-lbl">สัญชาติ</div><div class="mp-meta-val">ไทย</div></div>
+                </div>
+                <div class="mp-meta-item">
+                  <div class="mp-meta-icon"><i class="ti ti-id-badge"></i></div>
+                  <div><div class="mp-meta-lbl">หมายเลขประจำตัวประชาชน</div><div class="mp-meta-val" style="font-family:monospace">1109002915986</div></div>
+                </div>
+                <div class="mp-meta-item">
+                  <div class="mp-meta-icon"><i class="ti ti-gender-male"></i></div>
+                  <div><div class="mp-meta-lbl">เพศ / อายุ</div><div class="mp-meta-val">Male, 38 yrs</div></div>
+                </div>
+                <div class="mp-meta-item">
+                  <div class="mp-meta-icon"><i class="ti ti-calendar"></i></div>
+                  <div><div class="mp-meta-lbl">วันเกิด</div><div class="mp-meta-val">15 May 1985</div></div>
+                </div>
+                <div class="mp-meta-item">
+                  <div class="mp-meta-icon"><i class="ti ti-phone"></i></div>
+                  <div><div class="mp-meta-lbl">หมายเลขโทรศัพท์</div><div class="mp-meta-val" id="mpd-phone">081-020-0001</div></div>
+                </div>
+                <div class="mp-meta-item">
+                  <div class="mp-meta-icon"><i class="ti ti-mail"></i></div>
+                  <div><div class="mp-meta-lbl">Email Address</div><div class="mp-meta-val" id="mpd-email">anan.krit@gmail.com</div></div>
+                </div>
+              </div>
+              <div class="mp-address-row">
+                <div class="mp-meta-icon"><i class="ti ti-map-pin"></i></div>
+                <div>
+                  <div class="mp-meta-lbl">ที่อยู่เต็ม</div>
+                  <div class="mp-meta-val">2/12 ถนนลำสาลี เขตบางขวาง แขวงสายวา 12015</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System logs -->
+            <div class="mp-section-card">
+              <div class="mp-section-hdr">
+                <div class="mp-section-title">ประวัติการใช้งานระบบ</div>
+                <a style="font-size:13px;color:var(--text-accent);cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:500"><i class="ti ti-download" style="font-size:14px"></i> ดาวน์โหลดประวัติ</a>
+              </div>
+              <table class="data-table" style="border:none">
+                <thead><tr><th>วัน/เวลาที่ใช้งาน</th><th>อีเวนท์</th><th>IP ADDRESS</th><th>อุปกรณ์</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--text-muted)">14 มี.ค. 2570 · 14:22</td>
+                    <td><span style="font-weight:500">User Login</span> <span class="status-badge s-active" style="font-size:11px;padding:2px 8px;margin-left:6px">สำเร็จ</span></td>
+                    <td style="font-family:monospace;font-size:12px">182.52.124.91</td>
+                    <td>MacBook Pro (Chrome)</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--text-muted)">14 มี.ค. 2570 · 14:22</td>
+                    <td><span style="font-weight:500">Admin Updated Profile</span> <span class="status-badge s-active" style="font-size:11px;padding:2px 8px;margin-left:6px">สำเร็จ</span></td>
+                    <td style="font-family:monospace;font-size:12px">10.0.4.155 (Local)</td>
+                    <td>Admin Terminal X-4</td>
+                  </tr>
+                  <tr>
+                    <td style="white-space:nowrap;color:var(--text-muted)">6 มี.ค. 2570 · 18:44</td>
+                    <td><span style="font-weight:500">Password Reset Request</span> <span class="status-badge s-active" style="font-size:11px;padding:2px 8px;margin-left:6px">สำเร็จ</span></td>
+                    <td style="font-family:monospace;font-size:12px">203.144.144.162</td>
+                    <td>iPhone 15 Pro (Safari)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PDPA -->
+            <div class="mp-section-card">
+              <div class="mp-section-hdr">
+                <div class="mp-section-title">การยอมรับนโยบาย PDPA</div>
+              </div>
+              <table class="data-table" style="border:none">
+                <thead><tr><th>เวอร์ชัน PDPA</th><th>วันที่ยอมรับ</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><span class="mp-version-badge">v2.4.0</span> <span style="font-size:12px;color:var(--text-muted);margin-left:6px">(ปัจจุบัน)</span></td>
+                    <td style="color:var(--text-muted)">14 มี.ค. 2570 · 14:22:10</td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mp-version-badge" style="background:var(--green-bg);color:var(--text-muted)">v2.3.1</span></td>
+                    <td style="color:var(--text-muted)">2 ม.ค. 2570 · 09:15:04</td>
+                    <td><span class="status-badge" style="background:var(--green-bg);color:var(--text-muted)">หมดอายุ</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT sidebar -->
+          <div>
+            <div class="mp-stat-card">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary)">จำนวนการจอง</div>
+                <i class="ti ti-chart-bar" style="color:var(--green-accent);font-size:18px"></i>
+              </div>
+              <div class="mp-stat-num">2 <span class="mp-stat-unit">ครั้ง</span></div>
+              <div class="mp-progress"><div class="mp-progress-fill" style="width:20%"></div></div>
+            </div>
+
+            <div class="mp-stat-card">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:12px">ความปลอดภัย</div>
+              <div class="mp-security-item">
+                <div style="width:36px;height:36px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-shield-check" style="color:var(--green-accent);font-size:18px"></i></div>
+                <div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary)">เปิดใช้งาน</div>
+                  <div style="font-size:12px;color:var(--text-muted)">เปิดใช้งาน 2Factor Authentication อยู่</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mp-stat-card">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:12px">อุทยานที่เคยเข้าชม</div>
+              <div>
+                <span class="mp-tag-pill"><i class="ti ti-mountain" style="font-size:12px"></i> เขาใหญ่</span>
+                <span class="mp-tag-pill"><i class="ti ti-mountain" style="font-size:12px"></i> อ่าวพังงา</span>
+                <span class="mp-tag-pill"><i class="ti ti-mountain" style="font-size:12px"></i> เอราวัณ</span>
+              </div>
+            </div>
+
+            <div class="mp-stat-card">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:12px">ข้อมูลสรุป</div>
+              <div class="uf-summary-item">
+                <div class="uf-summary-lbl">รหัสผู้ใช้</div>
+                <div class="uf-summary-val" style="font-family:monospace;font-size:12px">110***456</div>
+              </div>
+              <div class="uf-summary-item">
+                <div class="uf-summary-lbl">สมัครผ่าน</div>
+                <div class="uf-summary-val">แอปพลิเคชัน iOS</div>
+              </div>
+              <div class="uf-summary-item">
+                <div class="uf-summary-lbl">เข้าใช้ล่าสุด</div>
+                <div class="uf-summary-val">14 มี.ค. 2570 14:22</div>
+              </div>
+              <div class="uf-summary-item">
+                <div class="uf-summary-lbl">ยอดใช้จ่ายรวม</div>
+                <div class="uf-summary-val" style="color:var(--green-accent);font-weight:700">฿1,240.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ USER ADD / EDIT ═══ -->
+      <div class="page" id="page-useradd">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="back-btn" onclick="navigate('useraccess')" style="margin-bottom:8px"><i class="ti ti-arrow-left"></i> ย้อนกลับ</div>
+            <h1 class="page-title" style="margin-bottom:4px">เพิ่มผู้ใช้งาน</h1>
+            <div class="page-sub" style="margin-bottom:0">จัดการข้อมูลบัญชีและสิทธิผู้ใช้งาน</div>
+          </div>
+          <button class="btn-primary" style="align-self:flex-end"><i class="ti ti-device-floppy"></i> บันทึกผู้ใช้งาน</button>
+        </div>
+
+        <div class="uf-layout">
+          <!-- LEFT: forms -->
+          <div>
+            <!-- Account section -->
+            <div class="uf-card">
+              <div class="uf-card-title">
+                <div class="uf-card-title-icon"><i class="ti ti-user-circle"></i></div>
+                ข้อมูลบัญชี
+              </div>
+              <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:20px">
+                <div class="uf-avatar-box">
+                  <i class="ti ti-camera"></i>
+                  <div class="uf-avatar-lbl">อัปโหลดรูป</div>
+                </div>
+                <div style="flex:1">
+                  <div class="uf-grid2" style="margin-bottom:12px">
+                    <div class="uf-field">
+                      <label class="uf-label">ประเภทผู้ใช้</label>
+                      <select class="uf-select"><option>ประจำจุดตรวจ</option><option>เจ้าหน้าที่หน่วยงาน</option><option>แอดมินอุทยาน</option></select>
+                    </div>
+                    <div class="uf-field">
+                      <label class="uf-label">ชื่อผู้ใช้งาน (สำหรับเข้าสู่ระบบ)<span class="uf-req">*</span></label>
+                      <input class="uf-input" placeholder="username1005" value="username1005">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="uf-section-title">ข้อมูลส่วนตัว</div>
+              <div class="uf-grid3">
+                <div class="uf-field">
+                  <label class="uf-label">คำนำหน้า</label>
+                  <select class="uf-select"><option>นาย</option><option>นาง</option><option>นางสาว</option></select>
+                </div>
+                <div class="uf-field" style="grid-column:span 2">
+                  <label class="uf-label">ชื่อ-นามสกุล<span class="uf-req">*</span></label>
+                  <input class="uf-input" placeholder="กรุณาระบุ" value="บุญยัง มั่งมี">
+                </div>
+              </div>
+              <div class="uf-grid3" style="margin-top:0">
+                <div class="uf-field">
+                  <label class="uf-label">สัญชาติ</label>
+                  <select class="uf-select"><option>Thai</option><option>Other</option></select>
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">เลขบัตรประชาชน<span class="uf-req">*</span></label>
+                  <input class="uf-input" placeholder="1-xxxx-xxxxx-xx-x" value="1-4124-32564-67-8">
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">วันเกิด <span class="uf-age-badge">อายุ 23 ปี</span></label>
+                  <div class="uf-date-wrap">
+                    <input class="uf-input" value="11/12/2546" readonly>
+                    <i class="ti ti-calendar"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="uf-grid2">
+                <div class="uf-field">
+                  <label class="uf-label">อีเมล<span class="uf-req">*</span></label>
+                  <input class="uf-input" placeholder="example@email.com" value="usertest.2@gmail.com">
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">เบอร์โทรศัพท์</label>
+                  <input class="uf-input" placeholder="0xx-xxx-xxxx" value="086-324-0233">
+                </div>
+              </div>
+              <div class="uf-field" style="margin-bottom:12px">
+                <label class="uf-label">ที่อยู่ (บ้านเลขที่/ซอย/ถนน)</label>
+                <input class="uf-input" placeholder="บ้านเลขที่ ซอย ถนน" value="123 ซ.ศาลาแดง ถนนอ่อนนุช">
+              </div>
+              <div class="uf-grid4">
+                <div class="uf-field">
+                  <label class="uf-label">จังหวัด</label>
+                  <select class="uf-select"><option>กรุงเทพมหานคร</option><option>เชียงใหม่</option><option>ภูเก็ต</option></select>
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">อำเภอ/เขต</label>
+                  <select class="uf-select"><option>สวนหลวง</option></select>
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">ตำบล/แขวง</label>
+                  <select class="uf-select"><option>สวนหลวง</option></select>
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">รหัสไปรษณีย์</label>
+                  <input class="uf-input" placeholder="10xxx" value="10250">
+                </div>
+              </div>
+            </div>
+
+            <!-- Permissions section -->
+            <div class="uf-card">
+              <div class="uf-card-title">
+                <div class="uf-card-title-icon"><i class="ti ti-lock"></i></div>
+                สิทธิการใช้งาน
+              </div>
+              <div class="uf-grid2">
+                <div class="uf-field">
+                  <label class="uf-label">บทบาทผู้ใช้งานหลัก<span class="uf-req">*</span></label>
+                  <select class="uf-select"><option>เจ้าหน้าที่ประจำจุดตรวจ</option><option>แอดมินอุทยาน</option><option>ผู้จัดการระบบ</option></select>
+                </div>
+                <div class="uf-field">
+                  <label class="uf-label">สถานะ</label>
+                  <select class="uf-select"><option>ใช้งาน (active)</option><option>ระงับ</option><option>รออนุมัติ</option></select>
+                </div>
+              </div>
+              <div class="uf-field" style="margin-top:4px">
+                <label class="uf-label">เพิ่มอุทยานที่ผู้ใช้งานดูแล</label>
+                <div class="uf-search-wrap">
+                  <i class="ti ti-search"></i>
+                  <input class="uf-park-search" placeholder="ค้นหา...">
+                </div>
+                <div style="margin-top:10px">
+                  <span class="uf-tag">อุทยานแห่งชาติเขาใหญ่ <span class="uf-tag-del">×</span></span>
+                  <span class="uf-tag">อุทยานแห่งชาติกัปบาล <span class="uf-tag-del">×</span></span>
+                  <span class="uf-tag">อุทยานแห่งชาติแก่งกระจาน <span class="uf-tag-del">×</span></span>
+                  <span class="uf-tag">อุทยานแห่งชาติผาแต้ม <span class="uf-tag-del">×</span></span>
+                </div>
+                <div class="uf-hint">เลือกอุทยานที่ผู้ใช้งานรายนี้มีสิทธิ์เข้าถึงและจัดการข้อมูล</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: summary -->
+          <div style="position:sticky;top:0">
+            <div class="uf-card">
+              <div class="uf-card-title" style="margin-bottom:16px">
+                <div class="uf-card-title-icon"><i class="ti ti-clipboard-list"></i></div>
+                สรุปข้อมูล
+              </div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">ประเภท</div><div class="uf-summary-val">ประจำจุดตรวจ</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">ชื่อผู้ใช้</div><div class="uf-summary-val" style="font-family:monospace">username1005</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">ชื่อ-นามสกุล</div><div class="uf-summary-val">บุญยัง มั่งมี</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">สัญชาติ</div><div class="uf-summary-val">Thai</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">อีเมล</div><div class="uf-summary-val">usertest.2@gmail.com</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">โทรศัพท์</div><div class="uf-summary-val">086-324-0233</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">บทบาท</div><div class="uf-summary-val">เจ้าหน้าที่ประจำจุดตรวจ</div></div>
+              <div class="uf-summary-item"><div class="uf-summary-lbl">สถานะ</div><div class="uf-summary-val"><span class="status-badge s-active">ใช้งาน</span></div></div>
+              <div class="uf-summary-item" style="border-bottom:none"><div class="uf-summary-lbl">อุทยานที่ดูแล</div><div class="uf-summary-val">4 แห่ง</div></div>
+              <button class="btn-primary" style="width:100%;justify-content:center;margin-top:16px;padding:12px"><i class="ti ti-device-floppy"></i> บันทึกผู้ใช้งาน</button>
+              <button style="width:100%;background:transparent;border:0.5px solid var(--border);border-radius:9px;padding:10px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-secondary);font-family:'Noto Sans Thai',sans-serif;margin-top:8px" onclick="navigate('useraccess')">ยกเลิก</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ── DATA ──
+const members=[
+  {id:'110***456',name:'นงนุช รักสงบ',phone:'081-234-5678',email:'nongnuch@email.com',status:'active'},
+  {id:'501***221',name:'ไพศาล อุโร',phone:'084-321-7654',email:'phaisan@email.com',status:'active'},
+  {id:'520***559',name:'Pravit Srisai',phone:'092-345-6789',email:'pravit.s@gmail.com',status:'active'},
+  {id:'184***273',name:'Malee Jaidee',phone:'092-345-6789',email:'malee1992@gmail.com',status:'suspend'},
+  {id:'185***274',name:'Suriya Phong',phone:'091-456-7890',email:'suriya1989@gmail.com',status:'active'},
+  {id:'186***275',name:'Niran Chan',phone:'093-567-8901',email:'niran1978@gmail.com',status:'suspend'},
+  {id:'187***276',name:'Poonam Rao',phone:'094-678-9012',email:'poonam1990@yahoo.com',status:'active'},
+  {id:'188***277',name:'Liam Zhang',phone:'095-789-0123',email:'liam2001@hotmail.com',status:'suspend'},
+  {id:'189***278',name:'Aisha Khan',phone:'096-890-1234',email:'aisha1985@gmail.com',status:'active'},
+  {id:'190***279',name:'Tariq Saleh',phone:'097-901-2345',email:'tariq1995@gmail.com',status:'suspend'},
+];
+const parks=[
+  {name:'อุทยานแห่งชาติเอราวัณ',loc:'กาญจนบุรี ประเทศไทย',cap:1200,booked:845,rev:'฿24.5k',img:'https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=500&h=280&fit=crop',featured:true},
+  {name:'อุทยานแห่งชาติเขาใหญ่',loc:'นครราชสีมา',cap:3500,booked:1120,rev:'฿156k',img:'https://images.unsplash.com/photo-1472396961693-142e6e269027?w=500&h=280&fit=crop'},
+  {name:'อุทยานดอยอินทนนท์',loc:'เชียงใหม่ ประเทศไทย',cap:800,booked:798,rev:'฿42.1k',img:'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=500&h=280&fit=crop'},
+  {name:'หมู่เกาะอ่างทอง',loc:'สุราษฎร์ธานี ประเทศไทย',cap:400,booked:156,rev:'฿31.8k',img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=280&fit=crop'},
+  {name:'ทะเลสาบเขาสก',loc:'สุราษฎร์ธานี',cap:500,booked:0,rev:'฿0',img:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&h=280&fit=crop'},
+  {name:'อุทยานอ่าวพังงา',loc:'พังงา ประเทศไทย',cap:2000,booked:1420,rev:'฿88.9k',img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&h=280&fit=crop'},
+];
+const uaData=[
+  {type:'ประจำจุดตรวจ',name:'นงนุช รักสงบ',phone:'081-234-5678',dept:'อุทยานแห่งชาติห้วยเขากระดง',status:'pending'},
+  {type:'ประจำจุดตรวจ',name:'ชูชก ข้าขัน',phone:'084-321-7654',dept:'กรมอุทยาน',status:'active'},
+  {type:'ประจำจุดตรวจ',name:'ไชศรี มีดี',phone:'092-345-6789',dept:'กรมอุทยาน',status:'active'},
+  {type:'ประจำจุดตรวจ',name:'ไพศาล อุโร',phone:'090-654-3210',dept:'กรมอุทยาน',status:'active'},
+  {type:'ประจำจุดตรวจ',name:'สมศรี มีบุญ',phone:'089-876-5432',dept:'กรมอุทยาน',status:'suspend'},
+  {type:'ประจำจุดตรวจ',name:'ยินยง ขยันดี',phone:'083-456-7890',dept:'กรมอุทยาน',status:'active'},
+  {type:'ประจำจุดตรวจ',name:'ไพศาล อุโร',phone:'086-123-4567',dept:'อุทยานแห่งชาติห้วยเขากระดง',status:'active'},
+  {type:'เจ้าหน้าที่หน่วยงาน',name:'ยินยง ขยันดี',phone:'088-765-4321',dept:'กรมอุทยาน',status:'active'},
+  {type:'เจ้าหน้าที่หน่วยงาน',name:'บริษัท มีทูบี พาร์คเนชั่น',phone:'095-987-6543',dept:'อุทยานแห่งชาติห้วยเขากระดง',status:'active'},
+  {type:'เจ้าหน้าที่หน่วยงาน',name:'บริษัท เที่ยวอุทยาน',phone:'091-234-5670',dept:'กรมอุทยาน',status:'active'},
+];
+
+// ── RENDER MEMBERS ──
+function renderMembers(){
+  document.getElementById('mem-body').innerHTML=members.map(m=>`
+    <tr style="cursor:pointer" onclick="openMemberDetail('${m.name}','${m.id}','${m.phone}','${m.email}','${m.status}')">
+      <td style="font-family:monospace;font-size:12px;color:var(--text-secondary)">${m.id}</td>
+      <td style="font-weight:500">${m.name}</td>
+      <td>${m.phone}</td>
+      <td style="color:var(--text-muted)">${m.email}</td>
+      <td><span class="status-badge ${m.status==='active'?'s-active':'s-suspend'}">${m.status==='active'?'ใช้งาน':'ระงับ'}</span></td>
+      <td><a class="link-btn" onclick="event.stopPropagation();openMemberDetail('${m.name}','${m.id}','${m.phone}','${m.email}','${m.status}')">รายละเอียด ›</a></td>
+    </tr>`).join('');
+}
+renderMembers();
+
+// ── RENDER PARKS ──
+function renderParks(){
+  document.getElementById('parks-grid').innerHTML=parks.map((p,i)=>`
+    <div class="park-card" onclick="openPark('${p.name}','${p.img}')">
+      <div class="park-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="active-badge"><div class="active-dot"></div> Active</div>
+      </div>
+      <div class="park-info">
+        <div class="park-name">${p.name}</div>
+        <div class="park-loc"><i class="ti ti-map-pin" style="font-size:11px"></i> ${p.loc}</div>
+        <div class="park-stats">
+          <div><div class="ps-val">${p.cap.toLocaleString()}</div><div class="ps-lbl">ความจุ</div></div>
+          <div><div class="ps-val">${p.booked.toLocaleString()}</div><div class="ps-lbl">จองแล้ว</div></div>
+          <div><div class="ps-val ps-rev">${p.rev}</div><div class="ps-lbl">รายได้</div></div>
+        </div>
+        <button class="${i===0?'btn-outline solid':'btn-outline'}" onclick="event.stopPropagation();openPark('${p.name}','${p.img}')">ข้อมูลอุทยาน</button>
+      </div>
+    </div>`).join('');
+}
+renderParks();
+
+function openPark(name, img){
+  document.getElementById('pd-title').textContent = name;
+  document.getElementById('pd-mainimg').src = img.replace('w=500&h=280','w=600&h=360');
+  navigate('parkdetail');
+}
+function setMainImg(src){
+  document.getElementById('pd-mainimg').src = src.replace('w=160&h=100','w=600&h=360');
+}
+
+// ── RENDER BAR CHART ──
+function renderBars(){
+  const h=[45,55,62,70,65,80,72,58,50,45,68,75,82,90,85,78,70,65,75,95,88,72,60,55,65,70,75,68,58,50];
+  const max=Math.max(...h);
+  const wrap=document.getElementById('bar-wrap');
+  const xlbls=document.getElementById('bar-xlbls');
+  wrap.innerHTML=h.map((v,i)=>`<div class="bar-el${v===95?' peak':''}" style="height:${Math.round(v/max*100)}%" title="Day ${i+1}"></div>`).join('');
+  const labels=Array.from({length:30},(_, i)=>{
+    if(i===0)return'01 ต.ค.';
+    if(i===9)return'10 ต.ค.';
+    if(i===19)return'20 ต.ค.';
+    if(i===29)return'30 ต.ค.';
+    return'';
+  });
+  xlbls.innerHTML=labels.map(l=>`<div class="bar-xl">${l}</div>`).join('');
+}
+renderBars();
+
+// ── RENDER USER ACCESS ──
+let openDD=null;
+function renderUA(){
+  document.getElementById('ua-body').innerHTML=uaData.map((u,i)=>`
+    <tr>
+      <td><span class="role-badge">${u.type}</span></td>
+      <td style="font-weight:500">${u.name}</td>
+      <td>${u.phone}</td>
+      <td style="color:var(--text-muted);font-size:12px">${u.dept}</td>
+      <td><span class="status-badge ${u.status==='active'?'s-active':u.status==='pending'?'s-pending':'s-suspend'}">${u.status==='active'?'ใช้งาน':u.status==='pending'?'รออนุมัติ':'ระงับ'}</span></td>
+      <td style="font-size:12px;color:var(--text-muted)">11 ก.ค. 2568 11:24</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <a class="link-btn" onclick="event.stopPropagation();navigate('useradd')">รายละเอียด ›</a>
+          <div class="action-wrap">
+            <button onclick="toggleDD(event,${i})" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:20px;line-height:1;padding:2px 6px;border-radius:4px" title="ตัวเลือก">⋮</button>
+            <div class="ddmenu" id="dd${i}">
+              <button class="dditem"><i class="ti ti-edit" style="font-size:14px"></i> แก้ไข</button>
+              <button class="dditem danger"><i class="ti ti-ban" style="font-size:14px"></i> ระงับ</button>
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+renderUA();
+function toggleDD(e,i){
+  e.stopPropagation();
+  if(openDD!==null&&openDD!==i){document.getElementById('dd'+openDD).classList.remove('open');}
+  const dd=document.getElementById('dd'+i);
+  dd.classList.toggle('open');
+  openDD=dd.classList.contains('open')?i:null;
+}
+document.addEventListener('click',()=>{
+  if(openDD!==null){document.getElementById('dd'+openDD)?.classList.remove('open');openDD=null;}
+});
+
+// ── NAVIGATION ──
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(pg)pg.classList.add('active');
+  const nv=document.querySelector(`[data-page="${page}"]`);
+  if(nv)nv.classList.add('active');
+}
+
+// ── TABS ──
+function switchMemberTab(t){
+  document.getElementById('tab-g').classList.toggle('active',t==='g');
+  document.getElementById('tab-b').classList.toggle('active',t==='b');
+}
+function setPT(el){document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function setST(el){document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function setTab(el){document.querySelectorAll('.settab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+
+// ── SIDEBAR TOGGLE ──
+function toggleSidebar(){
+  const sb=document.querySelector('.sidebar');
+  const ov=document.getElementById('sidebar-overlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+function closeSidebar(){
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+// Close sidebar on nav item click (mobile)
+document.querySelectorAll('.nav-item').forEach(n=>{
+  n.addEventListener('click',()=>{if(window.innerWidth<=768)closeSidebar();});
+});
+
+// ── CHAT ──
+function selectChat(el){document.querySelectorAll('.chat-item').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function sendMsg(e){if(e.key==='Enter')sendMsgBtn();}
+function sendMsgBtn(){
+  const inp=document.getElementById('chat-inp');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const area=document.getElementById('msg-area');
+  const div=document.createElement('div');
+  div.className='msg-out';
+  div.innerHTML=`<div class="bubble">${txt}</div><div class="btime">Just now · Delivered</div>`;
+  area.appendChild(div);
+  inp.value='';
+  area.scrollTop=area.scrollHeight;
+}
+
+// ── WALK-IN POS ──
+const posTickets={'thai-adult':{val:1,price:100},'thai-child':{val:0,price:50},'for-adult':{val:1,price:400},'for-child':{val:1,price:200}};
+function changeCount(key,delta){
+  const t=posTickets[key];
+  t.val=Math.max(0,t.val+delta);
+  document.getElementById(key+'-val').textContent=t.val;
+  const minus=document.getElementById(key+'-minus');
+  if(minus)minus.classList.toggle('disabled',t.val===0);
+}
+function toggleSpecial(el){el.classList.toggle('selected');}
+function selectVehicle(el){document.querySelectorAll('.pos-vehicle-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function selectPay(el){document.querySelectorAll('.pos-pay-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function posGoStep(n){
+  document.getElementById('pos-step1').style.display=n===1?'block':'none';
+  document.getElementById('pos-step2').style.display=n===2?'block':'none';
+  document.getElementById('pos-step3').style.display=n===3?'block':'none';
+  if(n===2) renderVisitorForms();
+  if(n===3) startCountdown();
+  document.querySelector('.content').scrollTo({top:0,behavior:'smooth'});
+}
+function renderVisitorForms(){
+  const visitors=[];
+  if(posTickets['thai-adult'].val>0) for(let i=0;i<posTickets['thai-adult'].val;i++) visitors.push({label:'ผู้ใหญ่ – สัญชาติไทย',type:'thai',idx:visitors.length+1});
+  if(posTickets['thai-child'].val>0) for(let i=0;i<posTickets['thai-child'].val;i++) visitors.push({label:'เด็ก – สัญชาติไทย',type:'thai',idx:visitors.length+1});
+  if(posTickets['for-adult'].val>0) for(let i=0;i<posTickets['for-adult'].val;i++) visitors.push({label:'ผู้ใหญ่ – ชาวต่างชาติ',type:'foreign',idx:visitors.length+1});
+  if(posTickets['for-child'].val>0) for(let i=0;i<posTickets['for-child'].val;i++) visitors.push({label:'เด็ก – ชาวต่างชาติ',type:'foreign',idx:visitors.length+1});
+  if(visitors.length===0) visitors.push({label:'ผู้ใหญ่ – สัญชาติไทย',type:'thai',idx:1});
+  document.getElementById('pos-visitor-forms').innerHTML=visitors.map(v=>v.type==='thai'?`
+    <div class="pos-visitor-card">
+      <div class="pos-visitor-hdr"><i class="ti ti-user" style="color:var(--green-accent)"></i> ท่านที่ ${v.idx} : ${v.label}</div>
+      <div class="pos-id-row">
+        <input class="pos-input" placeholder="กรุณาระบุหมายเลขบัตรประชาชน 13 หลัก">
+        <button class="pos-scan-btn"><i class="ti ti-scan"></i> ระบุข้อมูลผ่านเครื่องสแกน</button>
+      </div>
+      <div class="pos-3col" style="margin-bottom:12px">
+        <div class="pos-field"><label class="pos-label">คำนำหน้า <span class="pos-required">*</span></label><select class="pos-select"><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div>
+        <div class="pos-field" style="grid-column:span 2"><label class="pos-label">ชื่อ-นามสกุล <span class="pos-required">*</span></label><input class="pos-input" placeholder="กรุณาระบุ"></div>
+      </div>
+      <div class="pos-3col">
+        <div class="pos-field"><label class="pos-label">วันเกิด <span class="pos-required">*</span> <span class="pos-age-badge">อายุ 39 ปี</span></label><div class="pos-date-wrap"><input class="pos-input" value="01/03/2530" readonly><i class="ti ti-calendar"></i></div></div>
+        <div class="pos-field"><label class="pos-label">เพศ <span class="pos-required">*</span></label><select class="pos-select"><option>ชาย</option><option>หญิง</option></select></div>
+        <div class="pos-field"><label class="pos-label">โรคประจำตัว</label><select class="pos-select"><option>ไม่มี</option><option>เบาหวาน</option><option>ความดัน</option><option>อื่นๆ</option></select></div>
+      </div>
+    </div>`:`
+    <div class="pos-visitor-card">
+      <div class="pos-visitor-hdr"><i class="ti ti-user" style="color:var(--green-accent)"></i> ท่านที่ ${v.idx} : ${v.label}</div>
+      <div class="pos-2col" style="margin-bottom:12px">
+        <div class="pos-field"><label class="pos-label">สัญชาติ <span class="pos-required">*</span></label><select class="pos-select"><option>American</option><option>British</option><option>Chinese</option><option>Japanese</option><option>Other</option></select></div>
+        <div class="pos-id-row" style="flex-direction:row;align-items:flex-end">
+          <div class="pos-field" style="flex:1"><label class="pos-label">หมายเลขหนังสือเดินทาง <span class="pos-required">*</span></label><input class="pos-input" placeholder="กรุณาระบุ"></div>
+          <button class="pos-scan-btn" style="margin-bottom:0;align-self:flex-end"><i class="ti ti-scan"></i> ระบุข้อมูลผ่านเครื่องสแกน</button>
+        </div>
+      </div>
+      <div class="pos-3col" style="margin-bottom:12px">
+        <div class="pos-field"><label class="pos-label">คำนำหน้า <span class="pos-required">*</span></label><select class="pos-select"><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div>
+        <div class="pos-field" style="grid-column:span 2"><label class="pos-label">ชื่อ-นามสกุล <span class="pos-required">*</span></label><input class="pos-input" placeholder="กรุณาระบุ"></div>
+      </div>
+      <div class="pos-3col">
+        <div class="pos-field"><label class="pos-label">วันเกิด <span class="pos-required">*</span> <span class="pos-age-badge">อายุ 39 ปี</span></label><div class="pos-date-wrap"><input class="pos-input" value="01/03/2530" readonly><i class="ti ti-calendar"></i></div></div>
+        <div class="pos-field"><label class="pos-label">เพศ <span class="pos-required">*</span></label><select class="pos-select"><option>ชาย</option><option>หญิง</option></select></div>
+        <div class="pos-field"><label class="pos-label">โรคประจำตัว</label><select class="pos-select"><option>ไม่มี</option><option>เบาหวาน</option><option>ความดัน</option></select></div>
+      </div>
+    </div>`).join('');
+}
+let countdownTimer=null;
+function startCountdown(){
+  let secs=299;
+  clearInterval(countdownTimer);
+  countdownTimer=setInterval(()=>{
+    secs--;
+    if(secs<0){clearInterval(countdownTimer);return;}
+    const m=String(Math.floor(secs/60)).padStart(2,'0');
+    const s=String(secs%60).padStart(2,'0');
+    const el=document.getElementById('pos-countdown');
+    if(el)el.textContent=m+':'+s;
+  },1000);
+}
+function posComplete(){
+  clearInterval(countdownTimer);
+  document.getElementById('pos-success-modal').classList.add('show');
+}
+function posPrint(){window.print();}
+function posReset(){
+  document.getElementById('pos-success-modal').classList.remove('show');
+  posGoStep(1);
+  Object.keys(posTickets).forEach(k=>{posTickets[k].val=k==='thai-adult'?1:0;const el=document.getElementById(k+'-val');if(el)el.textContent=posTickets[k].val;});
+}
+
+
+// ── CHECK-IN ──
+function openCiModal(name, ref, status){
+  document.getElementById('ci-modal').classList.add('show');
+}
+function closeCiModal(){
+  document.getElementById('ci-modal').classList.remove('show');
+}
+function ciManualCheck(){
+  const v = document.getElementById('ci-manual-input').value.trim();
+  if(!v) return;
+  openCiModal(v, v, 'CHECK-IN');
+}
+function ciSyncNow(){
+  const btn = document.querySelector('.ci-sync-btn');
+  if(!btn) return;
+  btn.innerHTML='<i class="ti ti-loader" style="font-size:15px;animation:spin 1s linear infinite"></i> Syncing...';
+  btn.disabled = true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="ti ti-check" style="font-size:15px"></i> Synced!';
+    btn.style.background='var(--green-accent)';
+    setTimeout(()=>{
+      btn.innerHTML='<i class="ti ti-refresh" style="font-size:15px"></i> Sync Now';
+      btn.style.background='';
+      btn.disabled = false;
+    }, 2000);
+  }, 1800);
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && document.getElementById('ci-modal').classList.contains('show')) closeCiModal();
+  if(e.key==='Escape') closeCiModal();
+});
+
+
+// ── MEMBER DETAIL ──
+function openMemberDetail(name, id, phone, email, status){
+  const el = n => document.getElementById(n);
+  if(el('mpd-title')) el('mpd-title').textContent = name;
+  if(el('mpd-name')) el('mpd-name').textContent = name;
+  if(el('mpd-id')) el('mpd-id').textContent = 'รหัส: ' + id;
+  if(el('mpd-phone')) el('mpd-phone').textContent = phone;
+  if(el('mpd-email')) el('mpd-email').textContent = email;
+  navigate('memberdetail');
+}
+
+</script>
+</body>
+</html>
