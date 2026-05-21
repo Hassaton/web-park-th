@@ -821,6 +821,136 @@ p,span,li{line-height:1.55}
 .uf-summary-val{color:var(--text-primary);font-weight:500;text-align:right;max-width:160px;word-break:break-all}
 @media(max-width:900px){.uf-layout{grid-template-columns:1fr}.uf-grid3{grid-template-columns:1fr 1fr}.uf-grid4{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.uf-grid2{grid-template-columns:1fr}.uf-grid3{grid-template-columns:1fr}.uf-grid4{grid-template-columns:1fr 1fr}}
+
+/* ── LANGUAGE SWITCHER ── */
+.lang-switcher{display:inline-flex;background:var(--green-bg);border-radius:8px;padding:3px;gap:2px;border:0.5px solid var(--border)}
+.lang-btn{padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--text-muted);font-family:'Noto Sans Thai',sans-serif;transition:all 0.15s;display:flex;align-items:center;gap:5px;user-select:none}
+.lang-btn:hover{color:var(--text-primary)}
+.lang-btn.active{background:#fff;color:var(--text-primary);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.lang-flag{font-size:14px;line-height:1}
+/* bilingual field pairs */
+.bi-field-wrap{margin-bottom:14px}
+.bi-field-wrap .bi-lang-label{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.6px;display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.bi-field-wrap .bi-lang-label .bi-flag{font-size:12px}
+.bi-input-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bi-input-pair .bi-col{display:flex;flex-direction:column;gap:4px}
+.bi-input-pair .bi-col-label{font-size:11px;color:var(--text-muted);font-weight:500;display:flex;align-items:center;gap:4px}
+.bi-divider{width:1px;background:var(--border);align-self:stretch;margin:0 2px}
+/* lang content panels */
+.lang-panel{display:none}
+.lang-panel.active{display:block}
+/* detail view language badge */
+.lang-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;background:var(--green-pale);color:var(--text-accent)}
+@media(max-width:600px){.bi-input-pair{grid-template-columns:1fr}#pe-desc-grid{grid-template-columns:1fr!important}}
+
+/* ── SETTING PAGE TABS ── */
+.set-tabs{display:flex;border-bottom:1.5px solid var(--border);margin-bottom:24px;gap:0;overflow-x:auto}
+.settab{padding:11px 20px;font-size:13px;font-weight:500;color:var(--text-muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all 0.15s;user-select:none;white-space:nowrap;margin-bottom:-1.5px}
+.settab:hover{color:var(--text-primary)}
+.settab.active{color:var(--green-accent);border-bottom-color:var(--green-accent);font-weight:600}
+
+/* Setting tab panels */
+.set-panel{display:none}
+.set-panel.active{display:block}
+
+/* Setting section card */
+.set-section{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:22px;margin-bottom:16px}
+.set-section-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.set-section-title{font-size:15px;font-weight:600;color:var(--text-primary)}
+.set-section-sub{font-size:13px;color:var(--text-muted);margin-top:3px}
+
+/* Permission matrix */
+.perm-table{width:100%;border-collapse:collapse}
+.perm-table th{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;padding:10px 14px;text-align:center;border-bottom:0.5px solid var(--border);background:#f6faf8}
+.perm-table th:first-child{text-align:left}
+.perm-table td{padding:11px 14px;border-top:0.5px solid var(--border);font-size:13px;color:var(--text-secondary);text-align:center;vertical-align:middle}
+.perm-table td:first-child{text-align:left;font-weight:500;color:var(--text-primary)}
+.perm-table tr:hover td{background:#fafffe}
+.perm-check{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;flex-shrink:0}
+.perm-check.on{background:var(--green-accent);border-color:var(--green-accent);color:#fff}
+.perm-check.on::after{content:'✓';font-size:12px;font-weight:700;line-height:1}
+.perm-check.off{background:#fff}
+.perm-check.locked{background:var(--green-bg);border-color:var(--border);cursor:not-allowed}
+.perm-check.locked::after{content:'🔒';font-size:10px}
+.perm-menu-icon{width:28px;height:28px;border-radius:7px;background:var(--green-pale);display:inline-flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:13px;margin-right:8px;vertical-align:middle;flex-shrink:0}
+
+/* Role modal */
+.role-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:400;display:none;align-items:center;justify-content:center;padding:16px}
+.role-modal-overlay.show{display:flex}
+.role-modal{background:#fff;border-radius:18px;width:100%;max-width:640px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.15);overflow:hidden}
+.role-modal-hdr{padding:20px 24px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.role-modal-title{font-size:16px;font-weight:700;color:var(--text-primary)}
+.role-modal-body{padding:20px 24px;overflow-y:auto;flex:1}
+.role-modal-footer{padding:14px 24px;border-top:0.5px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/* Notification toggle row */
+.notif-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:0.5px solid var(--border)}
+.notif-toggle-row:last-child{border-bottom:none}
+.notif-toggle-info h4{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.notif-toggle-info p{font-size:12px;color:var(--text-muted)}
+.toggle-switch{width:42px;height:24px;border-radius:12px;background:var(--green-accent);position:relative;cursor:pointer;flex-shrink:0;transition:background 0.2s}
+.toggle-switch.off{background:#d4e6db}
+.toggle-switch::after{content:'';width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:3px;right:3px;transition:all 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.15)}
+.toggle-switch.off::after{right:auto;left:3px}
+
+/* Notif status badges */
+.s-published{background:#e8f5ee;color:#1a5c38;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600;display:inline-block}
+.s-expired{background:var(--green-bg);color:var(--text-muted);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600;display:inline-block}
+
+@media(max-width:768px){
+  .set-tabs{gap:0}
+  .settab{padding:10px 14px;font-size:12px}
+  .perm-table{min-width:560px}
+  .set-section{overflow-x:auto}
+}
+
+/* ── POS TICKET PILL SELECTOR ── */
+.pos-ticket-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pos-pill{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:50px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-secondary);transition:all 0.18s;user-select:none;position:relative}
+.pos-pill:hover{border-color:var(--green-accent);color:var(--green-accent)}
+.pos-pill.selected{background:var(--green-accent);border-color:var(--green-accent);color:#fff}
+.pos-pill-price{font-size:12px;font-weight:500;opacity:0.85}
+.pos-pill-check{font-size:14px;font-weight:700}
+/* Summary items below pills */
+.pos-pill-summary{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.pos-pill-summary-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--green-pale);border-radius:12px}
+.pos-pill-summary-name{font-size:14px;font-weight:600;color:var(--text-primary)}
+.pos-pill-summary-price{font-size:14px;font-weight:700;color:var(--green-accent)}
+.pos-pill-edit-btn{font-size:12px;font-weight:600;color:var(--text-secondary);background:#fff;border:0.5px solid var(--border);border-radius:20px;padding:4px 12px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:all 0.15s;white-space:nowrap}
+.pos-pill-edit-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
+/* Bottom sheet */
+.pos-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:350;display:none;align-items:flex-end;justify-content:center}
+.pos-sheet-overlay.show{display:flex}
+.pos-sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:600px;padding:28px 28px 36px;box-shadow:0 -8px 40px rgba(0,0,0,0.15)}
+.pos-sheet-handle{width:40px;height:5px;border-radius:3px;background:var(--border);margin:0 auto 20px}
+.pos-sheet-title{font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.pos-sheet-price{font-size:15px;font-weight:600;color:var(--green-accent);margin-bottom:22px}
+.pos-sheet-qty-row{display:flex;align-items:center;justify-content:space-between;background:var(--green-bg);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.pos-sheet-qty-label{font-size:15px;font-weight:500;color:var(--text-primary)}
+.pos-sheet-qty-ctrl{display:flex;align-items:center;gap:18px}
+.pos-sheet-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:22px;font-weight:300;display:flex;align-items:center;justify-content:center;color:var(--text-primary);transition:all 0.15s;user-select:none}
+.pos-sheet-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
+.pos-sheet-qty-val{font-size:22px;font-weight:700;min-width:32px;text-align:center;color:var(--text-primary)}
+.pos-sheet-save{width:100%;background:var(--green-dark);color:#fff;border:none;border-radius:50px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:background 0.15s}
+.pos-sheet-save:hover{background:#255f3e}
+.pos-sheet-close{width:36px;height:36px;border-radius:50%;background:var(--green-bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:18px;float:right;margin-top:-4px}
+
+/* ── POS PAYMENT DETAILS ── */
+.pay-detail-box{margin-top:16px;border:0.5px solid var(--border);border-radius:12px;padding:18px;background:#fafffe;animation:fadeIn 0.2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.pay-detail-lbl{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px}
+.pay-detail-val{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:14px}
+.pay-detail-val:last-child{margin-bottom:0}
+.bank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.bank-item{border:1.5px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all 0.15s}
+.bank-item:hover{border-color:var(--green-accent)}
+.bank-item.selected{border-color:var(--green-accent);background:var(--green-pale)}
+.bank-logo{width:32px;height:32px;border-radius:8px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.bank-name{font-size:11px;font-weight:600;color:var(--text-secondary)}
+.bank-item.selected .bank-name{color:var(--green-accent)}
+.alipay-wechat-box{display:flex;align-items:center;gap:14px;background:var(--green-bg);border-radius:12px;padding:16px}
+.aw-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+@media(max-width:600px){.bank-grid{grid-template-columns:repeat(3,1fr)}.pos-sheet{padding:22px 18px 32px}}
 </style>
 </head>
 <body>
@@ -839,18 +969,18 @@ p,span,li{line-height:1.55}
       <p>System Administrator</p>
     </div>
     <div class="sidebar-nav">
-      <div class="nav-item" data-page="parks" onclick="navigate('parks')"><i class="ti ti-mountain"></i> Park</div>
-      <div class="nav-item" data-page="etickets" onclick="navigate('etickets')"><i class="ti ti-ticket"></i> E-Tickets</div>
-      <div class="nav-item" data-page="walkin" onclick="navigate('walkin')"><i class="ti ti-shopping-cart"></i> Walk-in POS</div>
-      <div class="nav-item" data-page="checkin" onclick="navigate('checkin')"><i class="ti ti-qrcode"></i> Check-in</div>
-      <div class="nav-item active" data-page="members" onclick="navigate('members')"><i class="ti ti-users"></i> Members</div>
-      <div class="nav-item" data-page="reports" onclick="navigate('reports')"><i class="ti ti-chart-bar"></i> Reports</div>
-      <div class="nav-item" data-page="support" onclick="navigate('support')"><i class="ti ti-headset"></i> Tourist Support</div>
-      <div class="nav-item" data-page="useraccess" onclick="navigate('useraccess')"><i class="ti ti-shield-check"></i> User Access</div>
-      <div class="nav-item" data-page="setting" onclick="navigate('setting')"><i class="ti ti-settings"></i> Setting</div>
+      <div class="nav-item" data-page="parks" onclick="navigate('parks')"><i class="ti ti-mountain"></i> ข้อมูลอุทยาน</div>
+      <div class="nav-item" data-page="etickets" onclick="navigate('etickets')"><i class="ti ti-ticket"></i> บัตรเข้าอุทยาน</div>
+      <div class="nav-item" data-page="walkin" onclick="navigate('walkin')"><i class="ti ti-shopping-cart"></i> จำหน่ายบัตร (POS)</div>
+      <div class="nav-item" data-page="checkin" onclick="navigate('checkin')"><i class="ti ti-qrcode"></i> สแกนเข้าอุทยาน</div>
+      <div class="nav-item active" data-page="members" onclick="navigate('members')"><i class="ti ti-users"></i> สมาชิกผู้ใช้งาน</div>
+      <div class="nav-item" data-page="reports" onclick="navigate('reports')"><i class="ti ti-chart-bar"></i> รายงานภาพรวม</div>
+      <div class="nav-item" data-page="support" onclick="navigate('support')"><i class="ti ti-headset"></i> ช่วยเหลือนักท่องเที่ยว</div>
+      <div class="nav-item" data-page="useraccess" onclick="navigate('useraccess')"><i class="ti ti-shield-check"></i> จัดการผู้ใช้งาน</div>
+      <div class="nav-item" data-page="setting" onclick="navigate('setting')"><i class="ti ti-settings"></i> ตั้งค่าระบบ</div>
     </div>
     <div class="sidebar-bottom">
-      <div class="nav-item" data-page="logs" onclick="navigate('logs')"><i class="ti ti-clipboard-list"></i> System Logs</div>
+      <div class="nav-item" data-page="logs" onclick="navigate('logs')"><i class="ti ti-clipboard-list"></i> บันทึกกิจกรรม</div>
     </div>
   </div>
 
@@ -1153,11 +1283,11 @@ p,span,li{line-height:1.55}
           <table class="data-table">
             <thead><tr><th>หมายเลขตั๋ว</th><th>ชื่อผู้ซื้อ</th><th>อุทยาน</th><th>วันที่เข้าชม</th><th>ประเภท</th><th>ราคา</th><th>สถานะ</th><th>ตัวเลือก</th></tr></thead>
             <tbody>
-              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6501</span></td><td>Ananya Somchai</td><td>เขาใหญ่</td><td>20 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
-              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6502</span></td><td>Robert Chen</td><td>อ่าวพังงา</td><td>20 ก.พ. 2569</td><td><span class="role-badge">Child</span></td><td>฿50</td><td><span class="status-badge s-pending">รอเข้าใช้</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
-              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6503</span></td><td>Sarah Jenkins</td><td>ดอยอินทนนท์</td><td>21 ก.พ. 2569</td><td><span class="role-badge">Senior</span></td><td>FREE</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
-              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6504</span></td><td>Malee Jaidee</td><td>เอราวัณ</td><td>19 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-suspend">ยกเลิก</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
-              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6505</span></td><td>Suriya Phong</td><td>เขาสก</td><td>22 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6501</span></td><td>Ananya Somchai</td><td>เขาใหญ่</td><td>20 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn" onclick="openTicketDetail('TKC6501','Ananya Somchai','เขาใหญ่','20 ก.พ. 2569','฿100','ใช้งาน','s-active')">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6502</span></td><td>Robert Chen</td><td>อ่าวพังงา</td><td>20 ก.พ. 2569</td><td><span class="role-badge">Child</span></td><td>฿50</td><td><span class="status-badge s-pending">รอเข้าใช้</span></td><td><a class="link-btn" onclick="openTicketDetail('TKC6502','Robert Chen','อ่าวพังงา','20 ก.พ. 2569','฿50','รอเข้าใช้','s-pending')">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6503</span></td><td>Sarah Jenkins</td><td>ดอยอินทนนท์</td><td>21 ก.พ. 2569</td><td><span class="role-badge">Senior</span></td><td>FREE</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn" onclick="openTicketDetail('TKC6503','Sarah Jenkins','ดอยอินทนนท์','21 ก.พ. 2569','FREE','ใช้งาน','s-active')">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6504</span></td><td>Malee Jaidee</td><td>เอราวัณ</td><td>19 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-suspend">ยกเลิก</span></td><td><a class="link-btn" onclick="openTicketDetail('TKC6504','Malee Jaidee','เอราวัณ','19 ก.พ. 2569','฿100','ยกเลิก','s-suspend')">รายละเอียด ›</a></td></tr>
+              <tr><td><span style="font-family:monospace;font-size:12px;color:var(--text-secondary)">TKC6505</span></td><td>Suriya Phong</td><td>เขาสก</td><td>22 ก.พ. 2569</td><td><span class="role-badge">Adult</span></td><td>฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td><td><a class="link-btn" onclick="openTicketDetail('TKC6505','Suriya Phong','เขาสก','22 ก.พ. 2569','฿100','ใช้งาน','s-active')">รายละเอียด ›</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -1165,57 +1295,301 @@ p,span,li{line-height:1.55}
 
       <!-- ═══ SETTING ═══ -->
       <div class="page" id="page-setting">
-        <div class="set-tabs">
-          <div class="settab active" onclick="setTab(this)">General Setting</div>
-          <div class="settab" onclick="setTab(this)">User Permission</div>
-          <div class="settab" onclick="setTab(this)">Survey/Review</div>
-          <div class="settab" onclick="setTab(this)">PDPA Management</div>
-          <div class="settab" onclick="setTab(this)">System Notifications</div>
+        <div class="set-tabs" id="setting-tabs">
+          <div class="settab active" onclick="setTab(this,'general')">General Setting</div>
+          <div class="settab" onclick="setTab(this,'permission')">User Permission</div>
+          <div class="settab" onclick="setTab(this,'survey')">Survey/Review</div>
+          <div class="settab" onclick="setTab(this,'pdpa')">PDPA Management</div>
+          <div class="settab" onclick="setTab(this,'notifications')">System Notifications</div>
         </div>
-        <div class="set-grid">
-          <div class="set-card">
-            <h3>ตั้งค่าทั่วไป</h3>
-            <div class="set-row">
-              <div class="set-icon"><i class="ti ti-currency-baht"></i></div>
-              <div class="set-text">
-                <h4>สามารถกำหนดอัตราภาษีมูลค่าเพิ่ม</h4>
-                <p>ตามราคาบัตรค่าบริการ<br>ในอุทยานแห่งชาติ วนอุทยาน สวนพฤกษศาสตร์และสวนรุกขชาติแต่ละแห่งได้</p>
+
+        <!-- ── TAB 1: GENERAL ── -->
+        <div class="set-panel active" id="set-panel-general">
+          <div class="set-grid">
+            <div class="set-card">
+              <h3>ตั้งค่าทั่วไป</h3>
+              <div class="set-row">
+                <div class="set-icon"><i class="ti ti-currency-baht"></i></div>
+                <div class="set-text">
+                  <h4>สามารถกำหนดอัตราภาษีมูลค่าเพิ่ม</h4>
+                  <p>ตามราคาบัตรค่าบริการ ในอุทยานแห่งชาติ วนอุทยาน สวนพฤกษศาสตร์และสวนรุกขชาติแต่ละแห่งได้</p>
+                </div>
+                <div class="set-input-wrap"><input type="number" class="set-input" value="7"><span style="color:var(--text-muted);font-size:13px">%</span></div>
               </div>
-              <div class="set-input-wrap">
-                <input type="number" class="set-input" value="7">
-                <span style="color:var(--text-muted);font-size:13px">%</span>
+              <div class="set-row">
+                <div class="set-icon"><i class="ti ti-users"></i></div>
+                <div class="set-text">
+                  <h4>สามารถกำหนดจำนวนนักท่องเที่ยวสูงสุดต่อการทำรายการ</h4>
+                  <p>ต่ออุทยานแห่งชาติ ตามแต่ละประเภทผู้ใช้บริการ</p>
+                </div>
+                <div class="set-input-wrap"><input type="number" class="set-input" value="5"><span style="color:var(--text-muted);font-size:13px">คน</span></div>
               </div>
             </div>
-            <div class="set-row">
-              <div class="set-icon"><i class="ti ti-users"></i></div>
-              <div class="set-text">
-                <h4>สามารถกำหนดจำนวนนักท่องเที่ยวสูงสุดต่อการทำรายการ</h4>
-                <p>ต่ออุทยานแห่งชาติ ตามแต่ละประเภทผู้ใช้บริการ</p>
+            <div class="set-card">
+              <h3 style="display:flex;align-items:center;gap:8px"><i class="ti ti-calendar-event" style="color:var(--green-accent)"></i> จัดการวันเข้าฟรี (ทุกอุทยาน)</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">รายการวันที่เข้าอุทยานฟรี</p>
+              <div class="freeday-item"><div class="fd-info"><i class="ti ti-calendar" style="color:var(--green-accent);font-size:18px"></i><div><div class="fd-name">วันอุทยานแห่งชาติ</div><div class="fd-date">Oct 29</div></div></div><i class="ti ti-trash trash-btn"></i></div>
+              <div class="freeday-item"><div class="fd-info"><i class="ti ti-calendar" style="color:var(--green-accent);font-size:18px"></i><div><div class="fd-name">วันพ่อแห่งชาติ</div><div class="fd-date">Oct 29</div></div></div><i class="ti ti-trash trash-btn"></i></div>
+              <button class="add-day-btn"><i class="ti ti-plus"></i> เพิ่มวันที่เข้าฟรี</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TAB 2: USER PERMISSION ── -->
+        <div class="set-panel" id="set-panel-permission">
+          <div class="set-section">
+            <div class="set-section-hdr">
+              <div>
+                <div class="set-section-title">จัดการสิทธิการใช้งาน</div>
+                <div class="set-section-sub">ตั้งค่าบทบาทของผู้ใช้งานในระบบ</div>
               </div>
-              <div class="set-input-wrap">
-                <input type="number" class="set-input" value="5">
-                <span style="color:var(--text-muted);font-size:13px">คน</span>
+              <button class="btn-primary" onclick="openRoleModal()"><i class="ti ti-plus"></i> สร้างสิทธิใหม่</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>สิทธิการใช้งาน</th><th>จำนวนผู้ใช้</th><th>สร้างโดย</th><th>อัปเดตล่าสุดเมื่อ</th><th>สถานะ</th><th>การดำเนินการ</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span style="font-weight:600">แอดมิน</span> <i class="ti ti-lock" style="font-size:13px;color:var(--text-muted);margin-left:4px"></i></td>
+                    <td>4</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 12, 2025</td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn" onclick="openRoleModal('แอดมิน',true)">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600">เจ้าหน้าที่หน่วยงาน</span></td>
+                    <td>100</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 21, 2025</td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn" onclick="openRoleModal('เจ้าหน้าที่หน่วยงาน')">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600">ประจำจุดตรวจ</span></td>
+                    <td>150</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 21, 2025</td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn" onclick="openRoleModal('ประจำจุดตรวจ')">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600">ทดสอบบทบาทใหม่</span></td>
+                    <td>2</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 30, 2025</td>
+                    <td><span class="status-badge" style="background:var(--green-bg);color:var(--text-muted)">ไม่ใช้งาน</span></td>
+                    <td><a class="link-btn" onclick="openRoleModal('ทดสอบบทบาทใหม่')">รายละเอียด ›</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TAB 3: SURVEY / REVIEW ── -->
+        <div class="set-panel" id="set-panel-survey">
+          <div class="set-section">
+            <div class="set-section-hdr">
+              <div>
+                <div class="set-section-title">หัวข้อแบบสำรวจ/ประเมิน</div>
+                <div class="set-section-sub">ตั้งค่าทริกเกอร์อัตโนมัติสำหรับผู้ใช้ปลายทาง</div>
+              </div>
+              <button class="btn-primary"><i class="ti ti-plus"></i> สร้างแบบประเมิน</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>แบบประเมิน</th><th>จำนวนครั้ง</th><th>สร้างโดย</th><th>อัปเดตล่าสุดเมื่อ</th><th>ลิงก์แบบประเมิน</th><th>สถานะ</th><th>การดำเนินการ</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span style="font-weight:600">การให้บริการ</span> <i class="ti ti-lock" style="font-size:13px;color:var(--text-muted);margin-left:4px"></i></td>
+                    <td>1,505</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 12, 2025</td>
+                    <td><a class="link-btn">เปิดแบบประเมิน</a></td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600">แบบประเมินการจอง</span></td>
+                    <td>24</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 21, 2025</td>
+                    <td><a class="link-btn">เปิดแบบประเมิน</a></td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600">แบบสำรวจทดสอบ</span></td>
+                    <td>2</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 21, 2025</td>
+                    <td><a class="link-btn">เปิดแบบประเมิน</a></td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600">แบบทดสอบ 2</span></td>
+                    <td>2</td><td style="color:var(--text-muted)">TeerawatAdmin</td><td style="color:var(--text-muted)">Oct 30, 2025</td>
+                    <td><a class="link-btn">เปิดแบบประเมิน</a></td>
+                    <td><span class="status-badge" style="background:var(--green-bg);color:var(--text-muted)">ไม่ใช้งาน</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TAB 4: PDPA MANAGEMENT ── -->
+        <div class="set-panel" id="set-panel-pdpa">
+          <div class="set-section">
+            <div class="set-section-hdr">
+              <div style="display:flex;align-items:center;gap:14px">
+                <div style="width:48px;height:48px;border-radius:12px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <i class="ti ti-license" style="font-size:22px;color:var(--green-accent)"></i>
+                </div>
+                <div>
+                  <div class="set-section-title">จัดการข้อมูล PDPA</div>
+                  <div class="set-section-sub">เวอร์ชัน PDPA ที่ใช้งานและแบบฟอร์มให้ความยินยอมด้านกฎหมาย</div>
+                </div>
+              </div>
+              <button class="btn-primary"><i class="ti ti-plus"></i> สร้างเวอร์ชันใหม่</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>เวอร์ชัน</th><th>วันที่มีผล</th><th>สร้างโดย</th><th>สถานะ</th><th>การดำเนินการ</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span style="font-family:monospace;font-weight:700;font-size:13px;color:var(--green-accent)">v4.2.1-PROD</span></td>
+                    <td style="color:var(--text-muted)">Oct 12, 2023</td>
+                    <td style="color:var(--text-muted)">TeerawatAdmin</td>
+                    <td><span class="status-badge s-active">ใช้งาน</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-family:monospace;font-weight:600;font-size:13px;color:var(--text-muted)">v4.1.0-ARCH</span></td>
+                    <td style="color:var(--text-muted)">Jan 05, 2023</td>
+                    <td style="color:var(--text-muted)">TeerawatAdmin</td>
+                    <td><span class="s-expired">หมดอายุ</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-family:monospace;font-weight:600;font-size:13px;color:var(--text-muted)">v3.9.5-HIST</span></td>
+                    <td style="color:var(--text-muted)">Aug 22, 2022</td>
+                    <td style="color:var(--text-muted)">TeerawatAdmin</td>
+                    <td><span class="s-expired">หมดอายุ</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TAB 5: SYSTEM NOTIFICATIONS ── -->
+        <div class="set-panel" id="set-panel-notifications">
+          <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start">
+            <div class="set-section">
+              <div class="set-section-hdr">
+                <div>
+                  <div class="set-section-title">การแจ้งเตือน</div>
+                  <div class="set-section-sub">ตั้งค่าทริกเกอร์อัตโนมัติสำหรับผู้ใช้ปลายทาง</div>
+                </div>
+                <button class="btn-primary"><i class="ti ti-plus"></i> สร้างแจ้งเตือน</button>
+              </div>
+              <table class="data-table" style="border:none">
+                <thead><tr><th>หัวเรื่อง</th><th>วันที่แจ้งเตือน</th><th>สร้างโดย</th><th>สถานะ</th><th>การดำเนินการ</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">แจ้งเตือนพื้นที่แผนดินไหว</td>
+                    <td style="color:var(--text-muted);white-space:nowrap">Oct 12, 2023 · 09:00</td>
+                    <td style="color:var(--text-muted)">TeerawatAdmin</td>
+                    <td><span class="s-published">เผยแพร่</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">แจ้งเตือนปิดปรับปรุงระบบ</td>
+                    <td style="color:var(--text-muted);white-space:nowrap">Jan 05, 2023 · 09:00</td>
+                    <td style="color:var(--text-muted)">TeerawatAdmin</td>
+                    <td><span class="s-expired">หมดอายุ</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">วันนี้อุทยานปิดปรับปรุงเนื่องจาก...</td>
+                    <td style="color:var(--text-muted);white-space:nowrap">Aug 22, 2022 · 09:00</td>
+                    <td style="color:var(--text-muted)">TeerawatAdmin</td>
+                    <td><span class="s-expired">หมดอายุ</span></td>
+                    <td><a class="link-btn">รายละเอียด ›</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Auto-notification toggles -->
+            <div class="set-section">
+              <div class="set-section-title" style="margin-bottom:16px">แจ้งเตือนอัตโนมัติ</div>
+              <div class="notif-toggle-row">
+                <div class="notif-toggle-info">
+                  <h4>แจ้งเตือนวันหยุดอุทยาน</h4>
+                  <p>แจ้งล่วงหน้าเมื่อใกล้วันหยุด</p>
+                </div>
+                <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+              </div>
+              <div class="notif-toggle-row">
+                <div class="notif-toggle-info">
+                  <h4>แจ้งเตือนการชำระเงินไม่สำเร็จ</h4>
+                  <p>แจ้งผู้ใช้ทันทีเมื่อชำระเงินล้มเหลว</p>
+                </div>
+                <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+              </div>
+              <div class="notif-toggle-row">
+                <div class="notif-toggle-info">
+                  <h4>แจ้งเตือนวัน/เวลาเข้าใช้บริการ</h4>
+                  <p>Reminder ก่อนวันเข้าอุทยาน 1 วัน</p>
+                </div>
+                <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
               </div>
             </div>
           </div>
-          <div class="set-card">
-            <h3 style="display:flex;align-items:center;gap:8px"><i class="ti ti-calendar-event" style="color:var(--green-accent)"></i> จัดการวันเข้าฟรี (ทุกอุทยาน)</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">รายการวันที่เข้าอุทยานฟรี</p>
-            <div class="freeday-item">
-              <div class="fd-info">
-                <i class="ti ti-calendar" style="color:var(--green-accent);font-size:18px"></i>
-                <div><div class="fd-name">วันอุทยานแห่งชาติ</div><div class="fd-date">Oct 29</div></div>
-              </div>
-              <i class="ti ti-trash trash-btn"></i>
+        </div>
+      </div>
+
+      <!-- ── ROLE PERMISSION MODAL ── -->
+      <div class="role-modal-overlay" id="role-modal">
+        <div class="role-modal">
+          <div class="role-modal-hdr">
+            <div>
+              <div class="role-modal-title" id="role-modal-title">สร้างสิทธิการใช้งานใหม่</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px">กำหนดชื่อบทบาทและสิทธิ์การเข้าถึงแต่ละเมนู</div>
             </div>
-            <div class="freeday-item">
-              <div class="fd-info">
-                <i class="ti ti-calendar" style="color:var(--green-accent);font-size:18px"></i>
-                <div><div class="fd-name">วันพ่อแห่งชาติ</div><div class="fd-date">Oct 29</div></div>
-              </div>
-              <i class="ti ti-trash trash-btn"></i>
+            <button class="ci-modal-close" onclick="closeRoleModal()"><i class="ti ti-x"></i></button>
+          </div>
+          <div class="role-modal-body">
+            <!-- Role name -->
+            <div style="margin-bottom:20px">
+              <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:6px">ชื่อสิทธิ์การใช้งาน <span style="color:var(--red)">*</span></label>
+              <input class="pe-input" id="role-name-input" placeholder="เช่น ประจำจุดตรวจ, ผู้จัดการอุทยาน" style="width:100%;font-size:14px;padding:11px 14px">
             </div>
-            <button class="add-day-btn"><i class="ti ti-plus"></i> เพิ่มวันที่เข้าฟรี</button>
+            <!-- Status -->
+            <div style="margin-bottom:20px;display:flex;align-items:center;gap:12px">
+              <label style="font-size:12px;font-weight:600;color:var(--text-secondary)">สถานะ</label>
+              <select class="pe-input" style="width:160px;font-size:13px;padding:8px 12px">
+                <option>ใช้งาน</option><option>ไม่ใช้งาน</option>
+              </select>
+            </div>
+            <!-- Permission matrix -->
+            <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:10px">สิทธิ์การเข้าถึงเมนู</div>
+            <div style="overflow-x:auto">
+              <table class="perm-table">
+                <thead>
+                  <tr>
+                    <th style="min-width:160px">เมนู</th>
+                    <th>ดูข้อมูล<br><span style="font-size:10px;font-weight:400;text-transform:none">(Read)</span></th>
+                    <th>สร้าง<br><span style="font-size:10px;font-weight:400;text-transform:none">(Create)</span></th>
+                    <th>แก้ไข<br><span style="font-size:10px;font-weight:400;text-transform:none">(Update)</span></th>
+                    <th>ลบ<br><span style="font-size:10px;font-weight:400;text-transform:none">(Delete)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="perm-table-body">
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="role-modal-footer">
+            <button style="background:var(--green-bg);color:var(--text-secondary);border:none;border-radius:9px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif" onclick="closeRoleModal()">ยกเลิก</button>
+            <button class="btn-primary" onclick="closeRoleModal()"><i class="ti ti-device-floppy"></i> บันทึกสิทธิ์</button>
           </div>
         </div>
       </div>
@@ -1253,29 +1627,68 @@ p,span,li{line-height:1.55}
               </div>
             </div>
             <div class="pd-info">
-              <h1 id="pd-title">Grand Canyon National Park</h1>
-              <p>Grand Canyon National Park, in Arizona, is home to much of the immense Grand Canyon, with its layered bands of red rock revealing millions of years of geological history.</p>
-              <div class="pd-meta-grid">
-                <div class="pd-meta-item"><div class="pd-meta-lbl">ข้อมูลผู้ติดต่อหลัก</div><div class="pd-meta-val">Sarah Jenkins</div></div>
-                <div class="pd-meta-item"><div class="pd-meta-lbl">อีเมลอุทยาน</div><div class="pd-meta-val">press@nps-gc.gov</div></div>
-                <div class="pd-meta-item"><div class="pd-meta-lbl">ติดต่อสอบถาม</div><div class="pd-meta-val phone">+1 (928) 638-7911</div></div>
-                <div class="pd-meta-item"><div class="pd-meta-lbl">ขอความช่วยเหลือฉุกเฉิน</div><div class="pd-meta-val phone">+1 (928) 638-7875</div></div>
-                <div class="pd-meta-item"><div class="pd-meta-lbl">ละติจูด</div><div class="pd-meta-val">36.1069° N</div></div>
-                <div class="pd-meta-item"><div class="pd-meta-lbl">ลองจิจูด</div><div class="pd-meta-val">112.1129° W</div></div>
-              </div>
-              <!-- Attractions -->
-              <div style="margin-top:4px">
-                <div style="font-size:13px;font-weight:600;margin-bottom:8px">ข้อมูลแหล่งท่องเที่ยวภายในอุทยาน</div>
-                <div class="pd-attr-item">
-                  <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
-                  <div><div class="pd-attr-name">Mather Point Lookout</div><div class="pd-attr-coords">36.0617° N, 112.1077° W</div></div>
-                </div>
-                <div class="pd-attr-item">
-                  <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
-                  <div><div class="pd-attr-name">Bright Angel Trailhead</div><div class="pd-attr-coords">36.0573° N, 112.1432° W</div></div>
+              <!-- Lang switcher + title row -->
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+                <h1 id="pd-title" style="flex:1;min-width:0">Grand Canyon National Park</h1>
+                <div class="lang-switcher" style="flex-shrink:0">
+                  <button class="lang-btn active" onclick="pdSetLang('th',this)"><span class="lang-flag">🇹🇭</span> ไทย</button>
+                  <button class="lang-btn" onclick="pdSetLang('en',this)"><span class="lang-flag">🇬🇧</span> EN</button>
                 </div>
               </div>
-              <button class="pd-edit-btn" onclick="navigate('parkedit')"><i class="ti ti-edit" style="font-size:14px"></i> แก้ไขข้อมูลอุทยาน</button>
+
+              <!-- TH content -->
+              <div class="lang-panel active" id="pd-lang-th">
+                <p style="color:var(--text-secondary);font-size:13px;line-height:1.65;margin-bottom:14px">
+                  อุทยานแห่งชาติแกรนด์แคนยอน ตั้งอยู่ในรัฐแอริโซนา เป็นที่ตั้งของแกรนด์แคนยอนอันยิ่งใหญ่ ซึ่งมีชั้นหินสีแดงที่เผยให้เห็นประวัติศาสตร์ทางธรณีวิทยายาวนานหลายล้านปี
+                </p>
+                <div class="pd-meta-grid">
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">ข้อมูลผู้ติดต่อหลัก</div><div class="pd-meta-val">Sarah Jenkins</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">อีเมลอุทยาน</div><div class="pd-meta-val">press@nps-gc.gov</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">ติดต่อสอบถาม</div><div class="pd-meta-val phone">+1 (928) 638-7911</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">ขอความช่วยเหลือฉุกเฉิน</div><div class="pd-meta-val phone">+1 (928) 638-7875</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">ละติจูด</div><div class="pd-meta-val">36.1069° N</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">ลองจิจูด</div><div class="pd-meta-val">112.1129° W</div></div>
+                </div>
+                <div style="margin-top:12px">
+                  <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-primary)">ข้อมูลแหล่งท่องเที่ยวภายในอุทยาน</div>
+                  <div class="pd-attr-item">
+                    <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
+                    <div><div class="pd-attr-name">จุดชมวิว Mather Point</div><div class="pd-attr-coords">36.0617° N, 112.1077° W</div></div>
+                  </div>
+                  <div class="pd-attr-item">
+                    <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
+                    <div><div class="pd-attr-name">ทางเดิน Bright Angel</div><div class="pd-attr-coords">36.0573° N, 112.1432° W</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- EN content -->
+              <div class="lang-panel" id="pd-lang-en">
+                <p style="color:var(--text-secondary);font-size:13px;line-height:1.65;margin-bottom:14px">
+                  Grand Canyon National Park, in Arizona, is home to much of the immense Grand Canyon, with its layered bands of red rock revealing millions of years of geological history.
+                </p>
+                <div class="pd-meta-grid">
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">Primary Contact</div><div class="pd-meta-val">Sarah Jenkins</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">Park Email</div><div class="pd-meta-val">press@nps-gc.gov</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">Inquiry Hotline</div><div class="pd-meta-val phone">+1 (928) 638-7911</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">Emergency Contact</div><div class="pd-meta-val phone">+1 (928) 638-7875</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">Latitude</div><div class="pd-meta-val">36.1069° N</div></div>
+                  <div class="pd-meta-item"><div class="pd-meta-lbl">Longitude</div><div class="pd-meta-val">112.1129° W</div></div>
+                </div>
+                <div style="margin-top:12px">
+                  <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-primary)">Tourist Attractions Inside the Park</div>
+                  <div class="pd-attr-item">
+                    <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
+                    <div><div class="pd-attr-name">Mather Point Lookout</div><div class="pd-attr-coords">36.0617° N, 112.1077° W</div></div>
+                  </div>
+                  <div class="pd-attr-item">
+                    <div class="pd-attr-icon"><i class="ti ti-map-pin"></i></div>
+                    <div><div class="pd-attr-name">Bright Angel Trailhead</div><div class="pd-attr-coords">36.0573° N, 112.1432° W</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="pd-edit-btn" onclick="navigate('parkedit')" style="margin-top:14px"><i class="ti ti-edit" style="font-size:14px"></i> แก้ไขข้อมูลอุทยาน</button>
             </div>
           </div>
           <!-- Map row -->
@@ -1464,32 +1877,81 @@ p,span,li{line-height:1.55}
                 <span class="pe-coord-txt">ตำแหน่งปัจจุบัน: 36.0617° N, 112.1077° W</span>
                 <button class="pe-edit-loc-btn"><i class="ti ti-current-location" style="font-size:14px"></i> แก้ไขตำแหน่งอุทยาน</button>
               </div>
-              <div style="font-size:13px;font-weight:600;margin:16px 0 10px">ข้อมูลแหล่งท่องเที่ยวภายในอุทยาน</div>
-              <div style="font-size:12px;color:var(--text-muted);display:grid;grid-template-columns:1fr 1fr 38px;gap:8px;padding:4px 0;margin-bottom:6px"><span>ชื่อแหล่งท่องเที่ยว</span><span>พิกัดแหล่งท่องเที่ยว</span><span></span></div>
-              <div class="pe-attr-row">
-                <input class="pe-input" value="Mather Point Lookout">
-                <input class="pe-input" value="36.0617° N, 112.1077° W">
-                <div class="del-btn"><i class="ti ti-trash" style="font-size:14px"></i></div>
+              <div style="font-size:13px;font-weight:600;margin:16px 0 10px;color:var(--text-primary)">ข้อมูลแหล่งท่องเที่ยวภายในอุทยาน</div>
+              <!-- Attraction 1 -->
+              <div style="border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                  <div class="pe-field" style="margin-bottom:0">
+                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);font-weight:500"><span>🇹🇭</span> ชื่อ (ภาษาไทย)</label>
+                    <input class="pe-input" value="จุดชมวิว Mather Point">
+                  </div>
+                  <div class="pe-field" style="margin-bottom:0">
+                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);font-weight:500"><span>🇬🇧</span> Name (English)</label>
+                    <input class="pe-input" value="Mather Point Lookout">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 38px;gap:8px;align-items:center">
+                  <input class="pe-input" placeholder="พิกัด" value="36.0617° N, 112.1077° W">
+                  <div class="del-btn"><i class="ti ti-trash" style="font-size:14px"></i></div>
+                </div>
               </div>
-              <div class="pe-attr-row">
-                <input class="pe-input" value="Bright Angel Trailhead">
-                <input class="pe-input" value="36.0617° N, 112.1077° W">
-                <div class="del-btn"><i class="ti ti-trash" style="font-size:14px"></i></div>
+              <!-- Attraction 2 -->
+              <div style="border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                  <div class="pe-field" style="margin-bottom:0">
+                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);font-weight:500"><span>🇹🇭</span> ชื่อ (ภาษาไทย)</label>
+                    <input class="pe-input" value="ทางเดิน Bright Angel">
+                  </div>
+                  <div class="pe-field" style="margin-bottom:0">
+                    <label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);font-weight:500"><span>🇬🇧</span> Name (English)</label>
+                    <input class="pe-input" value="Bright Angel Trailhead">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 38px;gap:8px;align-items:center">
+                  <input class="pe-input" placeholder="พิกัด" value="36.0573° N, 112.1432° W">
+                  <div class="del-btn"><i class="ti ti-trash" style="font-size:14px"></i></div>
+                </div>
               </div>
               <div class="pe-add-link"><i class="ti ti-plus" style="font-size:14px"></i> เพิ่มแหล่งท่องเที่ยว</div>
             </div>
 
             <!-- Detail section -->
             <div class="pe-section">
-              <div class="pe-section-title"><div class="pe-section-icon"><i class="ti ti-info-circle"></i></div> กำหนดรายละเอียดอุทยาน</div>
-              <div class="pe-field">
-                <label>ชื่ออุทยาน</label>
-                <input class="pe-input" value="Grand Canyon National Park">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+                <div class="pe-section-title" style="margin-bottom:0"><div class="pe-section-icon"><i class="ti ti-info-circle"></i></div> กำหนดรายละเอียดอุทยาน</div>
+                <div class="lang-switcher">
+                  <button class="lang-btn active" onclick="peSetLang('th',this)"><span class="lang-flag">🇹🇭</span> ไทย</button>
+                  <button class="lang-btn" onclick="peSetLang('en',this)"><span class="lang-flag">🇬🇧</span> EN</button>
+                </div>
               </div>
-              <div class="pe-field">
-                <label>ข้อมูลประชาสัมพันธ์เนื้องดินของอุทยาน</label>
-                <textarea class="pe-textarea">Grand Canyon National Park, in Arizona, is home to much of the immense Grand Canyon, with its layered bands of red rock revealing millions of years of geological history.</textarea>
+
+              <!-- Bilingual name fields -->
+              <div class="bi-field-wrap">
+                <div class="bi-lang-label"><span class="bi-flag">🌐</span> ชื่ออุทยาน (ทั้ง 2 ภาษา)</div>
+                <div class="bi-input-pair">
+                  <div class="bi-col">
+                    <span class="bi-col-label"><span>🇹🇭</span> ภาษาไทย</span>
+                    <input class="pe-input" placeholder="ชื่ออุทยาน (ภาษาไทย)" value="อุทยานแห่งชาติแกรนด์แคนยอน">
+                  </div>
+                  <div class="bi-col">
+                    <span class="bi-col-label"><span>🇬🇧</span> English</span>
+                    <input class="pe-input" placeholder="Park name (English)" value="Grand Canyon National Park">
+                  </div>
+                </div>
               </div>
+
+              <!-- Both descriptions always visible side by side -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px" id="pe-desc-grid">
+                <div class="pe-field" id="pe-lang-th" style="margin-bottom:0">
+                  <label style="display:flex;align-items:center;gap:5px"><span>🇹🇭</span> ข้อมูลประชาสัมพันธ์ (ภาษาไทย)</label>
+                  <textarea class="pe-textarea" placeholder="รายละเอียดอุทยานภาษาไทย" style="min-height:100px">อุทยานแห่งชาติแกรนด์แคนยอน ตั้งอยู่ในรัฐแอริโซนา เป็นที่ตั้งของแกรนด์แคนยอนอันยิ่งใหญ่ ซึ่งมีชั้นหินสีแดงที่เผยให้เห็นประวัติศาสตร์ทางธรณีวิทยายาวนานหลายล้านปี</textarea>
+                </div>
+                <div class="pe-field" id="pe-lang-en" style="margin-bottom:0">
+                  <label style="display:flex;align-items:center;gap:5px"><span>🇬🇧</span> ข้อมูลประชาสัมพันธ์ (ภาษาอังกฤษ)</label>
+                  <textarea class="pe-textarea" placeholder="Park description in English" style="min-height:100px">Grand Canyon National Park, in Arizona, is home to much of the immense Grand Canyon, with its layered bands of red rock revealing millions of years of geological history.</textarea>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:5px"><i class="ti ti-info-circle" style="font-size:13px"></i> กรุณากรอกข้อมูลให้ครบทั้ง 2 ภาษา เพื่อรองรับนักท่องเที่ยวต่างชาติ</div>
               <div class="pe-field-row">
                 <div class="pe-field" style="margin-bottom:0">
                   <label>ข้อมูลผู้ติดต่อหลัก</label>
@@ -1573,82 +2035,30 @@ p,span,li{line-height:1.55}
                   </div>
                 </div>
 
-                <!-- Ticket categories -->
-                <div class="pos-nat-grid">
-                  <!-- Thai -->
-                  <div>
-                    <h3><i class="ti ti-flag" style="color:var(--green-accent)"></i> สัญชาติไทย</h3>
-                    <div class="pos-ticket-card">
-                      <div class="pos-ticket-left">
-                        <div class="pos-ticket-name">ผู้ใหญ่</div>
-                        <div class="pos-ticket-sub">15 - 60 ปี</div>
-                        <div class="pos-ticket-price">฿100.00</div>
-                      </div>
-                      <div class="pos-counter">
-                        <div class="pos-counter-btn" onclick="changeCount('thai-adult',-1)">−</div>
-                        <div class="pos-counter-val" id="thai-adult-val">1</div>
-                        <div class="pos-counter-btn plus" onclick="changeCount('thai-adult',1)">+</div>
-                      </div>
-                    </div>
-                    <div class="pos-ticket-card">
-                      <div class="pos-ticket-left">
-                        <div class="pos-ticket-name">เด็ก</div>
-                        <div class="pos-ticket-sub">3 - 14 ปี</div>
-                        <div class="pos-ticket-price">฿50.00</div>
-                      </div>
-                      <div class="pos-counter">
-                        <div class="pos-counter-btn disabled" id="thai-child-minus" onclick="changeCount('thai-child',-1)">−</div>
-                        <div class="pos-counter-val" id="thai-child-val">0</div>
-                        <div class="pos-counter-btn plus" onclick="changeCount('thai-child',1)">+</div>
-                      </div>
-                    </div>
+                <!-- เลือกประเภทบัตร — pill selector -->
+                <div class="pos-section-title" style="margin-bottom:12px"><i class="ti ti-users pos-section-icon"></i> เลือกประเภทบัตร</div>
+                <div class="pos-ticket-pills">
+                  <div class="pos-pill selected" data-key="thai-adult" data-name="ผู้ใหญ่ (ไทย)" data-price="฿200" data-priceval="200" onclick="pillClick(this)">
+                    <span class="pos-pill-check">✓</span> ผู้ใหญ่ (ไทย) <span class="pos-pill-price">(฿200)</span>
                   </div>
-                  <!-- Foreign -->
-                  <div>
-                    <h3><i class="ti ti-world" style="color:var(--green-accent)"></i> ชาวต่างชาติ</h3>
-                    <div class="pos-ticket-card">
-                      <div class="pos-ticket-left">
-                        <div class="pos-ticket-name">ผู้ใหญ่</div>
-                        <div class="pos-ticket-sub">ราคามาตรฐาน</div>
-                        <div class="pos-ticket-price">฿400.00</div>
-                      </div>
-                      <div class="pos-counter">
-                        <div class="pos-counter-btn" onclick="changeCount('for-adult',-1)">−</div>
-                        <div class="pos-counter-val" id="for-adult-val">1</div>
-                        <div class="pos-counter-btn plus" onclick="changeCount('for-adult',1)">+</div>
-                      </div>
-                    </div>
-                    <div class="pos-ticket-card">
-                      <div class="pos-ticket-left">
-                        <div class="pos-ticket-name">เด็ก</div>
-                        <div class="pos-ticket-sub">3 - 14 ปี</div>
-                        <div class="pos-ticket-price">฿200.00</div>
-                      </div>
-                      <div class="pos-counter">
-                        <div class="pos-counter-btn" onclick="changeCount('for-child',-1)">−</div>
-                        <div class="pos-counter-val" id="for-child-val">1</div>
-                        <div class="pos-counter-btn plus" onclick="changeCount('for-child',1)">+</div>
-                      </div>
-                    </div>
+                  <div class="pos-pill" data-key="thai-child" data-name="เด็ก (ไทย)" data-price="฿100" data-priceval="100" onclick="pillClick(this)">
+                    เด็ก (ไทย) <span class="pos-pill-price">(฿100)</span>
+                  </div>
+                  <div class="pos-pill" data-key="for-adult" data-name="ผู้ใหญ่ (ต่างชาติ)" data-price="฿400" data-priceval="400" onclick="pillClick(this)">
+                    ผู้ใหญ่ (ต่างชาติ) <span class="pos-pill-price">(฿400)</span>
+                  </div>
+                  <div class="pos-pill" data-key="for-senior" data-name="ผู้สูงอายุ" data-price="ฟรี" data-priceval="0" onclick="pillClick(this)">
+                    ผู้สูงอายุ <span class="pos-pill-price">(ฟรี)</span>
+                  </div>
+                  <div class="pos-pill" data-key="monk" data-name="พระ / นักบวช" data-price="ฟรี" data-priceval="0" onclick="pillClick(this)">
+                    พระ / นักบวช <span class="pos-pill-price">(ฟรี)</span>
+                  </div>
+                  <div class="pos-pill" data-key="disabled" data-name="ผู้พิการ" data-price="ฟรี" data-priceval="0" onclick="pillClick(this)">
+                    ผู้พิการ <span class="pos-pill-price">(ฟรี)</span>
                   </div>
                 </div>
-
-                <!-- Special groups -->
-                <div style="font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">กลุ่มบุคคล ยกเว้น / พิเศษ</div>
-                <div class="pos-special-grid">
-                  <div class="pos-special-card" onclick="toggleSpecial(this)">
-                    <div class="pos-special-icon"><i class="ti ti-walk"></i></div>
-                    <div class="pos-special-name">Thai Senior</div>
-                  </div>
-                  <div class="pos-special-card" onclick="toggleSpecial(this)">
-                    <div class="pos-special-icon"><i class="ti ti-wheelchair"></i></div>
-                    <div class="pos-special-name">Disabled</div>
-                  </div>
-                  <div class="pos-special-card" onclick="toggleSpecial(this)">
-                    <div class="pos-special-icon"><i class="ti ti-school"></i></div>
-                    <div class="pos-special-name">Student Group</div>
-                  </div>
-                </div>
+                <!-- Summary of selected tickets -->
+                <div class="pos-pill-summary" id="pos-pill-summary"></div>
               </div>
 
               <!-- Vehicles -->
@@ -1740,48 +2150,39 @@ p,span,li{line-height:1.55}
               <!-- Payment method -->
               <div class="pos-summary-card">
                 <div class="pos-section-title"><i class="ti ti-credit-card pos-section-icon"></i> วิธีชำระเงิน</div>
-                <div class="pos-pay-methods">
-                  <div class="pos-pay-card" onclick="selectPay(this)">
+                <!-- Payment method grid -->
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:0" id="pay-methods-grid">
+                  <div class="pos-pay-card" onclick="selectPayMethod(this,'cash')">
                     <div class="pos-pay-icon"><i class="ti ti-cash"></i></div>
                     <div class="pos-pay-name">เงินสด</div>
                   </div>
-                  <div class="pos-pay-card selected" onclick="selectPay(this)">
+                  <div class="pos-pay-card selected" onclick="selectPayMethod(this,'qr')">
                     <div class="pos-pay-icon"><i class="ti ti-qrcode"></i></div>
-                    <div class="pos-pay-name">QR Code</div>
+                    <div class="pos-pay-name">QR PromptPay</div>
                   </div>
-                  <div class="pos-pay-card" onclick="selectPay(this)">
+                  <div class="pos-pay-card" onclick="selectPayMethod(this,'credit')">
                     <div class="pos-pay-icon"><i class="ti ti-credit-card"></i></div>
-                    <div class="pos-pay-name">บัตรเครดิต</div>
+                    <div class="pos-pay-name">บัตรเครดิต/เดบิต</div>
+                  </div>
+                  <div class="pos-pay-card" onclick="selectPayMethod(this,'banktransfer')">
+                    <div class="pos-pay-icon"><i class="ti ti-building-bank"></i></div>
+                    <div class="pos-pay-name">โอนเงินธนาคาร</div>
+                  </div>
+                  <div class="pos-pay-card" onclick="selectPayMethod(this,'alipay')">
+                    <div class="pos-pay-icon" style="font-size:22px">🇨🇳</div>
+                    <div class="pos-pay-name">Alipay</div>
+                  </div>
+                  <div class="pos-pay-card" onclick="selectPayMethod(this,'wechat')">
+                    <div class="pos-pay-icon" style="font-size:22px">💬</div>
+                    <div class="pos-pay-name">WeChat Pay</div>
+                  </div>
+                  <div class="pos-pay-card" onclick="selectPayMethod(this,'counter')">
+                    <div class="pos-pay-icon"><i class="ti ti-building"></i></div>
+                    <div class="pos-pay-name">เคาน์เตอร์ธนาคาร</div>
                   </div>
                 </div>
-                <div class="pos-qr-box">
-                  <div class="pos-qr-img">
-                    <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="5" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/>
-                      <rect x="14" y="14" width="17" height="17" fill="#1a3a2a"/>
-                      <rect x="60" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/>
-                      <rect x="69" y="14" width="17" height="17" fill="#1a3a2a"/>
-                      <rect x="5" y="60" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/>
-                      <rect x="14" y="69" width="17" height="17" fill="#1a3a2a"/>
-                      <rect x="60" y="60" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="72" y="60" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="84" y="60" width="12" height="8" fill="#1a3a2a"/>
-                      <rect x="60" y="72" width="12" height="8" fill="#1a3a2a"/>
-                      <rect x="76" y="72" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="88" y="72" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="60" y="84" width="8" height="12" fill="#1a3a2a"/>
-                      <rect x="72" y="84" width="24" height="12" fill="#1a3a2a"/>
-                      <rect x="46" y="5" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="46" y="17" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="46" y="29" width="8" height="20" fill="#1a3a2a"/>
-                      <rect x="46" y="60" width="8" height="8" fill="#1a3a2a"/>
-                      <rect x="46" y="72" width="8" height="24" fill="#1a3a2a"/>
-                    </svg>
-                  </div>
-                  <div style="font-size:13px;font-weight:600;color:var(--text-primary)">สแกน QR เพื่อชำระเงิน</div>
-                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px">฿700.00 · อุทยานแห่งชาติห้วยเขากระดง</div>
-                  <div style="font-size:11px;color:var(--text-muted);margin-top:8px">QR หมดอายุใน <b id="pos-countdown">04:59</b></div>
-                </div>
+                <!-- Dynamic payment detail panel -->
+                <div id="pay-detail-panel"></div>
               </div>
             </div>
             <div class="pos-stepper">
@@ -2438,7 +2839,6 @@ function renderMembers(){
       <td><a class="link-btn" onclick="event.stopPropagation();openMemberDetail('${m.name}','${m.id}','${m.phone}','${m.email}','${m.status}')">รายละเอียด ›</a></td>
     </tr>`).join('');
 }
-renderMembers();
 
 // ── RENDER PARKS ──
 function renderParks(){
@@ -2460,7 +2860,6 @@ function renderParks(){
       </div>
     </div>`).join('');
 }
-renderParks();
 
 function openPark(name, img){
   document.getElementById('pd-title').textContent = name;
@@ -2487,7 +2886,6 @@ function renderBars(){
   });
   xlbls.innerHTML=labels.map(l=>`<div class="bar-xl">${l}</div>`).join('');
 }
-renderBars();
 
 // ── RENDER USER ACCESS ──
 let openDD=null;
@@ -2514,7 +2912,6 @@ function renderUA(){
       </td>
     </tr>`).join('');
 }
-renderUA();
 function toggleDD(e,i){
   e.stopPropagation();
   if(openDD!==null&&openDD!==i){document.getElementById('dd'+openDD).classList.remove('open');}
@@ -2543,7 +2940,67 @@ function switchMemberTab(t){
 }
 function setPT(el){document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
 function setST(el){document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
-function setTab(el){document.querySelectorAll('.settab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function setTab(el, panelId){
+  document.querySelectorAll('#setting-tabs .settab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.set-panel').forEach(p=>p.classList.remove('active'));
+  const panel = document.getElementById('set-panel-' + panelId);
+  if(panel) panel.classList.add('active');
+}
+
+// Permission menus definition
+const permMenus = [
+  {icon:'ti-mountain',   name:'Park (อุทยาน)'},
+  {icon:'ti-ticket',     name:'E-Tickets'},
+  {icon:'ti-shopping-cart', name:'Walk-in POS'},
+  {icon:'ti-qrcode',     name:'Check-in'},
+  {icon:'ti-users',      name:'Members'},
+  {icon:'ti-chart-bar',  name:'Reports'},
+  {icon:'ti-headset',    name:'Tourist Support'},
+  {icon:'ti-shield-check',name:'User Access'},
+  {icon:'ti-settings',   name:'Setting'},
+  {icon:'ti-clipboard-list',name:'System Logs'},
+];
+
+// Presets per role name
+const rolePresets = {
+  'แอดมิน': {locked:true, all:true},
+  'เจ้าหน้าที่หน่วยงาน': {r:[0,1,2,3,4,5,6], c:[2], u:[0,2], d:[]},
+  'ประจำจุดตรวจ': {r:[1,2,3], c:[2], u:[], d:[]},
+  'ทดสอบบทบาทใหม่': {r:[0], c:[], u:[], d:[]},
+};
+
+function buildPermTable(roleName, isLocked){
+  const tbody = document.getElementById('perm-table-body');
+  const preset = rolePresets[roleName] || {r:[], c:[], u:[], d:[]};
+  const isAdmin = preset.locked || isLocked;
+  tbody.innerHTML = permMenus.map((m,i) => {
+    const cells = ['r','c','u','d'].map(perm => {
+      const active = isAdmin || (preset.all) || (preset[perm] && preset[perm].includes(i));
+      const cls = isAdmin ? 'locked' : (active ? 'on' : 'off');
+      return `<td><div class="perm-check ${cls}" onclick="if(!this.classList.contains('locked'))this.classList.toggle('on')"></div></td>`;
+    }).join('');
+    return `<tr><td><span class="perm-menu-icon"><i class="ti ${m.icon}"></i></span>${m.name}</td>${cells}</tr>`;
+  }).join('');
+}
+
+function openRoleModal(roleName, isLocked){
+  const modal = document.getElementById('role-modal');
+  const titleEl = document.getElementById('role-modal-title');
+  const nameInput = document.getElementById('role-name-input');
+  if(roleName){
+    titleEl.textContent = 'สิทธิการใช้งาน: ' + roleName;
+    nameInput.value = roleName;
+  } else {
+    titleEl.textContent = 'สร้างสิทธิการใช้งานใหม่';
+    nameInput.value = '';
+  }
+  buildPermTable(roleName || '', isLocked);
+  modal.classList.add('show');
+}
+function closeRoleModal(){ document.getElementById('role-modal').classList.remove('show'); }
+
+function toggleSwitch(el){ el.classList.toggle('off'); }
 
 // ── SIDEBAR TOGGLE ──
 function toggleSidebar(){
@@ -2578,7 +3035,92 @@ function sendMsgBtn(){
 }
 
 // ── WALK-IN POS ──
-const posTickets={'thai-adult':{val:1,price:100},'thai-child':{val:0,price:50},'for-adult':{val:1,price:400},'for-child':{val:1,price:200}};
+// ── POS TICKET PILL SYSTEM ──
+const pillTickets = {
+  'thai-adult': {name:'ผู้ใหญ่ (ไทย)',   price:200, val:1},
+  'thai-child': {name:'เด็ก (ไทย)',       price:100, val:0},
+  'for-adult':  {name:'ผู้ใหญ่ (ต่างชาติ)', price:400, val:0},
+  'for-senior': {name:'ผู้สูงอายุ',        price:0,   val:1},
+  'monk':       {name:'พระ / นักบวช',     price:0,   val:0},
+  'disabled':   {name:'ผู้พิการ',          price:0,   val:0},
+};
+let currentPillKey = null;
+
+function renderPillSummary(){
+  const wrap = document.getElementById('pos-pill-summary');
+  if(!wrap) return;
+  const items = Object.entries(pillTickets).filter(([k,t])=>t.val>0);
+  if(!items.length){ wrap.innerHTML=''; return; }
+  wrap.innerHTML = items.map(([k,t])=>`
+    <div class="pos-pill-summary-item">
+      <div>
+        <div class="pos-pill-summary-name">${t.name} × ${t.val}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="pos-pill-summary-price">${t.price===0?'฿0':'฿'+(t.price*t.val).toLocaleString()}</div>
+        <button class="pos-pill-edit-btn" onclick="openSheet('${k}')">แก้ไข</button>
+      </div>
+    </div>`).join('');
+}
+
+function pillClick(el){
+  const key = el.dataset.key;
+  const t = pillTickets[key];
+  if(el.classList.contains('selected')){
+    // Already selected — open sheet to adjust qty
+    openSheet(key);
+  } else {
+    // First select: mark pill and open sheet
+    el.classList.add('selected');
+    el.innerHTML = '<span class="pos-pill-check">✓</span> ' + t.name + ' <span class="pos-pill-price">(' + el.dataset.price + ')</span>';
+    if(t.val === 0){ t.val = 1; renderPillSummary(); }
+    openSheet(key);
+  }
+}
+
+function openSheet(key){
+  currentPillKey = key;
+  const t = pillTickets[key];
+  document.getElementById('sheet-title').textContent = t.name;
+  document.getElementById('sheet-price').textContent = t.price===0 ? 'ฟรี' : '฿'+t.price+' / คน';
+  document.getElementById('sheet-qty').textContent = t.val || 1;
+  document.getElementById('pos-sheet-overlay').classList.add('show');
+}
+
+function closeSheet(){
+  document.getElementById('pos-sheet-overlay').classList.remove('show');
+  currentPillKey = null;
+}
+
+function sheetQtyChange(delta){
+  const el = document.getElementById('sheet-qty');
+  let v = parseInt(el.textContent) + delta;
+  if(v < 0) v = 0;
+  el.textContent = v;
+}
+
+function sheetSave(){
+  if(!currentPillKey) return;
+  const qty = parseInt(document.getElementById('sheet-qty').textContent);
+  pillTickets[currentPillKey].val = qty;
+  // Update pill visual
+  const pill = document.querySelector(`.pos-pill[data-key="${currentPillKey}"]`);
+  const t = pillTickets[currentPillKey];
+  if(pill){
+    if(qty > 0){
+      pill.classList.add('selected');
+      pill.innerHTML = '<span class="pos-pill-check">✓</span> ' + t.name + ' <span class="pos-pill-price">(' + pill.dataset.price + ')</span>';
+    } else {
+      pill.classList.remove('selected');
+      pill.innerHTML = t.name + ' <span class="pos-pill-price">(' + pill.dataset.price + ')</span>';
+    }
+  }
+  renderPillSummary();
+  closeSheet();
+}
+
+// Legacy compat for step2
+const posTickets={'thai-adult':{val:1,price:200},'thai-child':{val:0,price:100},'for-adult':{val:1,price:400},'for-child':{val:1,price:200}};
 function changeCount(key,delta){
   const t=posTickets[key];
   t.val=Math.max(0,t.val+delta);
@@ -2589,12 +3131,181 @@ function changeCount(key,delta){
 function toggleSpecial(el){el.classList.toggle('selected');}
 function selectVehicle(el){document.querySelectorAll('.pos-vehicle-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
 function selectPay(el){document.querySelectorAll('.pos-pay-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+
+// ── PAYMENT METHOD DETAILS ──
+const QR_SVG = `<svg width="110" height="110" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/><rect x="14" y="14" width="17" height="17" fill="#1a3a2a"/><rect x="60" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/><rect x="69" y="14" width="17" height="17" fill="#1a3a2a"/><rect x="5" y="60" width="35" height="35" rx="3" fill="none" stroke="#1a3a2a" stroke-width="4"/><rect x="14" y="69" width="17" height="17" fill="#1a3a2a"/><rect x="60" y="60" width="8" height="8" fill="#1a3a2a"/><rect x="72" y="60" width="8" height="8" fill="#1a3a2a"/><rect x="84" y="60" width="12" height="8" fill="#1a3a2a"/><rect x="60" y="72" width="12" height="8" fill="#1a3a2a"/><rect x="76" y="72" width="8" height="8" fill="#1a3a2a"/><rect x="88" y="72" width="8" height="8" fill="#1a3a2a"/><rect x="60" y="84" width="8" height="12" fill="#1a3a2a"/><rect x="72" y="84" width="24" height="12" fill="#1a3a2a"/><rect x="46" y="5" width="8" height="8" fill="#1a3a2a"/><rect x="46" y="17" width="8" height="8" fill="#1a3a2a"/><rect x="46" y="29" width="8" height="20" fill="#1a3a2a"/><rect x="46" y="60" width="8" height="8" fill="#1a3a2a"/><rect x="46" y="72" width="8" height="24" fill="#1a3a2a"/></svg>`;
+
+function selectPayMethod(el, method){
+  document.querySelectorAll('#pay-methods-grid .pos-pay-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  renderPayDetail(method);
+}
+
+function renderPayDetail(method){
+  const panel = document.getElementById('pay-detail-panel');
+  if(!panel) return;
+  const panels = {
+    cash: `<div class="pay-detail-box" style="text-align:center;padding:24px">
+      <div style="font-size:48px;margin-bottom:10px">💵</div>
+      <div style="font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:4px">รับชำระเงินสด</div>
+      <div style="font-size:22px;font-weight:700;color:var(--green-accent);margin:10px 0">฿700.00</div>
+      <div style="font-size:13px;color:var(--text-muted)">กรุณารับเงินและทอนเงินให้ถูกต้อง</div>
+    </div>`,
+    qr: `<div class="pos-qr-box">
+      <div class="pos-qr-img">${QR_SVG}</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-primary)">สแกน QR PromptPay เพื่อชำระเงิน</div>
+      <div style="font-size:13px;color:var(--green-accent);font-weight:600;margin-top:4px">฿700.00 · อุทยานแห่งชาติห้วยเขากระดง</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:8px">QR หมดอายุใน <b id="pos-countdown">04:59</b></div>
+    </div>`,
+    credit: `<div class="pay-detail-box">
+      <div class="pay-detail-lbl">หมายเลขบัตร</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <input class="pe-input" style="letter-spacing:3px;font-family:monospace;font-size:15px" placeholder="•••• •••• •••• ••••" maxlength="19">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div>
+          <div class="pay-detail-lbl">ชื่อบนบัตร</div>
+          <input class="pe-input" placeholder="FULL NAME">
+        </div>
+        <div>
+          <div class="pay-detail-lbl">วันหมดอายุ</div>
+          <input class="pe-input" placeholder="MM / YY" maxlength="7">
+        </div>
+        <div>
+          <div class="pay-detail-lbl">CVV</div>
+          <input class="pe-input" placeholder="•••" maxlength="4" type="password">
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="pay-detail-lbl">เครือข่ายบัตร</div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <div style="border:0.5px solid var(--border);border-radius:8px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#1a1f71;color:#fff">VISA</div>
+          <div style="border:0.5px solid var(--border);border-radius:8px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#eb001b;color:#fff">Master</div>
+          <div style="border:0.5px solid var(--border);border-radius:8px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#007b5e;color:#fff">JCB</div>
+          <div style="border:0.5px solid var(--border);border-radius:8px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#f79e1b;color:#fff">Amex</div>
+        </div>
+      </div>
+    </div>`,
+    banktransfer: `<div class="pay-detail-box">
+      <div class="pay-detail-lbl">เลือกธนาคารปลายทาง</div>
+      <div class="bank-grid">
+        <div class="bank-item selected" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#1ba74a">KBank</div>
+          <div class="bank-name">กสิกรไทย</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#00a0e9">SCB</div>
+          <div class="bank-name">ไทยพาณิชย์</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#00a650">KTB</div>
+          <div class="bank-name">กรุงไทย</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#e60012">BBL</div>
+          <div class="bank-name">กรุงเทพ</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#f37021">BAY</div>
+          <div class="bank-name">กรุงศรี</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#003087">GSB</div>
+          <div class="bank-name">ออมสิน</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#005baa">BAAC</div>
+          <div class="bank-name">ธ.ก.ส.</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#7b2d8b">TMB</div>
+          <div class="bank-name">ทหารไทย</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;background:var(--green-bg);border-radius:10px;padding:13px 16px">
+        <div class="pay-detail-lbl">เลขบัญชีปลายทาง</div>
+        <div style="font-size:17px;font-weight:700;font-family:monospace;color:var(--text-primary);margin-top:4px;letter-spacing:2px">123-4-56789-0</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px">กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช</div>
+      </div>
+    </div>`,
+    alipay: `<div class="pay-detail-box">
+      <div class="alipay-wechat-box">
+        <div class="aw-logo" style="background:#00a3e8">💙</div>
+        <div>
+          <div style="font-size:16px;font-weight:700;color:var(--text-primary)">Alipay</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:2px">สแกน QR ด้วยแอป Alipay</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px">${QR_SVG}</div>
+      <div style="text-align:center;font-size:14px;font-weight:700;color:#00a3e8;margin-top:4px">฿700.00</div>
+      <div style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:4px">QR หมดอายุใน <b>04:59</b></div>
+    </div>`,
+    wechat: `<div class="pay-detail-box">
+      <div class="alipay-wechat-box">
+        <div class="aw-logo" style="background:#07c160">💬</div>
+        <div>
+          <div style="font-size:16px;font-weight:700;color:var(--text-primary)">WeChat Pay</div>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:2px">สแกน QR ด้วยแอป WeChat</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px">${QR_SVG}</div>
+      <div style="text-align:center;font-size:14px;font-weight:700;color:#07c160;margin-top:4px">฿700.00</div>
+      <div style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:4px">QR หมดอายุใน <b>04:59</b></div>
+    </div>`,
+    counter: `<div class="pay-detail-box">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:14px;background:var(--green-bg);border-radius:12px">
+        <div style="font-size:32px">🏦</div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:var(--text-primary)">ชำระผ่านเคาน์เตอร์ธนาคาร</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">พิมพ์ใบนำฝาก นำไปชำระที่เคาน์เตอร์ธนาคาร</div>
+        </div>
+      </div>
+      <div class="bank-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="bank-item selected" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#1ba74a">KBank</div>
+          <div class="bank-name">กสิกรไทย</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#00a0e9">SCB</div>
+          <div class="bank-name">ไทยพาณิชย์</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#00a650">KTB</div>
+          <div class="bank-name">กรุงไทย</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#e60012">BBL</div>
+          <div class="bank-name">กรุงเทพ</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#f37021">BAY</div>
+          <div class="bank-name">กรุงศรี</div>
+        </div>
+        <div class="bank-item" onclick="selectBank(this)">
+          <div class="bank-logo" style="background:#003087">GSB</div>
+          <div class="bank-name">ออมสิน</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:12px 16px;background:var(--orange-pale);border-radius:10px;font-size:12px;color:#974f00;display:flex;align-items:flex-start;gap:8px">
+        <i class="ti ti-info-circle" style="font-size:16px;flex-shrink:0;margin-top:1px"></i>
+        กรุณาชำระภายใน <b>2 ชั่วโมง</b> นับจากเวลาออกใบนำฝาก มิฉะนั้นรายการจะถูกยกเลิกอัตโนมัติ
+      </div>
+    </div>`,
+  };
+  panel.innerHTML = panels[method] || '';
+  // restart countdown if QR
+  if(method === 'qr') startCountdown();
+}
+function selectBank(el){
+  el.closest('.bank-grid').querySelectorAll('.bank-item').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+}
 function posGoStep(n){
   document.getElementById('pos-step1').style.display=n===1?'block':'none';
   document.getElementById('pos-step2').style.display=n===2?'block':'none';
   document.getElementById('pos-step3').style.display=n===3?'block':'none';
   if(n===2) renderVisitorForms();
-  if(n===3) startCountdown();
+  if(n===3){ startCountdown(); renderPayDetail('qr'); document.querySelectorAll('#pay-methods-grid .pos-pay-card').forEach((c,i)=>{c.classList.toggle('selected',i===1)}); }
   document.querySelector('.content').scrollTo({top:0,behavior:'smooth'});
 }
 function renderVisitorForms(){
@@ -2642,6 +3353,7 @@ function renderVisitorForms(){
     </div>`).join('');
 }
 let countdownTimer=null;
+function posInitPayment(){ renderPayDetail('qr'); }
 function startCountdown(){
   let secs=299;
   clearInterval(countdownTimer);
@@ -2666,7 +3378,40 @@ function posReset(){
 }
 
 
-// ── CHECK-IN ──
+// ── E-TICKET DETAIL (reuses ci-modal) ──
+function openTicketDetail(ref, name, park, date, price, statusLabel, statusClass){
+  // Update modal header
+  const modal = document.getElementById('ci-modal');
+  const titleEl = modal.querySelector('.ci-modal-title');
+  const subtitleEl = modal.querySelector('.ci-modal-subtitle');
+  if(titleEl) titleEl.textContent = statusClass === 's-active' ? 'Checked In' : statusClass === 's-pending' ? 'รอเข้าใช้งาน' : 'ยกเลิกแล้ว';
+  if(subtitleEl) subtitleEl.innerHTML = `หมายเลขตั๋ว <strong>${ref}</strong> &bull; ${park} &bull; ${date}`;
+
+  // Update check icon colour based on status
+  const checkIcon = modal.querySelector('.ci-modal-check');
+  if(checkIcon){
+    checkIcon.style.background = statusClass === 's-active' ? 'var(--green-pale)' : statusClass === 's-pending' ? 'var(--orange-pale)' : 'var(--red-pale)';
+    checkIcon.style.color = statusClass === 's-active' ? 'var(--green-accent)' : statusClass === 's-pending' ? '#974f00' : 'var(--red)';
+    checkIcon.querySelector('i').className = statusClass === 's-active' ? 'ti ti-check' : statusClass === 's-pending' ? 'ti ti-clock' : 'ti ti-x';
+  }
+
+  // Update visitor name
+  const nameEl = modal.querySelector('.ci-modal-main-name');
+  if(nameEl) nameEl.innerHTML = `<i class="ti ti-user" style="color:var(--green-accent);font-size:20px"></i> ${name}`;
+
+  // Update order summary park + date
+  const locName = modal.querySelector('.ci-location-name');
+  const locTime = modal.querySelector('.ci-location-time');
+  if(locName) locName.textContent = park;
+  if(locTime) locTime.textContent = date;
+
+  // Update total price in order card
+  const totalVal = modal.querySelector('.ci-order-total-val');
+  if(totalVal) totalVal.textContent = price;
+
+  modal.classList.add('show');
+}
+
 function openCiModal(name, ref, status){
   document.getElementById('ci-modal').classList.add('show');
 }
@@ -2695,7 +3440,7 @@ function ciSyncNow(){
 }
 document.addEventListener('keydown', e=>{
   if(e.key==='Enter' && document.getElementById('ci-modal').classList.contains('show')) closeCiModal();
-  if(e.key==='Escape') closeCiModal();
+  if(e.key==='Escape'){ closeCiModal(); closeRoleModal(); }
 });
 
 
@@ -2710,6 +3455,78 @@ function openMemberDetail(name, id, phone, email, status){
   navigate('memberdetail');
 }
 
+
+// ── LANGUAGE SWITCHERS ──
+function pdSetLang(lang, btn){
+  // Park detail view
+  document.querySelectorAll('#page-parkdetail .lang-switcher .lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pd-lang-th').classList.toggle('active', lang==='th');
+  document.getElementById('pd-lang-en').classList.toggle('active', lang==='en');
+  // update title
+  const titles = {th:'อุทยานแห่งชาติแกรนด์แคนยอน', en:'Grand Canyon National Park'};
+  const el = document.getElementById('pd-title');
+  if(el) el.textContent = titles[lang];
+}
+function peSetLang(lang, btn){
+  // Both description textareas are always visible side by side.
+  // Switcher only highlights the active language button for reference.
+  document.querySelectorAll('#page-parkedit .lang-switcher .lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── BOTTOM SHEET HTML — injected at runtime so it's always inside <body> ──
+function injectBottomSheet(){
+  if(document.getElementById('pos-sheet-overlay')) return;
+  const div = document.createElement('div');
+  div.innerHTML = `
+  <div class="pos-sheet-overlay" id="pos-sheet-overlay">
+    <div class="pos-sheet">
+      <div class="pos-sheet-handle"></div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px">
+        <div>
+          <div class="pos-sheet-title" id="sheet-title">ผู้ใหญ่ (ไทย)</div>
+          <div class="pos-sheet-price" id="sheet-price">฿200 / คน</div>
+        </div>
+        <button class="pos-sheet-close" onclick="closeSheet()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="pos-sheet-qty-row">
+        <span class="pos-sheet-qty-label">จำนวน</span>
+        <div class="pos-sheet-qty-ctrl">
+          <div class="pos-sheet-btn" onclick="sheetQtyChange(-1)">−</div>
+          <div class="pos-sheet-qty-val" id="sheet-qty">1</div>
+          <div class="pos-sheet-btn" onclick="sheetQtyChange(1)">+</div>
+        </div>
+      </div>
+      <button class="pos-sheet-save" onclick="sheetSave()">บันทึก</button>
+    </div>
+  </div>`;
+  document.body.appendChild(div.firstElementChild);
+  // wire overlay click to close
+  document.getElementById('pos-sheet-overlay').addEventListener('click', function(e){
+    if(e.target === this) closeSheet();
+  });
+}
+
+// ── DOMContentLoaded — safe init ──
+document.addEventListener('DOMContentLoaded', function(){
+  renderMembers();
+  renderParks();
+  renderBars();
+  renderUA();
+  renderPillSummary();
+  injectBottomSheet();
+  // Close sheet on Escape
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeSheet();
+      closeCiModal();
+      closeRoleModal();
+    }
+  });
+});
+
 </script>
+
 </body>
 </html>
