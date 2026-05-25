@@ -107,7 +107,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .pg-btn{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;border:0.5px solid var(--border);background:#fff;color:var(--text-secondary);user-select:none;transition:all 0.1s}
 .pg-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
 .pg-btn.active{background:var(--green-accent);color:#fff;border-color:var(--green-accent)}
-.page-title{font-size:22px;font-weight:700;color:var(--text-primary);margin-bottom:6px;letter-spacing:-0.3px;line-height:1.25}
+.page-title{font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:6px;letter-spacing:-0.5px;line-height:1.2}
 .page-sub{font-size:14px;color:var(--text-muted);margin-bottom:20px;line-height:1.5;font-weight:400}
 
 /* ── MEMBERS ── */
@@ -478,7 +478,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   .review-cats{grid-template-columns:1fr 1fr}
   .cap-zones-row{flex-direction:column}
   .cap-zone-sm{flex:none}
-  .page-title{font-size:17px}
+  .page-title{font-size:20px}
   .back-btn{margin-bottom:12px}
 }
 
@@ -906,19 +906,30 @@ p,span,li{line-height:1.55}
 }
 
 /* ── POS TICKET PILL SELECTOR ── */
-.pos-ticket-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.pos-pill{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:50px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-secondary);transition:all 0.18s;user-select:none;position:relative}
-.pos-pill:hover{border-color:var(--green-accent);color:var(--green-accent)}
-.pos-pill.selected{background:var(--green-accent);border-color:var(--green-accent);color:#fff}
-.pos-pill-price{font-size:12px;font-weight:500;opacity:0.85}
-.pos-pill-check{font-size:14px;font-weight:700}
-/* Summary items below pills */
-.pos-pill-summary{margin-top:8px;display:flex;flex-direction:column;gap:8px}
-.pos-pill-summary-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--green-pale);border-radius:12px}
-.pos-pill-summary-name{font-size:14px;font-weight:600;color:var(--text-primary)}
-.pos-pill-summary-price{font-size:14px;font-weight:700;color:var(--green-accent)}
-.pos-pill-edit-btn{font-size:12px;font-weight:600;color:var(--text-secondary);background:#fff;border:0.5px solid var(--border);border-radius:20px;padding:4px 12px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:all 0.15s;white-space:nowrap}
-.pos-pill-edit-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
+/* ── POS TICKET ROW COUNTER (desktop) ── */
+.pos-ticket-list{display:flex;flex-direction:column;gap:0;border-radius:12px;overflow:hidden;border:0.5px solid var(--border)}
+.pos-ticket-group-label{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.6px;padding:10px 16px 6px;background:var(--green-bg);border-bottom:0.5px solid var(--border)}
+.pos-ticket-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:0.5px solid var(--border);transition:background 0.15s}
+.pos-ticket-row:last-child{border-bottom:none}
+.pos-ticket-row.has-count{background:#f7fcf9}
+.pos-ticket-row-left{}
+.pos-ticket-row-name{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.pos-ticket-row-price{font-size:13px;font-weight:600;color:var(--green-accent)}
+.pos-ticket-row-ctrl{display:flex;align-items:center;gap:14px}
+.pos-row-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all 0.15s;user-select:none;flex-shrink:0;line-height:1}
+.pos-row-btn:hover:not(.pos-row-btn-disabled){border-color:var(--green-accent);color:var(--green-accent)}
+.pos-row-btn.pos-row-btn-plus{background:var(--green-accent);border-color:var(--green-accent);color:#fff}
+.pos-row-btn.pos-row-btn-plus:hover{background:#255f3e;border-color:#255f3e}
+.pos-row-btn.pos-row-btn-disabled{opacity:0.35;cursor:not-allowed;pointer-events:none}
+.pos-row-count{font-size:18px;font-weight:700;color:var(--text-primary);min-width:28px;text-align:center}
+/* Compat — keep old class names working but hidden */
+.pos-ticket-pills{display:none}
+.pos-pill-summary{display:none}
+@media(max-width:600px){
+  .pos-ticket-row{padding:12px 14px}
+  .pos-row-btn{width:36px;height:36px;font-size:18px}
+  .pos-row-count{font-size:16px}
+}
 /* Bottom sheet */
 .pos-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:350;display:none;align-items:center;justify-content:center;padding:20px}
 .pos-sheet-overlay.show{display:flex}
@@ -1057,6 +1068,247 @@ p,span,li{line-height:1.55}
 .add-item-btn{display:inline-flex;align-items:center;gap:5px;color:var(--text-accent);font-size:13px;font-weight:600;cursor:pointer;background:none;border:none;font-family:'Noto Sans Thai',sans-serif;padding:6px 0;margin-top:4px}
 .add-item-btn:hover{color:var(--green-accent)}
 @media(max-width:600px){.qr-modal{max-width:100%;margin:0;border-radius:18px 18px 0 0;max-height:92vh}.rate-field-grid4{grid-template-columns:1fr 1fr}.rate-field-grid4 .rate-toggle-row{grid-column:span 2}}
+
+/* ── BUSINESS MEMBER STATUS ── */
+.s-review{background:#fff4e0;color:#974f00;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.s-review::before{content:'';width:6px;height:6px;border-radius:50%;background:#f57c00;flex-shrink:0}
+
+/* ── BUSINESS DETAIL PAGE ── */
+.biz-layout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.biz-profile-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:24px;margin-bottom:16px}
+.biz-avatar{width:64px;height:64px;border-radius:14px;background:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;flex-shrink:0}
+.biz-name{font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.biz-id{font-size:13px;color:var(--text-muted);font-family:monospace}
+.biz-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.biz-info-card{background:var(--green-bg);border-radius:10px;padding:12px 14px}
+.biz-info-lbl{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
+.biz-info-val{font-size:14px;font-weight:600;color:var(--text-primary)}
+.biz-contact-title{font-size:14px;font-weight:600;color:var(--text-primary);margin:18px 0 12px}
+.biz-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.biz-meta-item{display:flex;align-items:flex-start;gap:10px}
+.biz-meta-icon{width:32px;height:32px;border-radius:8px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:14px;flex-shrink:0;margin-top:1px}
+.biz-meta-lbl{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:2px}
+.biz-meta-val{font-size:13px;font-weight:500;color:var(--text-primary)}
+
+/* ── DOCUMENTS ── */
+.biz-doc-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0.5px solid var(--border);border-radius:11px;margin-bottom:10px;transition:border-color 0.15s;cursor:pointer}
+.biz-doc-item:hover{border-color:var(--green-accent)}
+.biz-doc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.biz-doc-icon.pdf{background:#fde8e8;color:#c62828}
+.biz-doc-icon.img{background:#e8f0fd;color:#1a56c4}
+.biz-doc-name{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.biz-doc-meta{font-size:12px;color:var(--text-muted)}
+.biz-doc-view{width:32px;height:32px;border-radius:8px;background:var(--green-bg);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:16px;margin-left:auto;flex-shrink:0;transition:background 0.15s}
+.biz-doc-item:hover .biz-doc-view{background:var(--green-pale);color:var(--green-accent)}
+
+/* ── VERDICT CARD ── */
+.verdict-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:20px}
+.verdict-title{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:14px}
+.verdict-approve{width:100%;background:var(--green-dark);color:#fff;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;transition:background 0.15s}
+.verdict-approve:hover{background:#255f3e}
+.verdict-btns-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.verdict-reject{background:#fff;color:var(--red);border:1.5px solid var(--red);border-radius:11px;padding:12px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;transition:background 0.15s}
+.verdict-reject:hover{background:var(--red-pale)}
+.verdict-info{background:#fff;color:#974f00;border:1.5px solid #f57c00;border-radius:11px;padding:12px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;transition:background 0.15s}
+.verdict-info:hover{background:var(--orange-pale)}
+/* history link */
+.biz-history-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);cursor:pointer;font-weight:500;transition:color 0.15s}
+.biz-history-link:hover{color:var(--text-accent)}
+
+/* ── VERDICT MODALS ── */
+.verdict-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+.verdict-modal-overlay.show{display:flex}
+.verdict-modal{background:#fff;border-radius:18px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,0.18);overflow:hidden;animation:sheetIn 0.2s cubic-bezier(0.34,1.56,0.64,1)}
+.verdict-modal-hdr{padding:20px 22px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:14px;justify-content:space-between}
+.verdict-modal-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.verdict-modal-title{font-size:16px;font-weight:700;color:var(--text-primary)}
+.verdict-modal-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.verdict-modal-body{padding:20px 22px}
+.verdict-modal-footer{padding:14px 22px;border-top:0.5px solid var(--border);display:flex;gap:10px}
+@media(max-width:600px){.biz-layout{grid-template-columns:1fr}.biz-meta-grid{grid-template-columns:1fr}.biz-info-grid{grid-template-columns:1fr}}
+
+/* ── REPORT SUB PANELS ── */
+.rpt-panel{display:none}
+.rpt-panel.active{display:block}
+
+/* Donut chart (SVG) */
+.donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.donut-legend{display:flex;flex-direction:column;gap:10px;flex:1;min-width:160px}
+.donut-legend-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.donut-legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.donut-legend-name{flex:1;color:var(--text-secondary);font-weight:500}
+.donut-legend-val{font-weight:700;color:var(--text-primary)}
+.donut-legend-pct{font-size:11px;color:var(--text-muted);min-width:38px;text-align:right}
+
+/* Ticket type row bars */
+.tkt-type-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tkt-type-name{width:160px;font-size:13px;font-weight:500;color:var(--text-primary);flex-shrink:0}
+.tkt-type-track{flex:1;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.tkt-type-fill{height:100%;border-radius:5px;transition:width 0.6s ease}
+.tkt-type-meta{text-align:right;flex-shrink:0;width:90px}
+.tkt-type-count{font-size:13px;font-weight:700;color:var(--text-primary)}
+.tkt-type-rev{font-size:11px;color:var(--text-muted)}
+
+/* Payment channel card */
+.pay-chan-card{background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:10px;transition:border-color 0.15s}
+.pay-chan-card:hover{border-color:var(--green-accent)}
+.pay-chan-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.pay-chan-name{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.pay-chan-txn{font-size:12px;color:var(--text-muted)}
+.pay-chan-amount{font-size:18px;font-weight:700;color:var(--text-primary);margin-left:auto;text-align:right;flex-shrink:0}
+.pay-chan-pct{font-size:12px;color:var(--text-muted);margin-top:2px}
+.pay-chan-bar-wrap{width:90px;flex-shrink:0}
+.pay-chan-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px}
+.pay-chan-fill{height:100%;border-radius:3px;background:var(--green-accent)}
+
+/* Summary table in payment */
+.rpt-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.rpt-summary-card{background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:16px}
+.rpt-summary-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}
+.rpt-summary-val{font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px;margin-bottom:3px}
+.rpt-summary-lbl{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.4px}
+
+/* Nationality split */
+.nat-split-row{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0}
+.nat-split-seg{height:100%;transition:width 0.5s ease}
+
+@media(max-width:768px){
+  .rpt-summary-grid{grid-template-columns:1fr 1fr}
+  .donut-wrap{flex-direction:column}
+  .tkt-type-name{width:120px}
+  .pay-chan-bar-wrap{display:none}
+}
+@media(max-width:480px){
+  .rpt-summary-grid{grid-template-columns:1fr}
+}
+
+/* ── PROFILE DROPDOWN ── */
+.profile-wrap{position:relative;display:flex;align-items:center;gap:10px;cursor:pointer}
+.profile-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:#fff;border-radius:12px;border:0.5px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,0.14);width:220px;z-index:250;overflow:hidden;display:none;animation:fadeIn 0.15s ease}
+.profile-dropdown.show{display:block}
+.profile-dd-header{padding:14px 16px;border-bottom:0.5px solid var(--border);background:var(--green-bg)}
+.profile-dd-name{font-size:14px;font-weight:700;color:var(--text-primary)}
+.profile-dd-role{font-size:12px;color:var(--text-muted);margin-top:2px}
+.profile-dd-item{display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:background 0.12s}
+.profile-dd-item:hover{background:var(--green-pale);color:var(--text-primary)}
+.profile-dd-item i{font-size:16px;width:18px;color:var(--text-muted)}
+.profile-dd-item:hover i{color:var(--green-accent)}
+.profile-dd-divider{height:0.5px;background:var(--border);margin:4px 0}
+.profile-dd-item.danger{color:var(--red)}
+.profile-dd-item.danger i{color:var(--red)}
+.profile-dd-item.danger:hover{background:var(--red-pale)}
+
+/* ── PROFILE PAGES ── */
+.profile-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.profile-sidebar-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:24px;text-align:center;position:sticky;top:0}
+.profile-big-avatar{width:88px;height:88px;border-radius:50%;background:var(--green-accent);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff;margin:0 auto 14px;position:relative;cursor:pointer}
+.profile-avatar-edit{position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:var(--green-dark);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;border:2px solid #fff}
+.profile-full-name{font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.profile-role-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:20px;background:var(--green-pale);color:var(--green-accent);font-size:12px;font-weight:600;margin-bottom:14px}
+.profile-side-nav{display:flex;flex-direction:column;gap:2px;margin-top:16px;text-align:left}
+.profile-side-item{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all 0.14s}
+.profile-side-item:hover{background:var(--green-pale);color:var(--text-primary)}
+.profile-side-item.active{background:var(--green-pale);color:var(--green-accent);font-weight:600}
+.profile-side-item i{font-size:16px;width:18px;flex-shrink:0}
+.profile-main-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:24px;margin-bottom:16px}
+.profile-section-title{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:16px;padding-bottom:12px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:8px}
+.profile-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.profile-field{display:flex;flex-direction:column;gap:5px}
+.profile-label{font-size:12px;font-weight:600;color:var(--text-secondary)}
+.profile-input{border:0.5px solid var(--border);border-radius:9px;padding:10px 13px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;width:100%;transition:border-color 0.15s}
+.profile-input:focus{border-color:var(--green-accent)}
+.profile-input[readonly]{background:var(--green-bg);color:var(--text-muted);cursor:default}
+.profile-input-icon{position:relative}
+.profile-input-icon i{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:16px;cursor:pointer}
+.profile-input-icon input{padding-right:38px}
+/* password strength */
+.pwd-strength{margin-top:6px}
+.pwd-strength-bar{display:flex;gap:4px;margin-bottom:4px}
+.pwd-strength-seg{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background 0.3s}
+.pwd-strength-seg.weak{background:var(--red)}
+.pwd-strength-seg.fair{background:var(--orange)}
+.pwd-strength-seg.good{background:#4caf7d}
+.pwd-strength-seg.strong{background:var(--green-accent)}
+.pwd-strength-lbl{font-size:11px;color:var(--text-muted)}
+/* activity log in profile */
+.act-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border)}
+.act-item:last-child{border-bottom:none}
+.act-icon{width:36px;height:36px;border-radius:9px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;color:var(--green-accent);font-size:16px;flex-shrink:0}
+.act-icon.warn{background:var(--red-pale);color:var(--red)}
+.act-event{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:2px}
+.act-meta{font-size:12px;color:var(--text-muted)}
+.act-time{font-size:11px;color:var(--text-muted);margin-left:auto;white-space:nowrap;flex-shrink:0}
+
+@media(max-width:900px){.profile-layout{grid-template-columns:1fr}.profile-sidebar-card{text-align:left;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.profile-big-avatar{margin:0;width:64px;height:64px;font-size:24px}.profile-side-nav{flex-direction:row;flex-wrap:wrap;margin-top:0}}
+@media(max-width:600px){.profile-field-grid{grid-template-columns:1fr}}
+
+/* ── NOTIFICATION BELL BADGE ── */
+.hdr-bell-wrap{position:relative;display:inline-flex}
+.hdr-bell-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--green-dark);pointer-events:none;line-height:1}
+
+/* ── NOTIFICATION DRAWER ── */
+.notif-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:450;display:none;opacity:0;transition:opacity 0.25s}
+.notif-overlay.show{display:block;opacity:1}
+.notif-drawer{position:fixed;top:0;right:-420px;width:400px;max-width:95vw;height:100vh;background:#fff;z-index:451;display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,0.14);transition:right 0.28s cubic-bezier(0.4,0,0.2,1)}
+.notif-drawer.open{right:0}
+
+/* Drawer header */
+.notif-hdr{padding:18px 20px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.notif-hdr-left{display:flex;align-items:center;gap:10px}
+.notif-hdr-title{font-size:16px;font-weight:700;color:var(--text-primary)}
+.notif-unread-pill{background:var(--red);color:#fff;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700}
+.notif-hdr-actions{display:flex;align-items:center;gap:8px}
+.notif-mark-all{font-size:12px;color:var(--text-accent);cursor:pointer;font-weight:500;white-space:nowrap}
+.notif-mark-all:hover{color:var(--green-accent)}
+.notif-close-btn{width:32px;height:32px;border-radius:50%;background:var(--green-bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:16px;transition:background 0.15s}
+.notif-close-btn:hover{background:var(--border)}
+
+/* Filter tabs */
+.notif-tabs{display:flex;padding:10px 20px 0;gap:4px;border-bottom:0.5px solid var(--border);flex-shrink:0}
+.notif-tab{padding:8px 14px;border-radius:8px 8px 0 0;font-size:12px;font-weight:500;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px;transition:all 0.14s}
+.notif-tab:hover{color:var(--text-primary)}
+.notif-tab.active{color:var(--green-accent);border-bottom-color:var(--green-accent);font-weight:600}
+
+/* Notification list */
+.notif-list{flex:1;overflow-y:auto;padding:8px 0}
+.notif-item{display:flex;align-items:flex-start;gap:12px;padding:14px 20px;cursor:pointer;transition:background 0.12s;position:relative;border-bottom:0.5px solid var(--border)}
+.notif-item:last-child{border-bottom:none}
+.notif-item:hover{background:var(--green-bg)}
+.notif-item.unread{background:#f7fcf9}
+.notif-item.unread::before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--green-accent)}
+.notif-icon-wrap{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.notif-icon-wrap.critical{background:#fde8e8;color:var(--red)}
+.notif-icon-wrap.warning{background:#fff4e0;color:#974f00}
+.notif-icon-wrap.info{background:var(--green-pale);color:var(--green-accent)}
+.notif-icon-wrap.success{background:#e8f5ee;color:#1a5c38}
+.notif-icon-wrap.system{background:#e8f0fd;color:#1a56c4}
+.notif-content{flex:1;min-width:0}
+.notif-title{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:3px;line-height:1.4}
+.notif-item.unread .notif-title{color:var(--text-primary)}
+.notif-desc{font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:5px}
+.notif-time{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:4px}
+.notif-severity{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px}
+.sev-critical{background:#fde8e8;color:var(--red)}
+.sev-warning{background:#fff4e0;color:#974f00}
+.sev-info{background:var(--green-pale);color:var(--text-accent)}
+.notif-action-row{display:flex;gap:6px;margin-top:8px}
+.notif-btn{font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;border:none;transition:background 0.14s}
+.notif-btn.primary{background:var(--green-accent);color:#fff}
+.notif-btn.primary:hover{background:#255f3e}
+.notif-btn.secondary{background:var(--green-bg);color:var(--text-secondary)}
+.notif-btn.secondary:hover{background:var(--border)}
+.notif-btn.danger{background:var(--red-pale);color:var(--red)}
+
+/* Empty state */
+.notif-empty{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.notif-empty i{font-size:40px;margin-bottom:12px;display:block;opacity:0.4}
+
+/* Drawer footer */
+.notif-footer{padding:14px 20px;border-top:0.5px solid var(--border);flex-shrink:0}
+.notif-footer-btn{width:100%;background:var(--green-bg);border:0.5px solid var(--border);border-radius:9px;padding:10px;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif;transition:background 0.14s}
+.notif-footer-btn:hover{background:var(--border)}
+
+@media(max-width:480px){.notif-drawer{width:100%;right:-100%}}
 </style>
 </head>
 <body>
@@ -1075,7 +1327,7 @@ p,span,li{line-height:1.55}
       <p>System Administrator</p>
     </div>
     <div class="sidebar-nav">
-      <div class="nav-item" data-page="parks" onclick="navigate('parks')"><i class="ti ti-mountain"></i> ข้อมูลอุทยาน</div>
+      <div class="nav-item active" data-page="parks" onclick="navigate('parks')"><i class="ti ti-mountain"></i> ข้อมูลอุทยาน</div>
       <div class="nav-item" data-page="etickets" onclick="navigate('etickets')"><i class="ti ti-ticket"></i> บัตรเข้าอุทยาน</div>
       <div class="nav-item" data-page="walkin" onclick="navigate('walkin')"><i class="ti ti-shopping-cart"></i> จำหน่ายบัตร (POS)</div>
       <div class="nav-item" data-page="checkin" onclick="navigate('checkin')"><i class="ti ti-qrcode"></i> สแกนเข้าอุทยาน</div>
@@ -1100,18 +1352,43 @@ p,span,li{line-height:1.55}
         <p>ระบบจัดการกรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช</p>
       </div>
       <div class="header-right">
-        <div class="hdr-icon"><i class="ti ti-bell"></i></div>
-        <div class="hdr-icon hdr-hide-sm"><i class="ti ti-headphones"></i></div>
-        <div class="hdr-avatar">T</div>
-        <div class="hdr-user hdr-hide-sm">Teerawat <small>Admin</small></div>
-        <i class="ti ti-chevron-down hdr-hide-sm" style="color:rgba(255,255,255,0.8);font-size:13px"></i>
+        <div class="hdr-bell-wrap">
+          <div class="hdr-icon" onclick="openNotifDrawer()" id="bell-btn" aria-label="การแจ้งเตือน"><i class="ti ti-bell"></i></div>
+          <div class="hdr-bell-badge" id="bell-badge">5</div>
+        </div>
+        <div class="profile-wrap" onclick="toggleProfileDropdown(event)" id="profile-wrap">
+          <div class="hdr-avatar">T</div>
+          <div class="hdr-user hdr-hide-sm">Teerawat <small>Admin</small></div>
+          <i class="ti ti-chevron-down hdr-hide-sm" id="profile-chevron" style="color:rgba(255,255,255,0.8);font-size:13px;transition:transform 0.2s"></i>
+          <!-- Dropdown -->
+          <div class="profile-dropdown" id="profile-dropdown">
+            <div class="profile-dd-header">
+              <div class="profile-dd-name">Teerawat Somchai</div>
+              <div class="profile-dd-role">System Administrator</div>
+            </div>
+            <div class="profile-dd-item" onclick="navigate('profile');closeProfileDropdown()">
+              <i class="ti ti-user-circle"></i> โปรไฟล์ของฉัน
+            </div>
+            <div class="profile-dd-item" onclick="navigate('changepassword');closeProfileDropdown()">
+              <i class="ti ti-lock"></i> เปลี่ยนรหัสผ่าน
+            </div>
+            <div class="profile-dd-divider"></div>
+            <div class="profile-dd-item" onclick="navigate('setting');closeProfileDropdown()">
+              <i class="ti ti-settings"></i> ตั้งค่าระบบ
+            </div>
+            <div class="profile-dd-divider"></div>
+            <div class="profile-dd-item danger">
+              <i class="ti ti-logout"></i> ออกจากระบบ
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="content">
 
       <!-- ═══ MEMBERS ═══ -->
-      <div class="page active" id="page-members">
+      <div class="page" id="page-members">
         <div class="stat-row">
           <div class="stat-card">
             <div class="stat-icon"><i class="ti ti-users"></i></div>
@@ -1129,33 +1406,56 @@ p,span,li{line-height:1.55}
               <div class="tab" id="tab-b" onclick="switchMemberTab('b')"><i class="ti ti-building" style="font-size:14px"></i> ผู้ใช้งานบริษัท <span class="badge">12</span></div>
             </div>
             <div class="members-right">
-              <div class="search-box" style="width:230px"><i class="ti ti-search"></i><input placeholder="ค้นหาชื่อ อีเมล รหัสประจำตัว"></div>
-              <select class="filter-sel"><option>สถานะ</option><option>ใช้งาน</option><option>ระงับ</option></select>
+              <div class="search-box" style="width:230px"><i class="ti ti-search"></i><input id="mem-search-input" placeholder="ค้นหาชื่อ อีเมล รหัสประจำตัว" oninput="filterMembers()"></div>
+              <select class="filter-sel" id="mem-status-filter" onchange="filterMembers()">
+                <option value="">สถานะ</option>
+                <option value="active">ใช้งาน</option>
+                <option value="suspend">ระงับ</option>
+                <option value="review">รอตรวจสอบ</option>
+              </select>
             </div>
           </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>รหัสประจำตัว</th><th>ชื่อผู้ใช้งาน</th><th>เบอร์โทรศัพท์</th><th>อีเมล</th><th>สถานะ</th><th>ตัวเลือก</th></tr></thead>
-              <tbody id="mem-body"></tbody>
-            </table>
+          <!-- General members table -->
+          <div id="mem-general-wrap">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>รหัสประจำตัว</th><th>ชื่อผู้ใช้งาน</th><th>เบอร์โทรศัพท์</th><th>อีเมล</th><th>สถานะ</th><th>ตัวเลือก</th></tr></thead>
+                <tbody id="mem-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span>Showing 1-10 of 82,410 Record</span>
+              <div class="pagination">
+                <div class="pg-btn"><i class="ti ti-chevron-left" style="font-size:12px"></i></div>
+                <div class="pg-btn active">1</div><div class="pg-btn">2</div><div class="pg-btn">3</div>
+                <div class="pg-btn" style="border:none;background:none">…</div>
+                <div class="pg-btn">2060</div>
+                <div class="pg-btn"><i class="ti ti-chevron-right" style="font-size:12px"></i></div>
+              </div>
+            </div>
           </div>
-          <div class="table-footer">
-            <span>Showing 1-10 of 82,410 Record</span>
-            <div class="pagination">
-              <div class="pg-btn"><i class="ti ti-chevron-left" style="font-size:12px"></i></div>
-              <div class="pg-btn active">1</div>
-              <div class="pg-btn">2</div>
-              <div class="pg-btn">3</div>
-              <div class="pg-btn" style="border:none;background:none">…</div>
-              <div class="pg-btn">2060</div>
-              <div class="pg-btn"><i class="ti ti-chevron-right" style="font-size:12px"></i></div>
+          <!-- Business members table -->
+          <div id="mem-biz-wrap" style="display:none">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>เลขนิติบุคคล</th><th>ชื่อบริษัท</th><th>ชื่อผู้ใช้งาน</th><th>เบอร์โทรศัพท์</th><th>อีเมล</th><th>สถานะ</th><th>ตัวเลือก</th></tr></thead>
+                <tbody id="mem-biz-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="mem-biz-count">Showing 1-7 of 12 Record</span>
+              <div class="pagination">
+                <div class="pg-btn"><i class="ti ti-chevron-left" style="font-size:12px"></i></div>
+                <div class="pg-btn active">1</div><div class="pg-btn">2</div>
+                <div class="pg-btn"><i class="ti ti-chevron-right" style="font-size:12px"></i></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- ═══ PARKS ═══ -->
-      <div class="page" id="page-parks">
+      <div class="page active" id="page-parks">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px">
           <div>
             <div class="page-title">ข้อมูลอุทยาน</div>
@@ -1235,66 +1535,200 @@ p,span,li{line-height:1.55}
         </div>
 
         <!-- Sub-tabs + app KPIs -->
+        <!-- Sub-tabs -->
         <div class="sub-tabs">
-          <div class="stab active" onclick="setST(this)"><i class="ti ti-device-mobile" style="font-size:13px"></i> รายงานผู้ใช้งานแอปพลิเคชัน</div>
-          <div class="stab" onclick="setST(this)"><i class="ti ti-ticket" style="font-size:13px"></i> รายงานการซื้อตั๋ว</div>
-          <div class="stab" onclick="setST(this)"><i class="ti ti-cash" style="font-size:13px"></i> รายงานการชำระเงิน</div>
-        </div>
-        <div class="r4">
-          <div class="rc"><div class="rc-lbl"><i class="ti ti-users" style="font-size:13px"></i> ผู้ที่ใช้งานอยู่ทั้งหมด</div><div class="rc-val">42,850</div></div>
-          <div class="rc"><div class="rc-lbl"><i class="ti ti-clock" style="font-size:13px"></i> ระยะเวลาใช้งานเฉลี่ย</div><div class="rc-val" style="font-size:15px">2 ชม. 24 นาที</div></div>
-          <div class="rc"><div class="rc-lbl"><i class="ti ti-download" style="font-size:13px"></i> ยอดดาวน์โหลดแอป</div><div class="rc-val">8,422</div></div>
-          <div class="rc hl"><div class="rc-lbl"><i class="ti ti-bolt" style="font-size:13px"></i> เวลาที่มีการใช้งานสูงสุด</div><div class="rc-val">10:00 – 12:00</div></div>
+          <div class="stab active" onclick="setST(this,'app')"><i class="ti ti-device-mobile" style="font-size:13px"></i> รายงานผู้ใช้งานแอปพลิเคชัน</div>
+          <div class="stab" onclick="setST(this,'ticket')"><i class="ti ti-ticket" style="font-size:13px"></i> รายงานการซื้อตั๋ว</div>
+          <div class="stab" onclick="setST(this,'payment')"><i class="ti ti-cash" style="font-size:13px"></i> รายงานการชำระเงิน</div>
         </div>
 
-        <!-- Visitor chart + platform split -->
-        <div class="two-col">
-          <div class="chart-box">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        <!-- ── PANEL 1: App Users ── -->
+        <div class="rpt-panel active" id="rpt-panel-app">
+          <div class="r4">
+            <div class="rc"><div class="rc-lbl"><i class="ti ti-users" style="font-size:13px"></i> ผู้ที่ใช้งานอยู่ทั้งหมด</div><div class="rc-val">42,850</div></div>
+            <div class="rc"><div class="rc-lbl"><i class="ti ti-clock" style="font-size:13px"></i> ระยะเวลาใช้งานเฉลี่ย</div><div class="rc-val" style="font-size:15px">2 ชม. 24 นาที</div></div>
+            <div class="rc"><div class="rc-lbl"><i class="ti ti-download" style="font-size:13px"></i> ยอดดาวน์โหลดแอป</div><div class="rc-val">8,422</div></div>
+            <div class="rc hl"><div class="rc-lbl"><i class="ti ti-bolt" style="font-size:13px"></i> เวลาที่มีการใช้งานสูงสุด</div><div class="rc-val">10:00 – 12:00</div></div>
+          </div>
+          <div class="two-col">
+            <div class="chart-box">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+                <div>
+                  <div class="chart-title" style="margin-bottom:2px">จำนวนผู้เข้าชมอุทยาน</div>
+                  <div style="font-size:12px;color:var(--text-muted)">30 วันที่ผ่านมา · ข้อมูลรายวัน</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-muted)">
+                  <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green-accent);display:inline-block"></span> วันธรรมดา</span>
+                  <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#a8d4bc;display:inline-block"></span> วันหยุด</span>
+                  <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green-pale);display:inline-block"></span> ทั่วไป</span>
+                </div>
+              </div>
+              <div class="visitor-chart-wrap" style="position:relative">
+                <svg id="vc-svg" width="100%" style="display:block;overflow:visible"></svg>
+                <div id="vc-tooltip" style="position:absolute;background:#1a3a2a;color:#fff;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600;pointer-events:none;display:none;z-index:10;white-space:nowrap;transform:translateX(-50%);transition:opacity 0.1s"></div>
+              </div>
+              <div style="display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:12px;flex-wrap:wrap">
+                <span style="color:var(--text-muted)">สูงสุด: <b style="color:var(--text-primary)">1,248 คน</b> (วันที่ 20)</span>
+                <span style="color:var(--text-muted)">ต่ำสุด: <b style="color:var(--text-primary)">312 คน</b> (วันที่ 1)</span>
+                <span style="color:var(--text-muted)">เฉลี่ย: <b style="color:var(--text-primary)">756 คน/วัน</b></span>
+                <span class="trend-up"><i class="ti ti-trending-up" style="font-size:12px"></i> +12.4% vs เดือนก่อน</span>
+              </div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title" style="margin-bottom:16px">สัดส่วนผู้ใช้ตามแพลตฟอร์ม</div>
+              <div class="plat-list">
+                <div class="plat-row"><div class="plat-name">iOS</div><div class="plat-track"><div class="plat-fill" style="width:58%"></div></div><div class="plat-pct">58%</div></div>
+                <div class="plat-row"><div class="plat-name">Android</div><div class="plat-track"><div class="plat-fill" style="width:34%;background:#9fd4b8"></div></div><div class="plat-pct">34%</div></div>
+                <div class="plat-row"><div class="plat-name">Web</div><div class="plat-track"><div class="plat-fill" style="width:8%;background:#c8e8d6"></div></div><div class="plat-pct">8%</div></div>
+              </div>
+              <div style="margin-top:14px;font-size:11px;color:var(--text-muted);background:var(--green-bg);border-radius:7px;padding:10px;line-height:1.7">
+                Mobile คิดเป็น 92% ของการใช้งานทั้งหมด แนะนำให้เพิ่มประสิทธิภาพแอปพลิเคชัน
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px">
               <div>
-                <div class="chart-title" style="margin-bottom:2px">จำนวนผู้เข้าชมอุทยาน</div>
-                <div style="font-size:12px;color:var(--text-muted)">30 วันที่ผ่านมา · ข้อมูลรายวัน</div>
+                <div style="font-size:15px;font-weight:700;color:var(--text-primary)">5 อันดับอุทยานที่เข้าชมมากที่สุด</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px">พร้อมแหล่งท่องเที่ยวยอดนิยมภายในอุทยาน — คลิกเพื่อขยาย</div>
               </div>
-              <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-muted)">
-                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green-accent);display:inline-block"></span> วันธรรมดา</span>
-                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#a8d4bc;display:inline-block"></span> วันหยุด</span>
-                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green-pale);display:inline-block"></span> ทั่วไป</span>
+              <a style="font-size:12px;color:var(--text-accent);cursor:pointer;font-weight:500">ดูทั้งหมด →</a>
+            </div>
+            <div id="park-rank-list"></div>
+          </div>
+        </div>
+
+        <!-- ── PANEL 2: Ticket Purchase Report ── -->
+        <div class="rpt-panel" id="rpt-panel-ticket">
+          <!-- KPI row -->
+          <div class="r4" style="margin-bottom:18px">
+            <div class="rc"><div class="rc-lbl"><i class="ti ti-ticket" style="font-size:13px"></i> ตั๋วทั้งหมด (เดือนนี้)</div><div class="rc-val">18,420</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">+1,240 vs เดือนก่อน</div></div>
+            <div class="rc"><div class="rc-lbl"><i class="ti ti-users" style="font-size:13px"></i> ผู้เข้าชมทั้งหมด</div><div class="rc-val">22,508</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">เฉลี่ย 1.22 คน/ตั๋ว</div></div>
+            <div class="rc"><div class="rc-lbl"><i class="ti ti-currency-baht" style="font-size:13px"></i> รายได้จากตั๋ว</div><div class="rc-val">฿2.8M</div><div class="trend-up" style="margin-top:6px;font-size:11px"><i class="ti ti-trending-up" style="font-size:11px"></i> +8.4%</div></div>
+            <div class="rc hl"><div class="rc-lbl"><i class="ti ti-star" style="font-size:13px"></i> ประเภทขายดีที่สุด</div><div class="rc-val" style="font-size:16px">ผู้ใหญ่ (ไทย)</div><div style="font-size:11px;color:rgba(255,255,255,0.75);margin-top:4px">42% ของทั้งหมด</div></div>
+          </div>
+
+          <div class="two-col" style="margin-bottom:18px">
+            <!-- Donut: ticket type ratio -->
+            <div class="chart-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                <div><div class="chart-title" style="margin-bottom:2px">สัดส่วนประเภทบัตร</div><div style="font-size:12px;color:var(--text-muted)">แบ่งตามประเภทผู้เข้าชม</div></div>
+                <a style="font-size:12px;color:var(--text-accent);cursor:pointer;font-weight:500"><i class="ti ti-download" style="font-size:13px"></i> Export</a>
+              </div>
+              <div class="donut-wrap">
+                <svg id="donut-svg" width="160" height="160" viewBox="0 0 160 160" style="flex-shrink:0"></svg>
+                <div class="donut-legend" id="donut-legend"></div>
+              </div>
+              <!-- Nationality split bar -->
+              <div style="margin-top:18px;padding-top:16px;border-top:0.5px solid var(--border)">
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:10px">สัดส่วนสัญชาติ</div>
+                <div class="nat-split-row">
+                  <div class="nat-split-seg" style="width:68%;background:var(--green-accent)"></div>
+                  <div class="nat-split-seg" style="width:32%;background:#a8d4bc"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px">
+                  <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--green-accent);display:inline-block"></span> สัญชาติไทย <b>68%</b> (12,525 คน)</span>
+                  <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#a8d4bc;display:inline-block"></span> ต่างชาติ <b>32%</b> (5,895 คน)</span>
+                </div>
               </div>
             </div>
-            <div class="visitor-chart-wrap" style="position:relative">
-              <svg id="vc-svg" width="100%" style="display:block;overflow:visible"></svg>
-              <div id="vc-tooltip" style="position:absolute;background:#1a3a2a;color:#fff;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600;pointer-events:none;display:none;z-index:10;white-space:nowrap;transform:translateX(-50%);transition:opacity 0.1s"></div>
-            </div>
-            <div style="display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);font-size:12px;flex-wrap:wrap">
-              <span style="color:var(--text-muted)">สูงสุด: <b style="color:var(--text-primary)">1,248 คน</b> (วันที่ 20)</span>
-              <span style="color:var(--text-muted)">ต่ำสุด: <b style="color:var(--text-primary)">312 คน</b> (วันที่ 1)</span>
-              <span style="color:var(--text-muted)">เฉลี่ย: <b style="color:var(--text-primary)">756 คน/วัน</b></span>
-              <span class="trend-up"><i class="ti ti-trending-up" style="font-size:12px"></i> +12.4% vs เดือนก่อน</span>
+
+            <!-- Bar: ticket type detail -->
+            <div class="chart-box">
+              <div style="margin-bottom:16px"><div class="chart-title" style="margin-bottom:2px">จำนวนตั๋วตามประเภท</div><div style="font-size:12px;color:var(--text-muted)">ยอดรวมเดือนนี้</div></div>
+              <div id="tkt-type-bars"></div>
+              <div style="margin-top:16px;padding-top:14px;border-top:0.5px solid var(--border)">
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:10px">ช่องทางการซื้อ</div>
+                <div class="plat-list">
+                  <div class="plat-row"><div class="plat-name" style="width:80px">Online</div><div class="plat-track"><div class="plat-fill" style="width:62%"></div></div><div class="plat-pct">62%</div></div>
+                  <div class="plat-row"><div class="plat-name" style="width:80px">Walk-in</div><div class="plat-track"><div class="plat-fill" style="width:38%;background:#9fd4b8"></div></div><div class="plat-pct">38%</div></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="chart-box">
-            <div class="chart-title" style="margin-bottom:16px">สัดส่วนผู้ใช้ตามแพลตฟอร์ม</div>
-            <div class="plat-list">
-              <div class="plat-row"><div class="plat-name">iOS</div><div class="plat-track"><div class="plat-fill" style="width:58%"></div></div><div class="plat-pct">58%</div></div>
-              <div class="plat-row"><div class="plat-name">Android</div><div class="plat-track"><div class="plat-fill" style="width:34%;background:#9fd4b8"></div></div><div class="plat-pct">34%</div></div>
-              <div class="plat-row"><div class="plat-name">Web</div><div class="plat-track"><div class="plat-fill" style="width:8%;background:#c8e8d6"></div></div><div class="plat-pct">8%</div></div>
+
+          <!-- Ticket transaction table -->
+          <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+              <div><div style="font-size:15px;font-weight:700;color:var(--text-primary)">รายการตั๋วล่าสุด</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">50 รายการล่าสุด</div></div>
+              <button style="background:var(--green-bg);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;gap:5px"><i class="ti ti-download" style="font-size:14px"></i> ดาวน์โหลด CSV</button>
             </div>
-            <div style="margin-top:14px;font-size:11px;color:var(--text-muted);background:var(--green-bg);border-radius:7px;padding:10px;line-height:1.7">
-              Mobile คิดเป็น 92% ของการใช้งานทั้งหมด แนะนำให้เพิ่มประสิทธิภาพแอปพลิเคชัน
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>หมายเลขตั๋ว</th><th>ประเภท</th><th>อุทยาน</th><th>สัญชาติ</th><th>วันที่เข้าชม</th><th>ราคา</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-family:monospace;font-size:12px">TKC6534</td><td>ผู้ใหญ่ (ไทย)</td><td>อ่าวพังงา</td><td><span style="font-size:11px">🇹🇭 ไทย</span></td><td style="color:var(--text-muted)">20 ก.พ. 2569</td><td style="font-weight:600;color:var(--green-accent)">฿200</td><td><span class="status-badge s-active">ใช้งาน</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TKC6533</td><td>ผู้ใหญ่ (ต่างชาติ)</td><td>เขาใหญ่</td><td><span style="font-size:11px">🇺🇸 American</span></td><td style="color:var(--text-muted)">20 ก.พ. 2569</td><td style="font-weight:600;color:var(--green-accent)">฿400</td><td><span class="status-badge s-active">ใช้งาน</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TKC6532</td><td>เด็ก (ไทย)</td><td>เอราวัณ</td><td><span style="font-size:11px">🇹🇭 ไทย</span></td><td style="color:var(--text-muted)">20 ก.พ. 2569</td><td style="font-weight:600;color:var(--green-accent)">฿100</td><td><span class="status-badge s-active">ใช้งาน</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TKC6531</td><td>ผู้สูงอายุ</td><td>ดอยอินทนนท์</td><td><span style="font-size:11px">🇹🇭 ไทย</span></td><td style="color:var(--text-muted)">20 ก.พ. 2569</td><td style="font-weight:600;color:var(--text-muted)">฿0 (ฟรี)</td><td><span class="status-badge s-active">ใช้งาน</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TKC6530</td><td>เด็ก (ต่างชาติ)</td><td>เขาสก</td><td><span style="font-size:11px">🇨🇳 Chinese</span></td><td style="color:var(--text-muted)">19 ก.พ. 2569</td><td style="font-weight:600;color:var(--green-accent)">฿200</td><td><span class="status-badge s-pending">รอเข้าใช้</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TKC6529</td><td>ผู้ใหญ่ (ไทย)</td><td>อ่าวพังงา</td><td><span style="font-size:11px">🇹🇭 ไทย</span></td><td style="color:var(--text-muted)">19 ก.พ. 2569</td><td style="font-weight:600;color:var(--green-accent)">฿200</td><td><span class="status-badge s-suspend">ยกเลิก</span></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <!-- 5 อันดับ อุทยาน + spot popularity -->
-        <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px">
-            <div>
-              <div style="font-size:15px;font-weight:700;color:var(--text-primary)">5 อันดับอุทยานที่เข้าชมมากที่สุด</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">พร้อมแหล่งท่องเที่ยวยอดนิยมภายในอุทยาน — คลิกเพื่อขยาย</div>
+        <!-- ── PANEL 3: Payment Report ── -->
+        <div class="rpt-panel" id="rpt-panel-payment">
+          <!-- Summary KPIs -->
+          <div class="rpt-summary-grid">
+            <div class="rpt-summary-card">
+              <div class="rpt-summary-icon" style="background:#e8f5ee;color:var(--green-accent)"><i class="ti ti-cash"></i></div>
+              <div class="rpt-summary-val">฿2,842,500</div>
+              <div class="rpt-summary-lbl">รายได้รวมเดือนนี้</div>
+              <div class="trend-up" style="margin-top:8px;font-size:11px"><i class="ti ti-trending-up" style="font-size:11px"></i> +9.2% vs เดือนก่อน</div>
             </div>
-            <a style="font-size:12px;color:var(--text-accent);cursor:pointer;font-weight:500">ดูทั้งหมด →</a>
+            <div class="rpt-summary-card">
+              <div class="rpt-summary-icon" style="background:#e8f0fd;color:#1a56c4"><i class="ti ti-receipt"></i></div>
+              <div class="rpt-summary-val">18,420</div>
+              <div class="rpt-summary-lbl">จำนวนธุรกรรม</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:8px">เฉลี่ย ฿154.32 / รายการ</div>
+            </div>
+            <div class="rpt-summary-card">
+              <div class="rpt-summary-icon" style="background:var(--red-pale);color:var(--red)"><i class="ti ti-x"></i></div>
+              <div class="rpt-summary-val" style="color:var(--red)">142</div>
+              <div class="rpt-summary-lbl">รายการที่ล้มเหลว</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:8px">0.77% อัตราล้มเหลว</div>
+            </div>
           </div>
-          <div id="park-rank-list"></div>
+
+          <!-- Payment channels -->
+          <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px;margin-bottom:16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+              <div><div class="chart-title" style="margin-bottom:2px">ยอดตามช่องทางชำระเงิน</div><div style="font-size:12px;color:var(--text-muted)">เดือนนี้ · ทุกอุทยาน</div></div>
+              <button style="background:var(--green-bg);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;gap:5px"><i class="ti ti-download" style="font-size:14px"></i> Export</button>
+            </div>
+            <div id="pay-channel-list"></div>
+          </div>
+
+          <!-- Daily payment trend SVG chart -->
+          <div class="chart-box" style="margin-bottom:16px">
+            <div style="margin-bottom:14px"><div class="chart-title" style="margin-bottom:2px">แนวโน้มรายได้รายวัน</div><div style="font-size:12px;color:var(--text-muted)">30 วันที่ผ่านมา</div></div>
+            <div style="position:relative">
+              <svg id="rev-svg" width="100%" style="display:block;overflow:visible"></svg>
+            </div>
+          </div>
+
+          <!-- Payment transaction table -->
+          <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+              <div><div style="font-size:15px;font-weight:700;color:var(--text-primary)">รายการชำระเงินล่าสุด</div></div>
+              <button style="background:var(--green-bg);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;gap:5px"><i class="ti ti-download" style="font-size:14px"></i> ดาวน์โหลด CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Transaction ID</th><th>ช่องทาง</th><th>หมายเลขตั๋ว</th><th>อุทยาน</th><th>วันที่</th><th>ยอด</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-family:monospace;font-size:12px">TXN-99201-PP-8843</td><td><span style="display:flex;align-items:center;gap:5px;font-size:12px"><i class="ti ti-qrcode" style="color:var(--green-accent)"></i> PromptPay</span></td><td style="font-family:monospace;font-size:12px">TKC6534</td><td>อ่าวพังงา</td><td style="color:var(--text-muted)">20 ก.พ. 2569 · 10:22</td><td style="font-weight:700;color:var(--green-accent)">฿640</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TXN-99200-CC-7712</td><td><span style="display:flex;align-items:center;gap:5px;font-size:12px"><i class="ti ti-credit-card" style="color:#1a56c4"></i> บัตรเครดิต</span></td><td style="font-family:monospace;font-size:12px">TKC6533</td><td>เขาใหญ่</td><td style="color:var(--text-muted)">20 ก.พ. 2569 · 09:58</td><td style="font-weight:700;color:var(--green-accent)">฿400</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TXN-99199-CS-5541</td><td><span style="display:flex;align-items:center;gap:5px;font-size:12px"><i class="ti ti-cash" style="color:#974f00"></i> เงินสด</span></td><td style="font-family:monospace;font-size:12px">TKC6532</td><td>เอราวัณ</td><td style="color:var(--text-muted)">20 ก.พ. 2569 · 09:44</td><td style="font-weight:700;color:var(--green-accent)">฿100</td><td><span class="status-badge s-active">สำเร็จ</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TXN-99198-AL-3309</td><td><span style="display:flex;align-items:center;gap:5px;font-size:12px">🇨🇳 Alipay</span></td><td style="font-family:monospace;font-size:12px">TKC6530</td><td>เขาสก</td><td style="color:var(--text-muted)">19 ก.พ. 2569 · 15:12</td><td style="font-weight:700;color:var(--green-accent)">฿200</td><td><span class="status-badge s-pending">รอยืนยัน</span></td></tr>
+                  <tr><td style="font-family:monospace;font-size:12px">TXN-99197-BT-2201</td><td><span style="display:flex;align-items:center;gap:5px;font-size:12px"><i class="ti ti-building-bank" style="color:#1a56c4"></i> โอนธนาคาร</span></td><td style="font-family:monospace;font-size:12px">TKC6529</td><td>อ่าวพังงา</td><td style="color:var(--text-muted)">19 ก.พ. 2569 · 14:30</td><td style="font-weight:700;color:var(--red)">฿200</td><td><span class="status-badge s-suspend">ล้มเหลว</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2177,30 +2611,83 @@ p,span,li{line-height:1.55}
                   </div>
                 </div>
 
-                <!-- เลือกประเภทบัตร — pill selector -->
-                <div class="pos-section-title" style="margin-bottom:12px"><i class="ti ti-users pos-section-icon"></i> เลือกประเภทบัตร</div>
-                <div class="pos-ticket-pills">
-                  <div class="pos-pill selected" data-key="thai-adult" data-name="ผู้ใหญ่ (ไทย)" data-price="฿200" data-priceval="200" onclick="pillClick(this)">
-                    <span class="pos-pill-check">✓</span> ผู้ใหญ่ (ไทย) <span class="pos-pill-price">(฿200)</span>
+                <!-- เลือกประเภทบัตร — desktop row counter -->
+                <div class="pos-section-title" style="margin-bottom:14px"><i class="ti ti-users pos-section-icon"></i> เลือกตั๋วที่ต้องการ</div>
+                <div class="pos-ticket-list">
+                  <!-- Thai group -->
+                  <div class="pos-ticket-group-label">สัญชาติไทย</div>
+                  <div class="pos-ticket-row has-count" id="trow-thai-adult">
+                    <div class="pos-ticket-row-left">
+                      <div class="pos-ticket-row-name">ผู้ใหญ่ (ไทย)</div>
+                      <div class="pos-ticket-row-price">฿200</div>
+                    </div>
+                    <div class="pos-ticket-row-ctrl">
+                      <div class="pos-row-btn" id="rminus-thai-adult" onclick="rowChange('thai-adult',-1)">−</div>
+                      <div class="pos-row-count" id="rcount-thai-adult">1</div>
+                      <div class="pos-row-btn pos-row-btn-plus" onclick="rowChange('thai-adult',1)">+</div>
+                    </div>
                   </div>
-                  <div class="pos-pill" data-key="thai-child" data-name="เด็ก (ไทย)" data-price="฿100" data-priceval="100" onclick="pillClick(this)">
-                    เด็ก (ไทย) <span class="pos-pill-price">(฿100)</span>
+                  <div class="pos-ticket-row" id="trow-thai-child">
+                    <div class="pos-ticket-row-left">
+                      <div class="pos-ticket-row-name">เด็ก (ไทย)</div>
+                      <div class="pos-ticket-row-price">฿100</div>
+                    </div>
+                    <div class="pos-ticket-row-ctrl">
+                      <div class="pos-row-btn pos-row-btn-disabled" id="rminus-thai-child" onclick="rowChange('thai-child',-1)">−</div>
+                      <div class="pos-row-count" id="rcount-thai-child">0</div>
+                      <div class="pos-row-btn pos-row-btn-plus" onclick="rowChange('thai-child',1)">+</div>
+                    </div>
                   </div>
-                  <div class="pos-pill" data-key="for-adult" data-name="ผู้ใหญ่ (ต่างชาติ)" data-price="฿400" data-priceval="400" onclick="pillClick(this)">
-                    ผู้ใหญ่ (ต่างชาติ) <span class="pos-pill-price">(฿400)</span>
+                  <div class="pos-ticket-row" id="trow-for-senior">
+                    <div class="pos-ticket-row-left">
+                      <div class="pos-ticket-row-name">ผู้สูงอายุ/พระ</div>
+                      <div class="pos-ticket-row-price">฿0</div>
+                    </div>
+                    <div class="pos-ticket-row-ctrl">
+                      <div class="pos-row-btn pos-row-btn-disabled" id="rminus-for-senior" onclick="rowChange('for-senior',-1)">−</div>
+                      <div class="pos-row-count" id="rcount-for-senior">0</div>
+                      <div class="pos-row-btn pos-row-btn-plus" onclick="rowChange('for-senior',1)">+</div>
+                    </div>
                   </div>
-                  <div class="pos-pill" data-key="for-senior" data-name="ผู้สูงอายุ" data-price="ฟรี" data-priceval="0" onclick="pillClick(this)">
-                    ผู้สูงอายุ <span class="pos-pill-price">(ฟรี)</span>
+                  <div class="pos-ticket-row" id="trow-disabled">
+                    <div class="pos-ticket-row-left">
+                      <div class="pos-ticket-row-name">ผู้พิการ</div>
+                      <div class="pos-ticket-row-price">฿0</div>
+                    </div>
+                    <div class="pos-ticket-row-ctrl">
+                      <div class="pos-row-btn pos-row-btn-disabled" id="rminus-disabled" onclick="rowChange('disabled',-1)">−</div>
+                      <div class="pos-row-count" id="rcount-disabled">0</div>
+                      <div class="pos-row-btn pos-row-btn-plus" onclick="rowChange('disabled',1)">+</div>
+                    </div>
                   </div>
-                  <div class="pos-pill" data-key="monk" data-name="พระ / นักบวช" data-price="ฟรี" data-priceval="0" onclick="pillClick(this)">
-                    พระ / นักบวช <span class="pos-pill-price">(ฟรี)</span>
+                  <!-- Foreign group -->
+                  <div class="pos-ticket-group-label">ชาวต่างชาติ</div>
+                  <div class="pos-ticket-row" id="trow-for-adult">
+                    <div class="pos-ticket-row-left">
+                      <div class="pos-ticket-row-name">ผู้ใหญ่</div>
+                      <div class="pos-ticket-row-price">฿400</div>
+                    </div>
+                    <div class="pos-ticket-row-ctrl">
+                      <div class="pos-row-btn pos-row-btn-disabled" id="rminus-for-adult" onclick="rowChange('for-adult',-1)">−</div>
+                      <div class="pos-row-count" id="rcount-for-adult">0</div>
+                      <div class="pos-row-btn pos-row-btn-plus" onclick="rowChange('for-adult',1)">+</div>
+                    </div>
                   </div>
-                  <div class="pos-pill" data-key="disabled" data-name="ผู้พิการ" data-price="ฟรี" data-priceval="0" onclick="pillClick(this)">
-                    ผู้พิการ <span class="pos-pill-price">(ฟรี)</span>
+                  <div class="pos-ticket-row" id="trow-for-child">
+                    <div class="pos-ticket-row-left">
+                      <div class="pos-ticket-row-name">เด็ก</div>
+                      <div class="pos-ticket-row-price">฿200</div>
+                    </div>
+                    <div class="pos-ticket-row-ctrl">
+                      <div class="pos-row-btn pos-row-btn-disabled" id="rminus-for-child" onclick="rowChange('for-child',-1)">−</div>
+                      <div class="pos-row-count" id="rcount-for-child">0</div>
+                      <div class="pos-row-btn pos-row-btn-plus" onclick="rowChange('for-child',1)">+</div>
+                    </div>
                   </div>
                 </div>
-                <!-- Summary of selected tickets -->
-                <div class="pos-pill-summary" id="pos-pill-summary"></div>
+                <!-- keep legacy hidden elements for step2 compat -->
+                <div class="pos-ticket-pills" style="display:none"></div>
+                <div class="pos-pill-summary" id="pos-pill-summary" style="display:none"></div>
               </div>
 
               <!-- Vehicles -->
@@ -2943,6 +3430,502 @@ p,span,li{line-height:1.55}
         </div>
       </div>
 
+
+      <!-- ═══ BUSINESS MEMBER DETAIL ═══ -->
+      <div class="page" id="page-bizdetail">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+          <div class="back-btn" onclick="navigate('members')" style="margin-bottom:0"><i class="ti ti-arrow-left"></i> ย้อนกลับ</div>
+          <div class="biz-history-link" onclick="showToast('ประวัติการแจ้งแก้ไข')"><i class="ti ti-history" style="font-size:15px"></i> ประวัติการแจ้งแก้ไข</div>
+        </div>
+        <div class="biz-layout">
+          <!-- LEFT -->
+          <div>
+            <div class="biz-profile-card">
+              <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:16px">
+                <div class="biz-avatar" id="biz-avatar">S</div>
+                <div style="flex:1">
+                  <div style="margin-bottom:8px"><span class="s-review">รอตรวจสอบ</span></div>
+                  <div class="biz-name" id="biz-name">ยอดเขาซัมมิต เอ็กซ์พีดิชันส์ จำกัด</div>
+                  <div class="biz-id" id="biz-taxid">เลขนิติบุคคล 11000605456</div>
+                </div>
+              </div>
+              <div class="biz-info-grid">
+                <div class="biz-info-card">
+                  <div class="biz-info-lbl">ประเภทบริษัท</div>
+                  <div class="biz-info-val">บริษัทจำกัด</div>
+                </div>
+                <div class="biz-info-card">
+                  <div class="biz-info-lbl">ส่งใบสมัครเมื่อ</div>
+                  <div class="biz-info-val">11 ก.ค. 2568 · 11:24</div>
+                </div>
+              </div>
+              <div class="biz-contact-title">ข้อมูลผู้ใช้งาน</div>
+              <div class="biz-meta-grid">
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-user"></i></div>
+                  <div><div class="biz-meta-lbl">ชื่อเต็ม</div><div class="biz-meta-val">Marcus Thorne (CEO)</div></div>
+                </div>
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-world"></i></div>
+                  <div><div class="biz-meta-lbl">สัญชาติ</div><div class="biz-meta-val">American</div></div>
+                </div>
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-id-badge"></i></div>
+                  <div><div class="biz-meta-lbl">หมายเลขหนังสือเดินทาง</div><div class="biz-meta-val" style="font-family:monospace">A12345678</div></div>
+                </div>
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-gender-male"></i></div>
+                  <div><div class="biz-meta-lbl">เพศ / อายุ</div><div class="biz-meta-val">Male, 38 yrs</div></div>
+                </div>
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-calendar"></i></div>
+                  <div><div class="biz-meta-lbl">วันเกิด</div><div class="biz-meta-val">15 May 1985</div></div>
+                </div>
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-phone"></i></div>
+                  <div><div class="biz-meta-lbl">หมายเลขโทรศัพท์</div><div class="biz-meta-val">+66 81-234-5678</div></div>
+                </div>
+                <div class="biz-meta-item">
+                  <div class="biz-meta-icon"><i class="ti ti-mail"></i></div>
+                  <div><div class="biz-meta-lbl">Email Address</div><div class="biz-meta-val">m.thorne@summitpeak.co</div></div>
+                </div>
+                <div class="biz-meta-item" style="grid-column:span 1">
+                  <div class="biz-meta-icon"><i class="ti ti-map-pin"></i></div>
+                  <div><div class="biz-meta-lbl">ที่อยู่เต็ม</div><div class="biz-meta-val">123/4 Sukhumvit Rd, Khlong Toei, Bangkok, 10110</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div>
+            <!-- Documents -->
+            <div style="background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:20px;margin-bottom:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+                <div style="font-size:15px;font-weight:600;color:var(--text-primary)">หนังสือรับรองการจดทะเบียนนิติบุคคล <span style="color:var(--text-muted);font-weight:400">(3)</span></div>
+                <a style="font-size:12px;color:var(--text-accent);cursor:pointer;font-weight:500;display:flex;align-items:center;gap:4px"><i class="ti ti-download" style="font-size:13px"></i> ดาวน์โหลดทั้งหมด</a>
+              </div>
+              <div class="biz-doc-item">
+                <div class="biz-doc-icon pdf"><i class="ti ti-file-type-pdf"></i></div>
+                <div style="flex:1">
+                  <div class="biz-doc-name">Company Certificate</div>
+                  <div class="biz-doc-meta">Business_Registration_2023.pdf · 4.2 MB</div>
+                </div>
+                <div class="biz-doc-view"><i class="ti ti-eye"></i></div>
+              </div>
+              <div class="biz-doc-item">
+                <div class="biz-doc-icon pdf"><i class="ti ti-file-type-pdf"></i></div>
+                <div style="flex:1">
+                  <div class="biz-doc-name">Tax ID Document</div>
+                  <div class="biz-doc-meta">Tax_ID_Verification.pdf · 1.8 MB</div>
+                </div>
+                <div class="biz-doc-view"><i class="ti ti-eye"></i></div>
+              </div>
+              <div class="biz-doc-item">
+                <div class="biz-doc-icon img"><i class="ti ti-photo"></i></div>
+                <div style="flex:1">
+                  <div class="biz-doc-name">LOGO</div>
+                  <div class="biz-doc-meta">Passport_Scan.jpg · 2.4 MB</div>
+                </div>
+                <div class="biz-doc-view"><i class="ti ti-eye"></i></div>
+              </div>
+            </div>
+
+            <!-- Verdict card -->
+            <div class="verdict-card">
+              <div class="verdict-title">ผลพิจารณา</div>
+              <button class="verdict-approve" onclick="openVerdictModal('approve')">
+                <i class="ti ti-circle-check" style="font-size:18px"></i> อนุมัติบริษัท
+              </button>
+              <div class="verdict-btns-row">
+                <button class="verdict-reject" onclick="openVerdictModal('reject')">
+                  <i class="ti ti-circle-x" style="font-size:16px"></i> ปฏิเสธ/ไม่อนุมัติ
+                </button>
+                <button class="verdict-info" onclick="openVerdictModal('info')">
+                  <i class="ti ti-info-circle" style="font-size:16px"></i> ขอข้อมูลเพิ่มเติม
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── APPROVE MODAL ── -->
+      <div class="verdict-modal-overlay" id="vm-approve">
+        <div class="verdict-modal">
+          <div class="verdict-modal-hdr">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="verdict-modal-icon" style="background:#e8f5ee;color:var(--green-accent)"><i class="ti ti-circle-check"></i></div>
+              <div>
+                <div class="verdict-modal-title">อนุมัติบริษัท</div>
+                <div class="verdict-modal-sub">ยืนยันการอนุมัติการลงทะเบียนบริษัทนี้</div>
+              </div>
+            </div>
+            <button class="ci-modal-close" onclick="closeVerdictModal('approve')"><i class="ti ti-x"></i></button>
+          </div>
+          <div class="verdict-modal-body">
+            <div style="background:var(--green-pale);border-radius:10px;padding:14px;margin-bottom:16px">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">ยอดเขาซัมมิต เอ็กซ์พีดิชันส์ จำกัด</div>
+              <div style="font-size:12px;color:var(--text-muted)">เลขนิติบุคคล 11000605456 · Marcus Thorne (CEO)</div>
+            </div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.6">
+              เมื่ออนุมัติแล้ว บริษัทนี้จะสามารถเข้าถึงระบบและซื้อบัตรในนามบริษัทได้ทันที ระบบจะส่งอีเมลแจ้งไปยัง <b>m.thorne@summitpeak.co</b> โดยอัตโนมัติ
+            </div>
+            <div style="background:var(--green-bg);border-radius:10px;padding:12px;font-size:12px;color:var(--text-muted);display:flex;align-items:flex-start;gap:8px">
+              <i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0;margin-top:1px;color:var(--green-accent)"></i>
+              การอนุมัตินี้จะถูกบันทึกในประวัติการดำเนินการโดยแอดมิน Teerawat
+            </div>
+          </div>
+          <div class="verdict-modal-footer">
+            <button class="qr-cancel-btn" onclick="closeVerdictModal('approve')">ยกเลิก</button>
+            <button class="btn-primary" onclick="doVerdict('approve')" style="flex:1;justify-content:center"><i class="ti ti-circle-check"></i> ยืนยันอนุมัติ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REJECT MODAL ── -->
+      <div class="verdict-modal-overlay" id="vm-reject">
+        <div class="verdict-modal">
+          <div class="verdict-modal-hdr">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="verdict-modal-icon" style="background:var(--red-pale);color:var(--red)"><i class="ti ti-circle-x"></i></div>
+              <div>
+                <div class="verdict-modal-title">ปฏิเสธ/ไม่อนุมัติ</div>
+                <div class="verdict-modal-sub">ระบุเหตุผลในการปฏิเสธการลงทะเบียน</div>
+              </div>
+            </div>
+            <button class="ci-modal-close" onclick="closeVerdictModal('reject')"><i class="ti ti-x"></i></button>
+          </div>
+          <div class="verdict-modal-body">
+            <div style="background:var(--red-pale);border-radius:10px;padding:14px;margin-bottom:16px">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">ยอดเขาซัมมิต เอ็กซ์พีดิชันส์ จำกัด</div>
+              <div style="font-size:12px;color:var(--text-muted)">เลขนิติบุคคล 11000605456</div>
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:6px">เหตุผลในการปฏิเสธ <span style="color:var(--red)">*</span></label>
+              <select class="pe-input" style="width:100%;font-size:13px">
+                <option>เอกสารไม่ครบถ้วน</option>
+                <option>ข้อมูลบริษัทไม่ถูกต้อง</option>
+                <option>บริษัทไม่ผ่านเกณฑ์</option>
+                <option>เอกสารหมดอายุ</option>
+                <option>อื่นๆ</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:6px">หมายเหตุเพิ่มเติม</label>
+              <textarea class="pe-textarea" placeholder="ระบุรายละเอียดเพิ่มเติม..." style="min-height:80px">กรุณาส่งเอกสารรับรองบริษัทที่ยังไม่หมดอายุ และหนังสือมอบอำนาจที่ลงนามโดยกรรมการบริษัท</textarea>
+            </div>
+          </div>
+          <div class="verdict-modal-footer">
+            <button class="qr-cancel-btn" onclick="closeVerdictModal('reject')">ยกเลิก</button>
+            <button style="flex:1;background:var(--red);color:#fff;border:none;border-radius:9px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px" onclick="doVerdict('reject')"><i class="ti ti-circle-x"></i> ยืนยันปฏิเสธ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REQUEST INFO MODAL ── -->
+      <div class="verdict-modal-overlay" id="vm-info">
+        <div class="verdict-modal">
+          <div class="verdict-modal-hdr">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="verdict-modal-icon" style="background:var(--orange-pale);color:#974f00"><i class="ti ti-info-circle"></i></div>
+              <div>
+                <div class="verdict-modal-title">ขอข้อมูลเพิ่มเติม</div>
+                <div class="verdict-modal-sub">แจ้งให้บริษัทส่งเอกสารหรือข้อมูลเพิ่มเติม</div>
+              </div>
+            </div>
+            <button class="ci-modal-close" onclick="closeVerdictModal('info')"><i class="ti ti-x"></i></button>
+          </div>
+          <div class="verdict-modal-body">
+            <div style="background:var(--orange-pale);border-radius:10px;padding:14px;margin-bottom:16px">
+              <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">ยอดเขาซัมมิต เอ็กซ์พีดิชันส์ จำกัด</div>
+              <div style="font-size:12px;color:var(--text-muted)">อีเมลจะถูกส่งไปยัง m.thorne@summitpeak.co</div>
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:6px">เอกสาร/ข้อมูลที่ต้องการ</label>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" checked style="accent-color:var(--green-accent)"> หนังสือรับรองบริษัท (ฉบับปัจจุบัน)</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--green-accent)"> หนังสือมอบอำนาจลงนามกรรมการ</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" checked style="accent-color:var(--green-accent)"> สำเนาบัตรประชาชนผู้มีอำนาจ</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" style="accent-color:var(--green-accent)"> เอกสารจดทะเบียนภาษีมูลค่าเพิ่ม (VAT)</label>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:6px">ข้อความถึงบริษัท</label>
+              <textarea class="pe-textarea" style="min-height:80px">เรียน คุณ Marcus Thorne
+กรุณาส่งเอกสารที่ระบุด้านบนภายใน 7 วันทำการ เพื่อดำเนินการพิจารณาต่อ</textarea>
+            </div>
+          </div>
+          <div class="verdict-modal-footer">
+            <button class="qr-cancel-btn" onclick="closeVerdictModal('info')">ยกเลิก</button>
+            <button style="flex:1;background:#974f00;color:#fff;border:none;border-radius:9px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px" onclick="doVerdict('info')"><i class="ti ti-send"></i> ส่งคำขอ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TOAST ── -->
+      <div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green-dark);color:#fff;border-radius:10px;padding:11px 20px;font-size:13px;font-weight:500;z-index:500;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap"></div>
+
+
+      <!-- ═══ PROFILE PAGE ═══ -->
+      <div class="page" id="page-profile">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px">
+          <div>
+            <h1 class="page-title" style="margin-bottom:4px">โปรไฟล์ของฉัน</h1>
+            <p class="page-sub" style="margin-bottom:0">จัดการข้อมูลส่วนตัวและการตั้งค่าบัญชีของคุณ</p>
+          </div>
+        </div>
+        <div class="profile-layout">
+          <!-- Sidebar -->
+          <div class="profile-sidebar-card">
+            <div class="profile-big-avatar">T
+              <div class="profile-avatar-edit"><i class="ti ti-camera" style="font-size:12px"></i></div>
+            </div>
+            <div class="profile-full-name">Teerawat Somchai</div>
+            <div class="profile-role-badge">System Administrator</div>
+            <div style="font-size:12px;color:var(--text-muted)">สมาชิกตั้งแต่ มี.ค. 2568</div>
+            <div class="profile-side-nav">
+              <div class="profile-side-item active" onclick="switchProfileTab(this,'info')">
+                <i class="ti ti-user"></i> ข้อมูลส่วนตัว
+              </div>
+              <div class="profile-side-item" onclick="switchProfileTab(this,'security')">
+                <i class="ti ti-shield-check"></i> ความปลอดภัย
+              </div>
+              <div class="profile-side-item" onclick="switchProfileTab(this,'activity')">
+                <i class="ti ti-history"></i> ประวัติกิจกรรม
+              </div>
+            </div>
+          </div>
+
+          <!-- Main content -->
+          <div>
+            <!-- Info tab -->
+            <div id="ptab-info">
+              <div class="profile-main-card">
+                <div class="profile-section-title"><i class="ti ti-user" style="color:var(--green-accent)"></i> ข้อมูลส่วนตัว</div>
+                <div class="profile-field-grid">
+                  <div class="profile-field">
+                    <label class="profile-label">คำนำหน้า</label>
+                    <select class="profile-input"><option>นาย</option><option>นาง</option><option>นางสาว</option></select>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">ชื่อ-นามสกุล <span style="color:var(--red)">*</span></label>
+                    <input class="profile-input" value="Teerawat Somchai">
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">ชื่อผู้ใช้งาน (username)</label>
+                    <input class="profile-input" value="teerawat.admin" readonly>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">ตำแหน่ง</label>
+                    <input class="profile-input" value="System Administrator" readonly>
+                  </div>
+                </div>
+                <div class="profile-field-grid">
+                  <div class="profile-field">
+                    <label class="profile-label">อีเมล <span style="color:var(--red)">*</span></label>
+                    <input class="profile-input" value="teerawat@nationalparkshq.go.th" type="email">
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">เบอร์โทรศัพท์</label>
+                    <input class="profile-input" value="081-234-5678">
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">วันเกิด</label>
+                    <div class="pos-date-wrap"><input class="profile-input" value="15/03/2533" readonly><i class="ti ti-calendar" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none"></i></div>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">ภาษา</label>
+                    <select class="profile-input"><option>ภาษาไทย</option><option>English</option></select>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+                  <button style="background:var(--green-bg);border:0.5px solid var(--border);border-radius:9px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif">ยกเลิก</button>
+                  <button class="btn-primary" onclick="showToast('✅ บันทึกข้อมูลเรียบร้อยแล้ว')"><i class="ti ti-device-floppy"></i> บันทึกข้อมูล</button>
+                </div>
+              </div>
+
+              <div class="profile-main-card">
+                <div class="profile-section-title"><i class="ti ti-building" style="color:var(--green-accent)"></i> ข้อมูลหน่วยงาน</div>
+                <div class="profile-field-grid">
+                  <div class="profile-field">
+                    <label class="profile-label">หน่วยงาน</label>
+                    <input class="profile-input" value="กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช" readonly>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">สิทธิ์การใช้งาน</label>
+                    <input class="profile-input" value="แอดมิน (ทุกสิทธิ์)" readonly>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">อุทยานที่รับผิดชอบ</label>
+                    <input class="profile-input" value="ทุกอุทยาน (Superadmin)" readonly>
+                  </div>
+                  <div class="profile-field">
+                    <label class="profile-label">วันที่เริ่มต้น</label>
+                    <input class="profile-input" value="11 มี.ค. 2568" readonly>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security tab -->
+            <div id="ptab-security" style="display:none">
+              <div class="profile-main-card">
+                <div class="profile-section-title"><i class="ti ti-shield-check" style="color:var(--green-accent)"></i> ความปลอดภัยของบัญชี</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--green-pale);border-radius:10px;margin-bottom:14px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center"><i class="ti ti-shield-check" style="color:var(--green-accent);font-size:18px"></i></div>
+                    <div><div style="font-size:13px;font-weight:600;color:var(--text-primary)">Two-Factor Authentication</div><div style="font-size:12px;color:var(--text-muted)">เปิดใช้งานอยู่ · Google Authenticator</div></div>
+                  </div>
+                  <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border:0.5px solid var(--border);border-radius:10px;margin-bottom:14px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <div style="width:36px;height:36px;border-radius:9px;background:var(--green-bg);display:flex;align-items:center;justify-content:center"><i class="ti ti-device-mobile" style="color:var(--text-secondary);font-size:18px"></i></div>
+                    <div><div style="font-size:13px;font-weight:600;color:var(--text-primary)">แจ้งเตือนเข้าสู่ระบบใหม่</div><div style="font-size:12px;color:var(--text-muted)">ส่ง SMS เมื่อมีการเข้าสู่ระบบจากอุปกรณ์ใหม่</div></div>
+                  </div>
+                  <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                </div>
+                <div style="margin-top:18px">
+                  <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:10px">อุปกรณ์ที่ล็อกอินอยู่</div>
+                  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border)">
+                    <i class="ti ti-device-laptop" style="font-size:20px;color:var(--green-accent);flex-shrink:0"></i>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:500">MacBook Pro · Chrome 124</div><div style="font-size:12px;color:var(--text-muted)">Bangkok, Thailand · 192.168.1.100 · ตอนนี้</div></div>
+                    <span style="font-size:11px;color:var(--green-accent);font-weight:600;background:var(--green-pale);padding:2px 8px;border-radius:10px">อุปกรณ์นี้</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border)">
+                    <i class="ti ti-device-mobile" style="font-size:20px;color:var(--text-muted);flex-shrink:0"></i>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:500">iPhone 15 Pro · Safari</div><div style="font-size:12px;color:var(--text-muted)">Bangkok, Thailand · 2 ชั่วโมงที่แล้ว</div></div>
+                    <button style="font-size:12px;color:var(--red);background:var(--red-pale);border:none;border-radius:7px;padding:5px 10px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;font-weight:600">ออกจากระบบ</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;padding:12px 0">
+                    <i class="ti ti-device-desktop" style="font-size:20px;color:var(--text-muted);flex-shrink:0"></i>
+                    <div style="flex:1"><div style="font-size:13px;font-weight:500">Windows PC · Firefox 125</div><div style="font-size:12px;color:var(--text-muted)">Chiang Mai, Thailand · เมื่อวาน</div></div>
+                    <button style="font-size:12px;color:var(--red);background:var(--red-pale);border:none;border-radius:7px;padding:5px 10px;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;font-weight:600">ออกจากระบบ</button>
+                  </div>
+                </div>
+                <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border)">
+                  <button onclick="navigate('changepassword')" style="display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--green-accent);color:var(--green-accent);background:#fff;border-radius:9px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans Thai',sans-serif"><i class="ti ti-lock"></i> เปลี่ยนรหัสผ่าน</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity tab -->
+            <div id="ptab-activity" style="display:none">
+              <div class="profile-main-card">
+                <div class="profile-section-title"><i class="ti ti-history" style="color:var(--green-accent)"></i> ประวัติกิจกรรมล่าสุด</div>
+                <div class="act-item">
+                  <div class="act-icon"><i class="ti ti-login"></i></div>
+                  <div style="flex:1"><div class="act-event">เข้าสู่ระบบสำเร็จ</div><div class="act-meta">MacBook Pro · Chrome · 192.168.1.100</div></div>
+                  <div class="act-time">วันนี้ 10:45</div>
+                </div>
+                <div class="act-item">
+                  <div class="act-icon"><i class="ti ti-settings"></i></div>
+                  <div style="flex:1"><div class="act-event">อัปเดตการตั้งค่าระบบ</div><div class="act-meta">เปลี่ยนแปลงค่า VAT จาก 5% → 7%</div></div>
+                  <div class="act-time">วานนี้ 14:22</div>
+                </div>
+                <div class="act-item">
+                  <div class="act-icon"><i class="ti ti-user-plus"></i></div>
+                  <div style="flex:1"><div class="act-event">เพิ่มผู้ใช้งานใหม่</div><div class="act-meta">บุญยัง มั่งมี · ประจำจุดตรวจ</div></div>
+                  <div class="act-time">วานนี้ 11:08</div>
+                </div>
+                <div class="act-item">
+                  <div class="act-icon warn"><i class="ti ti-shield-x"></i></div>
+                  <div style="flex:1"><div class="act-event">พยายามเข้าสู่ระบบจากอุปกรณ์ใหม่</div><div class="act-meta">iPhone 15 Pro · Safari · ถูกบล็อก</div></div>
+                  <div class="act-time">3 วันก่อน</div>
+                </div>
+                <div class="act-item">
+                  <div class="act-icon"><i class="ti ti-mountain"></i></div>
+                  <div style="flex:1"><div class="act-event">แก้ไขข้อมูลอุทยาน</div><div class="act-meta">เขาใหญ่ · อัปเดตโควตาและราคา</div></div>
+                  <div class="act-time">5 วันก่อน</div>
+                </div>
+                <div class="act-item">
+                  <div class="act-icon"><i class="ti ti-lock"></i></div>
+                  <div style="flex:1"><div class="act-event">เปลี่ยนรหัสผ่านสำเร็จ</div><div class="act-meta">MacBook Pro · Chrome</div></div>
+                  <div class="act-time">2 สัปดาห์ก่อน</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CHANGE PASSWORD PAGE ═══ -->
+      <div class="page" id="page-changepassword">
+        <div style="margin-bottom:22px">
+          <div class="back-btn" onclick="navigate('profile')" style="margin-bottom:8px"><i class="ti ti-arrow-left"></i> กลับสู่โปรไฟล์</div>
+          <h1 class="page-title" style="margin-bottom:4px">เปลี่ยนรหัสผ่าน</h1>
+          <p class="page-sub" style="margin-bottom:0">รหัสผ่านที่ดีควรมีความยาวอย่างน้อย 8 ตัวอักษร ประกอบด้วยตัวพิมพ์ใหญ่ เล็ก ตัวเลข และอักขระพิเศษ</p>
+        </div>
+        <div style="max-width:520px">
+          <div class="profile-main-card">
+            <div class="profile-section-title"><i class="ti ti-lock" style="color:var(--green-accent)"></i> กำหนดรหัสผ่านใหม่</div>
+
+            <!-- Current password -->
+            <div class="profile-field" style="margin-bottom:16px">
+              <label class="profile-label">รหัสผ่านปัจจุบัน <span style="color:var(--red)">*</span></label>
+              <div class="profile-input-icon">
+                <input class="profile-input" type="password" id="pwd-current" placeholder="กรอกรหัสผ่านปัจจุบัน">
+                <i class="ti ti-eye" onclick="togglePwd('pwd-current',this)"></i>
+              </div>
+            </div>
+
+            <div style="height:1px;background:var(--border);margin-bottom:16px"></div>
+
+            <!-- New password -->
+            <div class="profile-field" style="margin-bottom:16px">
+              <label class="profile-label">รหัสผ่านใหม่ <span style="color:var(--red)">*</span></label>
+              <div class="profile-input-icon">
+                <input class="profile-input" type="password" id="pwd-new" placeholder="อย่างน้อย 8 ตัวอักษร" oninput="checkPwdStrength(this.value)">
+                <i class="ti ti-eye" onclick="togglePwd('pwd-new',this)"></i>
+              </div>
+              <div class="pwd-strength">
+                <div class="pwd-strength-bar">
+                  <div class="pwd-strength-seg" id="ps1"></div>
+                  <div class="pwd-strength-seg" id="ps2"></div>
+                  <div class="pwd-strength-seg" id="ps3"></div>
+                  <div class="pwd-strength-seg" id="ps4"></div>
+                </div>
+                <div class="pwd-strength-lbl" id="ps-lbl">กรอกรหัสผ่านใหม่เพื่อตรวจสอบความปลอดภัย</div>
+              </div>
+            </div>
+
+            <!-- Confirm password -->
+            <div class="profile-field" style="margin-bottom:22px">
+              <label class="profile-label">ยืนยันรหัสผ่านใหม่ <span style="color:var(--red)">*</span></label>
+              <div class="profile-input-icon">
+                <input class="profile-input" type="password" id="pwd-confirm" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง">
+                <i class="ti ti-eye" onclick="togglePwd('pwd-confirm',this)"></i>
+              </div>
+            </div>
+
+            <!-- Requirements checklist -->
+            <div style="background:var(--green-bg);border-radius:10px;padding:14px;margin-bottom:20px">
+              <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">เงื่อนไขรหัสผ่าน</div>
+              <div style="display:flex;flex-direction:column;gap:6px" id="pwd-reqs">
+                <div class="pwd-req" data-req="length"><i class="ti ti-circle" style="font-size:13px;color:var(--text-muted)"></i> <span style="font-size:12px;color:var(--text-muted)">ความยาวอย่างน้อย 8 ตัวอักษร</span></div>
+                <div class="pwd-req" data-req="upper"><i class="ti ti-circle" style="font-size:13px;color:var(--text-muted)"></i> <span style="font-size:12px;color:var(--text-muted)">มีตัวอักษรพิมพ์ใหญ่อย่างน้อย 1 ตัว</span></div>
+                <div class="pwd-req" data-req="num"><i class="ti ti-circle" style="font-size:13px;color:var(--text-muted)"></i> <span style="font-size:12px;color:var(--text-muted)">มีตัวเลขอย่างน้อย 1 ตัว</span></div>
+                <div class="pwd-req" data-req="special"><i class="ti ti-circle" style="font-size:13px;color:var(--text-muted)"></i> <span style="font-size:12px;color:var(--text-muted)">มีอักขระพิเศษ (!@#$%) อย่างน้อย 1 ตัว</span></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px">
+              <button style="flex:1;background:var(--green-bg);border:0.5px solid var(--border);border-radius:9px;padding:11px;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer;font-family:'Noto Sans Thai',sans-serif" onclick="navigate('profile')">ยกเลิก</button>
+              <button class="btn-primary" style="flex:2;justify-content:center" onclick="submitPwdChange()"><i class="ti ti-lock-check"></i> บันทึกรหัสผ่านใหม่</button>
+            </div>
+          </div>
+
+          <!-- Security tip -->
+          <div style="background:#fff;border-radius:12px;border:0.5px solid var(--border);padding:16px;display:flex;gap:12px;align-items:flex-start">
+            <i class="ti ti-info-circle" style="color:var(--green-accent);font-size:18px;flex-shrink:0;margin-top:1px"></i>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+              <b>เคล็ดลับความปลอดภัย:</b> อย่าใช้รหัสผ่านเดียวกับบัญชีอื่น ไม่ควรแชร์รหัสผ่านกับผู้อื่น และควรเปลี่ยนรหัสผ่านทุก 90 วัน หลังเปลี่ยนรหัสผ่านสำเร็จ ระบบจะออกจากทุกอุปกรณ์อัตโนมัติ
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div><!-- /content -->
   </div><!-- /main -->
 </div><!-- /app -->
@@ -3303,9 +4286,240 @@ function navigate(page){
 function switchMemberTab(t){
   document.getElementById('tab-g').classList.toggle('active',t==='g');
   document.getElementById('tab-b').classList.toggle('active',t==='b');
+  document.getElementById('mem-general-wrap').style.display = t==='g'?'block':'none';
+  document.getElementById('mem-biz-wrap').style.display = t==='b'?'block':'none';
+  const sf = document.getElementById('mem-status-filter');
+  if(sf){ sf.innerHTML = t==='g'
+    ? '<option value="">สถานะ</option><option value="active">ใช้งาน</option><option value="suspend">ระงับ</option>'
+    : '<option value="">สถานะ</option><option value="active">ใช้งาน</option><option value="suspend">ระงับ</option><option value="review">รอตรวจสอบ</option>';
+  }
+  if(t==='b') renderBizMembers();
+}
+
+// ── BIZ MEMBER DATA ──
+const bizMembers = [
+  {tax:'11000605456',company:'บริษัท A',name:'นงนุช รักสงบ',phone:'081-234-5678',email:'nongnuch@email.com',status:'review'},
+  {tax:'50160202221',company:'บริษัท B',name:'ไพศาล อุโร',phone:'084-321-7654',email:'phaisan@email.com',status:'review'},
+  {tax:'52010058559',company:'บริษัท C',name:'Pravit Srisai',phone:'092-345-6789',email:'pravit.s@gmail.com',status:'review'},
+  {tax:'18410042731',company:'บริษัท D',name:'Malee Jaidee',phone:'092-345-6789',email:'malee1992@gmail.com',status:'review'},
+  {tax:'18566202741',company:'บริษัท E',name:'Suriya Phong',phone:'091-456-7890',email:'suriya1989@gmail.com',status:'review'},
+  {tax:'18625092751',company:'บริษัท F',name:'Niran Chan',phone:'093-567-8901',email:'niran1978@gmail.com',status:'suspend'},
+  {tax:'18701592761',company:'บริษัท G',name:'Poonam Rao',phone:'094-678-9012',email:'poonam1990@yahoo.com',status:'active'},
+];
+
+function renderBizMembers(filter){
+  const tbody = document.getElementById('mem-biz-body');
+  if(!tbody) return;
+  let data = bizMembers;
+  const search = document.getElementById('mem-search-input');
+  const sf = document.getElementById('mem-status-filter');
+  if(search && search.value) {
+    const q = search.value.toLowerCase();
+    data = data.filter(m=>m.name.toLowerCase().includes(q)||m.email.includes(q)||m.tax.includes(q)||m.company.includes(q));
+  }
+  if(sf && sf.value) data = data.filter(m=>m.status===sf.value);
+  tbody.innerHTML = data.map(m=>{
+    const badge = m.status==='active'
+      ? '<span class="status-badge s-active">ใช้งาน</span>'
+      : m.status==='suspend'
+      ? '<span class="status-badge s-suspend">ระงับ</span>'
+      : '<span class="s-review">รอตรวจสอบ</span>';
+    return `<tr style="cursor:pointer" onclick="openBizDetail('${m.tax}','${m.company}','${m.name}')">
+      <td style="font-family:monospace;font-size:12px">${m.tax}</td>
+      <td style="font-weight:600">${m.company}</td>
+      <td>${m.name}</td>
+      <td>${m.phone}</td>
+      <td style="color:var(--text-muted)">${m.email}</td>
+      <td>${badge}</td>
+      <td><a class="link-btn" onclick="event.stopPropagation();openBizDetail('${m.tax}','${m.company}','${m.name}')">รายละเอียด ›</a></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px">ไม่พบข้อมูล</td></tr>';
+  const cnt = document.getElementById('mem-biz-count');
+  if(cnt) cnt.textContent = `Showing 1-${data.length} of ${data.length} Record`;
+}
+
+function filterMembers(){
+  const t = document.getElementById('tab-b').classList.contains('active') ? 'b' : 'g';
+  if(t==='b') renderBizMembers();
+  else renderMembers();
+}
+
+function openBizDetail(tax, company, name){
+  const el = n => document.getElementById(n);
+  if(el('biz-name')) el('biz-name').textContent = company.startsWith('บริษัท ')
+    ? 'ยอดเขาซัมมิต เอ็กซ์พีดิชันส์ จำกัด' : company;
+  if(el('biz-taxid')) el('biz-taxid').textContent = 'เลขนิติบุคคล ' + tax;
+  const a = el('biz-avatar');
+  if(a) a.textContent = (company||name)[0].toUpperCase();
+  navigate('bizdetail');
+}
+
+// ── VERDICT MODALS ──
+function openVerdictModal(type){ document.getElementById('vm-'+type).classList.add('show'); }
+function closeVerdictModal(type){ document.getElementById('vm-'+type).classList.remove('show'); }
+function doVerdict(type){
+  closeVerdictModal(type);
+  const msgs = {approve:'✅ อนุมัติบริษัทเรียบร้อยแล้ว',reject:'❌ ปฏิเสธการลงทะเบียนแล้ว',info:'📧 ส่งคำขอข้อมูลเพิ่มเติมแล้ว'};
+  showToast(msgs[type]);
+  setTimeout(()=>navigate('members'),1800);
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; }, 2800);
 }
 function setPT(el){document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
-function setST(el){document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function setST(el, panel){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.rpt-panel').forEach(p=>p.classList.remove('active'));
+  const pEl = document.getElementById('rpt-panel-' + panel);
+  if(pEl){ pEl.classList.add('active'); }
+  if(panel==='ticket') renderTicketCharts();
+  if(panel==='payment'){ renderPayChannels(); renderRevChart(); }
+}
+
+// ── TICKET CHARTS ──
+const ticketTypes = [
+  {name:'ผู้ใหญ่ (ไทย)',   count:7730, rev:1546000, color:'#2e7d52'},
+  {name:'ผู้ใหญ่ (ต่างชาติ)',count:3680, rev:1472000, color:'#4caf7d'},
+  {name:'เด็ก (ไทย)',      count:3120, rev:312000,  color:'#7dcba0'},
+  {name:'เด็ก (ต่างชาติ)', count:1840, rev:368000,  color:'#a8d4bc'},
+  {name:'ผู้สูงอายุ/พระ',  count:1420, rev:0,       color:'#c8e8d6'},
+  {name:'ผู้พิการ',         count:630,  rev:0,       color:'#dff0e8'},
+];
+function renderTicketCharts(){
+  const total = ticketTypes.reduce((s,t)=>s+t.count,0);
+  const maxCount = Math.max(...ticketTypes.map(t=>t.count));
+  // Horizontal bars
+  const barsEl = document.getElementById('tkt-type-bars');
+  if(barsEl){
+    barsEl.innerHTML = ticketTypes.map(t=>{
+      const pct = Math.round((t.count/maxCount)*100);
+      const revStr = t.rev>0 ? '฿'+(t.rev/1000).toFixed(0)+'k' : 'ฟรี';
+      return `<div class="tkt-type-row">
+        <div class="tkt-type-name">${t.name}</div>
+        <div class="tkt-type-track"><div class="tkt-type-fill" style="width:${pct}%;background:${t.color}"></div></div>
+        <div class="tkt-type-meta">
+          <div class="tkt-type-count">${t.count.toLocaleString()}</div>
+          <div class="tkt-type-rev">${revStr}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  // Donut SVG
+  const svg = document.getElementById('donut-svg');
+  const legend = document.getElementById('donut-legend');
+  if(!svg||!legend) return;
+  const cx=80,cy=80,r=62,ri=40;
+  let startAngle = -Math.PI/2;
+  let paths='';
+  ticketTypes.forEach(t=>{
+    const slice = (t.count/total)*Math.PI*2;
+    const endAngle = startAngle+slice;
+    const x1=cx+r*Math.cos(startAngle), y1=cy+r*Math.sin(startAngle);
+    const x2=cx+r*Math.cos(endAngle),   y2=cy+r*Math.sin(endAngle);
+    const xi1=cx+ri*Math.cos(startAngle),yi1=cy+ri*Math.sin(startAngle);
+    const xi2=cx+ri*Math.cos(endAngle),  yi2=cy+ri*Math.sin(endAngle);
+    const large=slice>Math.PI?1:0;
+    paths+=`<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)} L${xi2.toFixed(2)},${yi2.toFixed(2)} A${ri},${ri} 0 ${large},0 ${xi1.toFixed(2)},${yi1.toFixed(2)} Z" fill="${t.color}" stroke="#fff" stroke-width="2"/>`;
+    startAngle=endAngle;
+  });
+  // Center text
+  paths+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="22" font-weight="700" fill="#1a2e22" font-family="Noto Sans Thai,sans-serif">${total.toLocaleString()}</text>`;
+  paths+=`<text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" fill="#4e6b5a" font-family="Noto Sans Thai,sans-serif">ตั๋วทั้งหมด</text>`;
+  svg.innerHTML=paths;
+  legend.innerHTML=ticketTypes.map(t=>{
+    const pct=Math.round((t.count/total)*100);
+    return `<div class="donut-legend-row">
+      <div class="donut-legend-dot" style="background:${t.color}"></div>
+      <div class="donut-legend-name">${t.name}</div>
+      <div class="donut-legend-val">${t.count.toLocaleString()}</div>
+      <div class="donut-legend-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+// ── PAYMENT CHANNELS ──
+const payChannels = [
+  {name:'QR PromptPay',   icon:'ti-qrcode',        iconColor:'#2e7d52',  iconBg:'#e8f5ee', amount:1240800, txn:8420, pct:43.7},
+  {name:'เงินสด (Walk-in)',icon:'ti-cash',           iconColor:'#974f00',  iconBg:wop='#fff4e0', amount:724500,  txn:4810, pct:25.5},
+  {name:'บัตรเครดิต/เดบิต',icon:'ti-credit-card',   iconColor:'#1a56c4',  iconBg:'#e8f0fd', amount:498200,  txn:2940, pct:17.5},
+  {name:'โอนเงินธนาคาร',   icon:'ti-building-bank', iconColor:'#1a56c4',  iconBg:'#e8f0fd', amount:241600,  txn:1380, pct:8.5},
+  {name:'Alipay',          icon:'',                  iconColor:'#00a3e8',  iconBg:'#e0f5fe', amount:98400,   txn:650,  pct:3.5},
+  {name:'WeChat Pay',      icon:'',                  iconColor:'#07c160',  iconBg:'#e6faf0', amount:39000,   txn:220,  pct:1.4},
+];
+function renderPayChannels(){
+  const el = document.getElementById('pay-channel-list');
+  if(!el) return;
+  const maxAmt = Math.max(...payChannels.map(c=>c.amount));
+  el.innerHTML = payChannels.map(c=>{
+    const barPct = Math.round((c.amount/maxAmt)*100);
+    const iconHtml = c.icon
+      ? `<i class="ti ${c.icon}" style="font-size:20px;color:${c.iconColor}"></i>`
+      : `<span style="font-size:20px">${c.name==='Alipay'?'💙':'💬'}</span>`;
+    return `<div class="pay-chan-card">
+      <div class="pay-chan-icon" style="background:${c.iconBg}">${iconHtml}</div>
+      <div style="flex:1;min-width:0">
+        <div class="pay-chan-name">${c.name}</div>
+        <div class="pay-chan-txn">${c.txn.toLocaleString()} รายการ</div>
+        <div class="pay-chan-track"><div class="pay-chan-fill" style="width:${barPct}%;background:${c.iconColor}"></div></div>
+      </div>
+      <div class="pay-chan-bar-wrap" style="text-align:right">
+        <div class="pay-chan-amount">฿${(c.amount/1000).toFixed(0)}k</div>
+        <div class="pay-chan-pct">${c.pct}% ของทั้งหมด</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── REVENUE SVG CHART ──
+const revData=[58,72,65,80,95,112,88,76,82,90,105,118,98,85,92,108,125,115,102,140,132,118,105,98,115,128,142,138,125,118];
+function renderRevChart(){
+  const svg=document.getElementById('rev-svg');
+  if(!svg) return;
+  const W=svg.parentElement.clientWidth||700,H=110;
+  const padL=44,padR=10,padT=18,padB=24;
+  const cW=W-padL-padR,cH=H-padT-padB;
+  const max=Math.max(...revData),yMax=Math.ceil(max/20)*20;
+  const n=revData.length;
+  const step=cW/(n-1);
+  // area fill
+  let pts=revData.map((v,i)=>`${(padL+i*step).toFixed(1)},${(padT+cH-Math.round((v/yMax)*cH)).toFixed(1)}`).join(' ');
+  let areaD=`M${padL},${padT+cH} L${pts.split(' ').map(p=>p).join(' L')} L${padL+cW},${padT+cH} Z`;
+  // line
+  let lineD=`M`+revData.map((v,i)=>`${(padL+i*step).toFixed(1)},${(padT+cH-Math.round((v/yMax)*cH)).toFixed(1)}`).join(' L');
+  let els=`<defs><linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e7d52" stop-opacity="0.18"/><stop offset="100%" stop-color="#2e7d52" stop-opacity="0.02"/></linearGradient></defs>`;
+  // gridlines + y labels
+  [0,Math.round(yMax*0.5),yMax].forEach(v=>{
+    const y=padT+cH-Math.round((v/yMax)*cH);
+    els+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#d4e6db" stroke-width="1"/>`;
+    els+=`<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#4e6b5a" font-family="Noto Sans Thai,sans-serif">${v}k</text>`;
+  });
+  els+=`<path d="${areaD}" fill="url(#revGrad)"/>`;
+  els+=`<path d="${lineD}" fill="none" stroke="#2e7d52" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // x labels
+  [0,9,14,19,24,29].forEach(i=>{
+    els+=`<text x="${(padL+i*step).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" fill="#4e6b5a" font-family="Noto Sans Thai,sans-serif">${i+1} ก.พ.</text>`;
+  });
+  // peak dot
+  const peakI=revData.indexOf(max);
+  const px=(padL+peakI*step).toFixed(1),py=(padT+cH-Math.round((max/yMax)*cH)).toFixed(1);
+  els+=`<circle cx="${px}" cy="${py}" r="5" fill="#2e7d52" stroke="#fff" stroke-width="2"/>`;
+  els+=`<text x="${px}" y="${parseFloat(py)-9}" text-anchor="middle" font-size="10" font-weight="700" fill="#1a3a2a" font-family="Noto Sans Thai,sans-serif">฿${max}k</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('height',H);
+  svg.innerHTML=els;
+}
+window.addEventListener('resize',()=>{
+  renderVisitorChart();
+  if(document.getElementById('rpt-panel-payment').classList.contains('active')) renderRevChart();
+});
 function setTab(el, panelId){
   document.querySelectorAll('#setting-tabs .settab').forEach(t=>t.classList.remove('active'));
   el.classList.add('active');
@@ -3413,7 +4627,9 @@ const pillTickets = {
 let currentPillKey = null;
 
 function renderPillSummary(){
+  // Rows handle display now — summary driven by pillTickets directly
   const wrap = document.getElementById('pos-pill-summary');
+  if(!wrap) return; wrap.style.display='none'; return;
   if(!wrap) return;
   const items = Object.entries(pillTickets).filter(([k,t])=>t.val>0);
   if(!items.length){ wrap.innerHTML=''; return; }
@@ -3806,7 +5022,7 @@ function ciSyncNow(){
 }
 document.addEventListener('keydown', e=>{
   if(e.key==='Enter' && document.getElementById('ci-modal').classList.contains('show')) closeCiModal();
-  if(e.key==='Escape'){ closeCiModal(); closeRoleModal(); closeQuotaModal(); closeRateModal(); }
+  if(e.key==='Escape'){ closeCiModal(); closeRoleModal(); closeQuotaModal(); closeRateModal(); ['approve','reject','info'].forEach(closeVerdictModal); }
 });
 
 
@@ -3890,6 +5106,7 @@ document.addEventListener('DOMContentLoaded', function(){
   renderVisitorChart();
   renderParkRanking();
   injectBottomSheet();
+  syncRowsToData();
   // Close modals on Escape
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
@@ -3900,6 +5117,257 @@ document.addEventListener('DOMContentLoaded', function(){
       closeRateModal();
     }
   });
+});
+
+// ── POS ROW COUNTER (desktop ticket selector) ──
+function rowChange(key, delta){
+  if(!pillTickets[key]) return;
+  const t = pillTickets[key];
+  const newVal = Math.max(0, (t.val || 0) + delta);
+  t.val = newVal;
+  const countEl = document.getElementById('rcount-' + key);
+  const minusEl = document.getElementById('rminus-' + key);
+  const rowEl   = document.getElementById('trow-' + key);
+  if(countEl) countEl.textContent = newVal;
+  if(minusEl) minusEl.classList.toggle('pos-row-btn-disabled', newVal <= 0);
+  if(rowEl)   rowEl.classList.toggle('has-count', newVal > 0);
+}
+
+function syncRowsToData(){
+  Object.keys(pillTickets).forEach(function(k){
+    const v = pillTickets[k].val || 0;
+    const countEl = document.getElementById('rcount-' + k);
+    const minusEl = document.getElementById('rminus-' + k);
+    const rowEl   = document.getElementById('trow-' + k);
+    if(countEl) countEl.textContent = v;
+    if(minusEl) minusEl.classList.toggle('pos-row-btn-disabled', v <= 0);
+    if(rowEl)   rowEl.classList.toggle('has-count', v > 0);
+  });
+}
+
+// ── PROFILE DROPDOWN ──
+function toggleProfileDropdown(e){
+  e.stopPropagation();
+  const dd = document.getElementById('profile-dropdown');
+  const ch = document.getElementById('profile-chevron');
+  dd.classList.toggle('show');
+  if(ch) ch.style.transform = dd.classList.contains('show') ? 'rotate(180deg)' : '';
+}
+function closeProfileDropdown(){
+  const dd = document.getElementById('profile-dropdown');
+  const ch = document.getElementById('profile-chevron');
+  if(dd) dd.classList.remove('show');
+  if(ch) ch.style.transform = '';
+}
+
+// ── PROFILE TABS ──
+function switchProfileTab(el, tab){
+  document.querySelectorAll('.profile-side-item').forEach(function(i){ i.classList.remove('active'); });
+  el.classList.add('active');
+  ['info','security','activity'].forEach(function(t){
+    var el2 = document.getElementById('ptab-'+t);
+    if(el2) el2.style.display = t===tab ? 'block' : 'none';
+  });
+}
+
+// ── PASSWORD UTILITIES ──
+function togglePwd(id, icon){
+  var inp = document.getElementById(id);
+  if(!inp) return;
+  var isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  icon.className = isText ? 'ti ti-eye' : 'ti ti-eye-off';
+}
+function checkPwdStrength(val){
+  var checks = {
+    length:  val.length >= 8,
+    upper:   /[A-Z]/.test(val),
+    num:     /[0-9]/.test(val),
+    special: /[!@#$%^&*]/.test(val),
+  };
+  var score = Object.values(checks).filter(Boolean).length;
+  var segs = ['ps1','ps2','ps3','ps4'];
+  var colors = ['','weak','fair','good','strong'];
+  var labels = ['','รหัสผ่านอ่อนมาก','พอใช้ได้','ดี','แข็งแกร่งมาก'];
+  var labelColors = ['','#c62828','#974f00','#2e7d52','#1a5c38'];
+  segs.forEach(function(id,i){
+    var el = document.getElementById(id);
+    if(el) el.className = 'pwd-strength-seg' + (i < score ? ' '+colors[score] : '');
+  });
+  var lbl = document.getElementById('ps-lbl');
+  if(lbl){
+    lbl.textContent = val.length ? labels[score] : 'กรอกรหัสผ่านใหม่เพื่อตรวจสอบความปลอดภัย';
+    lbl.style.color = val.length ? (labelColors[score]||'var(--text-muted)') : 'var(--text-muted)';
+  }
+  Object.entries(checks).forEach(function(entry){
+    var key=entry[0], ok=entry[1];
+    var row = document.querySelector('.pwd-req[data-req="'+key+'"]');
+    if(row){
+      var ic = row.querySelector('i');
+      var sp = row.querySelector('span');
+      if(ic){ ic.className = ok ? 'ti ti-circle-check' : 'ti ti-circle'; ic.style.color = ok ? 'var(--green-accent)' : 'var(--text-muted)'; }
+      if(sp) sp.style.color = ok ? 'var(--text-primary)' : 'var(--text-muted)';
+    }
+  });
+}
+function submitPwdChange(){
+  var cur = document.getElementById('pwd-current');
+  var nw  = document.getElementById('pwd-new');
+  var con = document.getElementById('pwd-confirm');
+  if(!cur||!nw||!con) return;
+  if(!cur.value){ cur.style.borderColor='var(--red)'; showToast('❌ กรุณากรอกรหัสผ่านปัจจุบัน'); return; }
+  if(nw.value.length < 8){ nw.style.borderColor='var(--red)'; showToast('❌ รหัสผ่านสั้นเกินไป'); return; }
+  if(nw.value !== con.value){ con.style.borderColor='var(--red)'; showToast('❌ รหัสผ่านไม่ตรงกัน'); return; }
+  showToast('✅ เปลี่ยนรหัสผ่านสำเร็จ');
+  setTimeout(function(){ navigate('profile'); }, 1600);
+}
+
+// Close profile dropdown on outside click
+document.addEventListener('click', function(e){
+  var wrap = document.getElementById('profile-wrap');
+  if(wrap && !wrap.contains(e.target)) closeProfileDropdown();
+});
+
+
+// ══════════════════════════════════════════════════════════════
+// NOTIFICATION DRAWER
+// ══════════════════════════════════════════════════════════════
+const notifData = [
+  {
+    id:1, type:'critical', category:'critical', unread:true,
+    icon:'ti-shield-x', iconCls:'critical',
+    title:'พบการเข้าสู่ระบบที่น่าสงสัย',
+    desc:'IP 203.78.12.44 พยายามล็อกอิน 7 ครั้งในช่วง 2 นาที บัญชี admin01 ถูกระงับชั่วคราวแล้ว',
+    time:'5 นาทีที่แล้ว', severity:'critical',
+    actions:[{label:'ตรวจสอบ IP',cls:'danger'},{label:'ยกเลิกการระงับ',cls:'secondary'}]
+  },
+  {
+    id:2, type:'critical', category:'purchase', unread:true,
+    icon:'ti-credit-card-off', iconCls:'critical',
+    title:'การชำระเงินล้มเหลวหลายรายการ',
+    desc:'พบความผิดพลาดในการชำระเงินผ่าน PromptPay จำนวน 14 รายการ ยอดรวม ฿8,420 ในช่วง 1 ชั่วโมงที่ผ่านมา',
+    time:'12 นาทีที่แล้ว', severity:'critical',
+    actions:[{label:'ดูรายการ',cls:'primary'},{label:'ติดต่อ Payment Gateway',cls:'secondary'}]
+  },
+  {
+    id:3, type:'warning', category:'system', unread:true,
+    icon:'ti-database-off', iconCls:'warning',
+    title:'Cached Data รอ Sync 142 รายการ',
+    desc:'ระบบออฟไลน์จาก Check-in ประตู South Gate A ข้อมูล 142 รายการยังไม่ถูก Sync เข้าเซิร์ฟเวอร์',
+    time:'24 นาทีที่แล้ว', severity:'warning',
+    actions:[{label:'Sync Now',cls:'primary'},{label:'ดูรายละเอียด',cls:'secondary'}]
+  },
+  {
+    id:4, type:'warning', category:'critical', unread:true,
+    icon:'ti-users', iconCls:'warning',
+    title:'โควตาอุทยานเขาใหญ่ใกล้เต็ม',
+    desc:'จำนวนผู้เข้าชมอุทยานเขาใหญ่อยู่ที่ 94% ของโควตาประจำวัน (1,410/1,500 คน) คาดว่าจะเต็มภายใน 2 ชั่วโมง',
+    time:'38 นาทีที่แล้ว', severity:'warning',
+    actions:[{label:'ดูโควตา',cls:'primary'},{label:'แจ้งเตือนไปยังประตู',cls:'secondary'}]
+  },
+  {
+    id:5, type:'info', category:'system', unread:true,
+    icon:'ti-user-plus', iconCls:'info',
+    title:'บริษัทใหม่รอการอนุมัติ',
+    desc:'ยอดเขาซัมมิต เอ็กซ์พีดิชันส์ จำกัด ส่งใบสมัครลงทะเบียนบริษัทพร้อมเอกสาร 3 ชิ้น รออนุมัติจากแอดมิน',
+    time:'1 ชั่วโมงที่แล้ว', severity:'info',
+    actions:[{label:'ตรวจสอบใบสมัคร',cls:'primary'}]
+  },
+  {
+    id:6, type:'success', category:'system', unread:false,
+    icon:'ti-circle-check', iconCls:'success',
+    title:'อัปเดตระบบสำเร็จ',
+    desc:'ระบบได้รับการอัปเดต v2.4.1 เรียบร้อยแล้ว ปรับปรุงประสิทธิภาพการค้นหาและแก้ไขบัก 3 รายการ',
+    time:'3 ชั่วโมงที่แล้ว', severity:'info',
+    actions:[]
+  },
+  {
+    id:7, type:'warning', category:'purchase', unread:false,
+    icon:'ti-ticket-off', iconCls:'warning',
+    title:'ตั๋วหมดอายุยังไม่ถูกใช้ 38 ใบ',
+    desc:'มีตั๋วที่หมดอายุในวันนี้โดยผู้ซื้อยังไม่ได้ Check-in จำนวน 38 ใบ ยอดรวม ฿9,600 — ระบบจะยกเลิกอัตโนมัติ 23:59 น.',
+    time:'4 ชั่วโมงที่แล้ว', severity:'warning',
+    actions:[{label:'ดูรายการตั๋ว',cls:'secondary'}]
+  },
+  {
+    id:8, type:'info', category:'system', unread:false,
+    icon:'ti-lock', iconCls:'system',
+    title:'เตือนความจำ: เปลี่ยนรหัสผ่าน',
+    desc:'รหัสผ่านของคุณจะหมดอายุในอีก 12 วัน กรุณาเปลี่ยนรหัสผ่านก่อนวันที่กำหนด',
+    time:'เมื่อวาน', severity:'info',
+    actions:[{label:'เปลี่ยนรหัสผ่าน',cls:'primary'}]
+  },
+];
+
+let notifFilter = 'all';
+
+function renderNotifList(){
+  const list = document.getElementById('notif-list');
+  if(!list) return;
+  const filtered = notifFilter === 'all'
+    ? notifData
+    : notifData.filter(n => n.category === notifFilter);
+  if(!filtered.length){
+    list.innerHTML = `<div class="notif-empty"><i class="ti ti-bell-off"></i>ไม่มีการแจ้งเตือนในหมวดนี้</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(n => {
+    const sevHtml = `<span class="notif-severity sev-${n.severity === 'critical' ? 'critical' : n.severity === 'warning' ? 'warning' : 'info'}">${n.severity === 'critical' ? '🔴 วิกฤต' : n.severity === 'warning' ? '🟡 เตือน' : 'ℹ️ ข้อมูล'}</span>`;
+    const actHtml = n.actions.length
+      ? `<div class="notif-action-row">${n.actions.map(a=>`<button class="notif-btn ${a.cls}" onclick="event.stopPropagation();notifAction(${n.id},'${a.label}')">${a.label}</button>`).join('')}</div>`
+      : '';
+    return `<div class="notif-item${n.unread ? ' unread' : ''}" id="nitem-${n.id}" onclick="readNotif(${n.id})">
+      <div class="notif-icon-wrap ${n.iconCls}"><i class="ti ${n.icon}"></i></div>
+      <div class="notif-content">
+        <div class="notif-title">${n.title} ${sevHtml}</div>
+        <div class="notif-desc">${n.desc}</div>
+        <div class="notif-time"><i class="ti ti-clock" style="font-size:11px"></i> ${n.time}</div>
+        ${actHtml}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openNotifDrawer(){
+  document.getElementById('notif-overlay').classList.add('show');
+  document.getElementById('notif-drawer').classList.add('open');
+  renderNotifList();
+  closeProfileDropdown();
+}
+function closeNotifDrawer(){
+  document.getElementById('notif-overlay').classList.remove('show');
+  document.getElementById('notif-drawer').classList.remove('open');
+}
+function filterNotif(el, cat){
+  document.querySelectorAll('.notif-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  notifFilter = cat;
+  renderNotifList();
+}
+function readNotif(id){
+  const n = notifData.find(x=>x.id===id);
+  if(n && n.unread){ n.unread = false; updateBadge(); renderNotifList(); }
+}
+function markAllRead(){
+  notifData.forEach(n=>n.unread=false);
+  updateBadge();
+  renderNotifList();
+}
+function updateBadge(){
+  const count = notifData.filter(n=>n.unread).length;
+  const badge = document.getElementById('bell-badge');
+  const pill  = document.getElementById('notif-unread-count');
+  if(badge){ badge.textContent = count; badge.style.display = count > 0 ? 'flex' : 'none'; }
+  if(pill)  pill.textContent = count + ' ใหม่';
+}
+function notifAction(id, label){
+  showToast('✅ ' + label);
+  readNotif(id);
+}
+// Close drawer on Escape
+
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') closeNotifDrawer();
 });
 
 </script>
@@ -4071,5 +5539,42 @@ document.addEventListener('DOMContentLoaded', function(){
       </div>
     </div>
   </div>
+
+  <!-- ── NOTIFICATION OVERLAY ── -->
+  <div class="notif-overlay" id="notif-overlay" onclick="closeNotifDrawer()"></div>
+
+  <!-- ── NOTIFICATION DRAWER ── -->
+  <div class="notif-drawer" id="notif-drawer">
+    <!-- Header -->
+    <div class="notif-hdr">
+      <div class="notif-hdr-left">
+        <div class="notif-hdr-title">การแจ้งเตือน</div>
+        <div class="notif-unread-pill" id="notif-unread-count">5 ใหม่</div>
+      </div>
+      <div class="notif-hdr-actions">
+        <div class="notif-mark-all" onclick="markAllRead()">อ่านทั้งหมด</div>
+        <button class="notif-close-btn" onclick="closeNotifDrawer()"><i class="ti ti-x"></i></button>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="notif-tabs">
+      <div class="notif-tab active" onclick="filterNotif(this,'all')">ทั้งหมด</div>
+      <div class="notif-tab" onclick="filterNotif(this,'critical')">⚠ วิกฤต</div>
+      <div class="notif-tab" onclick="filterNotif(this,'system')">ระบบ</div>
+      <div class="notif-tab" onclick="filterNotif(this,'purchase')">การซื้อ</div>
+    </div>
+
+    <!-- Notification list -->
+    <div class="notif-list" id="notif-list"></div>
+
+    <!-- Footer -->
+    <div class="notif-footer">
+      <button class="notif-footer-btn" onclick="navigate('logs');closeNotifDrawer()">
+        <i class="ti ti-clipboard-list" style="margin-right:6px"></i> ดูบันทึกกิจกรรมทั้งหมด
+      </button>
+    </div>
+  </div>
+
 </body>
 </html>
