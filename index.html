@@ -39,6 +39,7 @@
 }
 html,body{height:100%;overflow:hidden}
 body{font-family:'Noto Sans Thai',sans-serif;background:var(--green-bg);color:var(--text-primary);font-size:14px}
+button,select,input,textarea{font-family:'Noto Sans Thai',sans-serif}
 
 /* ── LAYOUT ── */
 .app{display:flex;height:100vh}
@@ -50,10 +51,10 @@ body{font-family:'Noto Sans Thai',sans-serif;background:var(--green-bg);color:va
 .brand-logo{width:42px;height:42px;border-radius:10px;background:var(--green-dark);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .brand-logo svg{width:24px;height:24px}
 .sidebar-brand h2{color:var(--text-primary);font-size:13px;font-weight:700;line-height:1.4;letter-spacing:0.1px}
-.sidebar-brand p{color:var(--text-muted);font-size:12px;margin-top:3px;font-weight:400}
+.sidebar-brand p{color:var(--text-muted);font-size:11px;margin-top:3px;font-weight:500;text-transform:uppercase;letter-spacing:0.6px}
 .sidebar-section-label{padding:16px 16px 6px;font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:0.8px;text-transform:uppercase}
 .sidebar-nav{padding:8px 0;flex:1}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:1px 8px;border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:13px;font-weight:500;transition:all 0.15s;border-left:3px solid transparent;user-select:none}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:1px 8px;border-radius:8px;color:var(--text-secondary);cursor:pointer;font-size:13px;font-weight:500;transition:all 0.15s;border-left:3px solid transparent;user-select:none;letter-spacing:0.1px}
 .nav-item:hover{background:var(--green-pale);color:var(--text-primary)}
 .nav-item.active{background:var(--green-pale);color:var(--green-accent);border-left-color:var(--green-accent);font-weight:600}
 .nav-item i{font-size:17px;width:20px;flex-shrink:0;opacity:0.75}
@@ -62,7 +63,7 @@ body{font-family:'Noto Sans Thai',sans-serif;background:var(--green-bg);color:va
 
 /* ── HEADER ── */
 .header{height:58px;background:var(--green-dark);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0;box-shadow:0 1px 0 rgba(0,0,0,0.2)}
-.header-left h1{color:#fff;font-size:14px;font-weight:600;letter-spacing:0.1px}
+.header-left h1{color:#fff;font-size:14px;font-weight:700;letter-spacing:0.1px}
 .header-left p{color:rgba(255,255,255,0.7);font-size:12px;margin-top:1px}
 .header-right{display:flex;align-items:center;gap:10px}
 .hdr-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.85);transition:background 0.15s}
@@ -78,12 +79,12 @@ body{font-family:'Noto Sans Thai',sans-serif;background:var(--green-bg);color:va
 .page.active{display:block}
 
 /* ── COMMON ── */
-.btn-primary{background:var(--green-accent);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s}
+.btn-primary{background:var(--green-accent);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s;font-family:'Noto Sans Thai',sans-serif}
 .btn-primary:hover{background:#255f3e}
 .btn-primary:focus-visible,.btn-outline:focus-visible,.pos-next-btn:focus-visible,.ci-footer-primary:focus-visible,.ci-footer-secondary:focus-visible{outline:3px solid #256647;outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #256647;outline-offset:1px}
 .nav-item:focus-visible{outline:2px solid var(--green-accent);outline-offset:-2px;border-radius:8px}
-.btn-outline{background:#fff;color:var(--green-accent);border:1.5px solid var(--green-accent);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%;text-align:center;display:block;transition:all 0.15s}
+.btn-outline{background:#fff;color:var(--green-accent);border:1.5px solid var(--green-accent);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%;text-align:center;display:block;transition:all 0.15s;font-family:'Noto Sans Thai',sans-serif}
 .btn-outline:hover{background:var(--green-pale)}
 .btn-outline.solid{background:var(--green-accent);color:#fff}
 .btn-outline.solid:hover{background:#255f3e}
@@ -94,9 +95,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .link-btn{color:#256647;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500}
 .search-box{position:relative}
 .search-box i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none}
-.search-box input{width:100%;border:0.5px solid var(--border);border-radius:8px;padding:8px 10px 8px 34px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif}
+.search-box input{width:100%;border:0.5px solid var(--border);border-radius:8px;padding:8px 10px 8px 34px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;font-family:'Noto Sans Thai',sans-serif;font-weight:400}
 .search-box input:focus{border-color:var(--green-accent)}
-.filter-sel{border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;cursor:pointer;font-family:'Noto Sans Thai',sans-serif}
+.filter-sel{border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;background:#fff;color:var(--text-primary);outline:none;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;font-weight:400}
 .table-wrap{background:#fff;border-radius:10px;border:0.5px solid var(--border);overflow:hidden}
 .data-table{width:100%;border-collapse:collapse}
 .data-table th{background:#f6faf8;color:var(--text-muted);font-size:11px;font-weight:700;padding:10px 14px;text-align:left;white-space:nowrap;border-bottom:0.5px solid var(--border);letter-spacing:0.3px;text-transform:uppercase}
@@ -108,7 +109,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .pg-btn:hover{border-color:var(--green-accent);color:var(--green-accent)}
 .pg-btn.active{background:var(--green-accent);color:#fff;border-color:var(--green-accent)}
 .page-title{font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:6px;letter-spacing:-0.5px;line-height:1.2}
-.page-sub{font-size:14px;color:var(--text-muted);margin-bottom:20px;line-height:1.5;font-weight:400}
+.page-sub{font-size:14px;color:var(--text-secondary);margin-bottom:20px;line-height:1.6;font-weight:400}
 
 /* ── MEMBERS ── */
 .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
@@ -641,7 +642,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .ci-avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--green-accent)}
 .ci-avatar img{width:100%;height:100%;object-fit:cover}
 .ci-recent-name{font-size:13px;font-weight:600;margin-bottom:2px;color:var(--text-primary)}
-.ci-recent-ref{font-size:12px;color:var(--text-muted)}
+.ci-recent-ref{font-size:12px;color:var(--text-secondary)}
 .ci-badge-checkin{background:#e8f5ee;color:#1a5c38;border-radius:6px;padding:3px 12px;font-size:12px;font-weight:700}
 .ci-badge-invalid{background:var(--red-pale);color:#c62828;border-radius:6px;padding:3px 12px;font-size:12px;font-weight:700}
 /* Status bar */
@@ -913,7 +914,7 @@ p,span,li{line-height:1.55}
 .pos-ticket-row:last-child{border-bottom:none}
 .pos-ticket-row.has-count{background:#f7fcf9}
 .pos-ticket-row-left{}
-.pos-ticket-row-name{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.pos-ticket-row-name{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:3px}
 .pos-ticket-row-price{font-size:13px;font-weight:600;color:var(--green-accent)}
 .pos-ticket-row-ctrl{display:flex;align-items:center;gap:14px}
 .pos-row-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all 0.15s;user-select:none;flex-shrink:0;line-height:1}
@@ -1103,7 +1104,7 @@ p,span,li{line-height:1.55}
 
 /* ── VERDICT CARD ── */
 .verdict-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:20px}
-.verdict-title{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:14px}
+.verdict-title{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:16px}
 .verdict-approve{width:100%;background:var(--green-dark);color:#fff;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Noto Sans Thai',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;transition:background 0.15s}
 .verdict-approve:hover{background:#255f3e}
 .verdict-btns-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1136,13 +1137,13 @@ p,span,li{line-height:1.55}
 .donut-legend{display:flex;flex-direction:column;gap:10px;flex:1;min-width:160px}
 .donut-legend-row{display:flex;align-items:center;gap:8px;font-size:13px}
 .donut-legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
-.donut-legend-name{flex:1;color:var(--text-secondary);font-weight:500}
+.donut-legend-name{flex:1;color:var(--text-primary);font-weight:500;font-size:12px}
 .donut-legend-val{font-weight:700;color:var(--text-primary)}
 .donut-legend-pct{font-size:11px;color:var(--text-muted);min-width:38px;text-align:right}
 
 /* Ticket type row bars */
 .tkt-type-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.tkt-type-name{width:160px;font-size:13px;font-weight:500;color:var(--text-primary);flex-shrink:0}
+.tkt-type-name{width:165px;font-size:13px;font-weight:500;color:var(--text-primary);flex-shrink:0}
 .tkt-type-track{flex:1;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
 .tkt-type-fill{height:100%;border-radius:5px;transition:width 0.6s ease}
 .tkt-type-meta{text-align:right;flex-shrink:0;width:90px}
@@ -1203,7 +1204,7 @@ p,span,li{line-height:1.55}
 .profile-sidebar-card{background:#fff;border-radius:14px;border:0.5px solid var(--border);padding:24px;text-align:center;position:sticky;top:0}
 .profile-big-avatar{width:88px;height:88px;border-radius:50%;background:var(--green-accent);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff;margin:0 auto 14px;position:relative;cursor:pointer}
 .profile-avatar-edit{position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:var(--green-dark);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;border:2px solid #fff}
-.profile-full-name{font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.profile-full-name{font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:4px}
 .profile-role-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:20px;background:var(--green-pale);color:var(--green-accent);font-size:12px;font-weight:600;margin-bottom:14px}
 .profile-side-nav{display:flex;flex-direction:column;gap:2px;margin-top:16px;text-align:left}
 .profile-side-item{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all 0.14s}
@@ -1255,7 +1256,7 @@ p,span,li{line-height:1.55}
 /* Drawer header */
 .notif-hdr{padding:18px 20px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .notif-hdr-left{display:flex;align-items:center;gap:10px}
-.notif-hdr-title{font-size:16px;font-weight:700;color:var(--text-primary)}
+.notif-hdr-title{font-size:17px;font-weight:700;color:var(--text-primary)}
 .notif-unread-pill{background:var(--red);color:#fff;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700}
 .notif-hdr-actions{display:flex;align-items:center;gap:8px}
 .notif-mark-all{font-size:12px;color:var(--text-accent);cursor:pointer;font-weight:500;white-space:nowrap}
@@ -1284,9 +1285,9 @@ p,span,li{line-height:1.55}
 .notif-icon-wrap.system{background:#e8f0fd;color:#1a56c4}
 .notif-content{flex:1;min-width:0}
 .notif-title{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:3px;line-height:1.4}
-.notif-item.unread .notif-title{color:var(--text-primary)}
-.notif-desc{font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:5px}
-.notif-time{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:4px}
+.notif-item.unread .notif-title{color:var(--text-primary);font-weight:700}
+.notif-desc{font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:5px}
+.notif-time{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;margin-top:4px}
 .notif-severity{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px}
 .sev-critical{background:#fde8e8;color:var(--red)}
 .sev-warning{background:#fff4e0;color:#974f00}
@@ -1331,7 +1332,7 @@ p,span,li{line-height:1.55}
       <div class="nav-item" data-page="etickets" onclick="navigate('etickets')"><i class="ti ti-ticket"></i> บัตรเข้าอุทยาน</div>
       <div class="nav-item" data-page="walkin" onclick="navigate('walkin')"><i class="ti ti-shopping-cart"></i> จำหน่ายบัตร (POS)</div>
       <div class="nav-item" data-page="checkin" onclick="navigate('checkin')"><i class="ti ti-qrcode"></i> สแกนเข้าอุทยาน</div>
-      <div class="nav-item active" data-page="members" onclick="navigate('members')"><i class="ti ti-users"></i> สมาชิกผู้ใช้งาน</div>
+      <div class="nav-item" data-page="members" onclick="navigate('members')"><i class="ti ti-users"></i> สมาชิกผู้ใช้งาน</div>
       <div class="nav-item" data-page="reports" onclick="navigate('reports')"><i class="ti ti-chart-bar"></i> รายงานภาพรวม</div>
       <div class="nav-item" data-page="support" onclick="navigate('support')"><i class="ti ti-headset"></i> ช่วยเหลือนักท่องเที่ยว</div>
       <div class="nav-item" data-page="useraccess" onclick="navigate('useraccess')"><i class="ti ti-shield-check"></i> จัดการผู้ใช้งาน</div>
@@ -5312,17 +5313,12 @@ function renderNotifList(){
     return;
   }
   list.innerHTML = filtered.map(n => {
-    const sevHtml = `<span class="notif-severity sev-${n.severity === 'critical' ? 'critical' : n.severity === 'warning' ? 'warning' : 'info'}">${n.severity === 'critical' ? '🔴 วิกฤต' : n.severity === 'warning' ? '🟡 เตือน' : 'ℹ️ ข้อมูล'}</span>`;
-    const actHtml = n.actions.length
-      ? `<div class="notif-action-row">${n.actions.map(a=>`<button class="notif-btn ${a.cls}" onclick="event.stopPropagation();notifAction(${n.id},'${a.label}')">${a.label}</button>`).join('')}</div>`
-      : '';
     return `<div class="notif-item${n.unread ? ' unread' : ''}" id="nitem-${n.id}" onclick="readNotif(${n.id})">
       <div class="notif-icon-wrap ${n.iconCls}"><i class="ti ${n.icon}"></i></div>
       <div class="notif-content">
-        <div class="notif-title">${n.title} ${sevHtml}</div>
+        <div class="notif-title">${n.title}</div>
         <div class="notif-desc">${n.desc}</div>
         <div class="notif-time"><i class="ti ti-clock" style="font-size:11px"></i> ${n.time}</div>
-        ${actHtml}
       </div>
     </div>`;
   }).join('');
